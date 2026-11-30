@@ -1,11 +1,13 @@
-<div class="mb-4">
-  <h2 class="h3 fw-bold text-dark mb-1">
-    <ng-content select="[title-header]"></ng-content>
-  </h2>
-  <p class="text-muted mb-0">
-    <ng-content select="[description]"></ng-content>
-  </p>
-</div>
+@if (showHeader()) {
+  <div class="mb-4">
+    <h2 class="h3 fw-bold text-dark mb-1">
+      <ng-content select="[title-header]"></ng-content>
+    </h2>
+    <p class="text-muted mb-0">
+      <ng-content select="[description]"></ng-content>
+    </p>
+  </div>
+}
 
 <div class="row row-cols-1 row-cols-sm-2 row-cols-md-2 row-cols-xl-4 g-3 mb-4">
   <!-- Card 1: Total Countries -->

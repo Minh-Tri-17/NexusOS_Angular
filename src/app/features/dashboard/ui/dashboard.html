@@ -1,33 +1,659 @@
-<div
-  class="page-container d-flex flex-column align-items-center justify-content-center"
-  style="min-height: calc(100vh - 140px)"
->
-  <div class="erp-card text-center p-5 shadow-sm" style="max-width: 580px; width: 100%">
-    <div class="mb-4">
-      <div
-        class="mx-auto d-flex align-items-center justify-content-center rounded-circle"
-        style="
-          width: 84px;
-          height: 84px;
-          background: #eef4ff;
-          color: #2563eb;
-          font-size: 2.5rem;
-          box-shadow: 0 4px 14px rgba(37, 99, 235, 0.15);
-        "
+<div class="page-header-block">
+  <div>
+    <div class="d-flex align-items-center flex-wrap gap-2 mb-1.5">
+      <span class="badge-soft badge-blue"><i class="fa-solid fa-mug-hot"></i> F&B Enterprise</span>
+      <span class="badge-soft badge-green">
+        <span class="live-pulse-dot"></span>
+        <span>18 Stores Live</span>
+      </span>
+    </div>
+    <h2 class="page-header-title d-flex align-items-center gap-2">
+      <span>Coffee & Restaurant Chain Dashboard</span>
+      <span class="header-sparkle-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+    </h2>
+    <p class="page-header-subtitle d-flex align-items-center gap-1 flex-wrap">
+      <span>Welcome back, <strong>Tristan</strong>!</span>
+      <span class="wave-hand-emoji">👋</span>
+      <span class="text-muted ms-1"
+        >Here's your F&B chain revenue, staffing, & store performance overview.</span
       >
-        <i class="fa-solid fa-house"></i>
+    </p>
+  </div>
+  <div class="d-flex align-items-center gap-2">
+    <div class="date-range-pill">
+      <i class="fa-regular fa-calendar-check text-primary"></i>
+      <span>May 12 - Jun 12, 2025</span>
+    </div>
+  </div>
+</div>
+
+<!-- Metric Cards Row (Shared Summary Component) -->
+<app-summary [showHeader]="false"></app-summary>
+
+<!-- Middle Charts Row -->
+<div class="row g-3 mb-4">
+  <!-- Monthly Chain Sales & Revenue Chart (Col 7) -->
+  <div class="col-12 col-xl-7">
+    <div class="erp-card">
+      <div class="card-header-flex">
+        <div>
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <span
+              class="badge badge-purple fw-semibold px-2.5 py-1 rounded-pill"
+              style="font-size: 0.75rem"
+            >
+              <i class="fa-solid fa-chart-column me-1"></i> Financial Growth
+            </span>
+            <span
+              class="badge badge-green fw-semibold px-2.5 py-1 rounded-pill"
+              style="font-size: 0.75rem"
+            >
+              <i class="fa-solid fa-arrow-trend-up me-1"></i> +14.2% YoY
+            </span>
+          </div>
+          <h3 class="card-title-main mb-0">Monthly Chain Sales & Revenue</h3>
+        </div>
+      </div>
+      <div #chartMonthlyOverview id="chartMonthlyOverview"></div>
+    </div>
+  </div>
+
+  <!-- Staff Distribution Donut Chart (Col 5) -->
+  <div class="col-12 col-xl-5">
+    <div class="erp-card">
+      <div class="card-header-flex">
+        <div>
+          <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
+            <span
+              class="badge badge-cyan fw-semibold px-2.5 py-1 rounded-pill"
+              style="font-size: 0.75rem"
+            >
+              <i class="fa-solid fa-chart-pie me-1"></i> Workforce Breakdown
+            </span>
+            <span
+              class="badge badge-amber fw-semibold px-2.5 py-1 rounded-pill"
+              style="font-size: 0.75rem"
+            >
+              <i class="fa-solid fa-layer-group me-1"></i> 7 Functional Units
+            </span>
+          </div>
+          <h3 class="card-title-main mb-0">Staff Distribution by Function</h3>
+        </div>
+      </div>
+      <div class="row align-items-center g-3">
+        <div class="col-12 col-sm-5 col-md-5">
+          <div
+            #chartDepartmentCategories
+            id="chartDepartmentCategories"
+            class="d-flex justify-content-center"
+          ></div>
+        </div>
+        <div class="col-12 col-sm-7 col-md-7">
+          <div class="donut-legend-list">
+            <div class="donut-legend-item">
+              <div class="donut-legend-label">
+                <span class="donut-dot" style="background-color: #60a5fa"></span>
+                <span>Baristas & Service</span>
+              </div>
+              <span class="donut-legend-val">32% <small class="text-muted">(399)</small></span>
+            </div>
+            <div class="donut-legend-item">
+              <div class="donut-legend-label">
+                <span class="donut-dot" style="background-color: #c084fc"></span>
+                <span>Kitchen & Culinary</span>
+              </div>
+              <span class="donut-legend-val">22% <small class="text-muted">(275)</small></span>
+            </div>
+            <div class="donut-legend-item">
+              <div class="donut-legend-label">
+                <span class="donut-dot" style="background-color: #34d399"></span>
+                <span>Store Managers</span>
+              </div>
+              <span class="donut-legend-val">16% <small class="text-muted">(200)</small></span>
+            </div>
+            <div class="donut-legend-item">
+              <div class="donut-legend-label">
+                <span class="donut-dot" style="background-color: #fbbf24"></span>
+                <span>Delivery & Dispatch</span>
+              </div>
+              <span class="donut-legend-val">10% <small class="text-muted">(125)</small></span>
+            </div>
+            <div class="donut-legend-item">
+              <div class="donut-legend-label">
+                <span class="donut-dot" style="background-color: #f472b6"></span>
+                <span>Warehouse & Supply</span>
+              </div>
+              <span class="donut-legend-val">8% <small class="text-muted">(100)</small></span>
+            </div>
+            <div class="donut-legend-item">
+              <div class="donut-legend-label">
+                <span class="donut-dot" style="background-color: #38bdf8"></span>
+                <span>Marketing & Care</span>
+              </div>
+              <span class="donut-legend-val">7% <small class="text-muted">(87)</small></span>
+            </div>
+            <div class="donut-legend-item">
+              <div class="donut-legend-label">
+                <span class="donut-dot" style="background-color: #a78bfa"></span>
+                <span>HQ & Operations</span>
+              </div>
+              <span class="donut-legend-val">5% <small class="text-muted">(62)</small></span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <span
-      class="badge bg-primary-subtle text-primary font-semibold px-3 py-2 rounded-pill mb-3"
-      style="font-size: 0.8rem; letter-spacing: 0.05em"
-      >{{ 'common.systemNotice' | translate }}</span
-    >
-    <h2 class="fw-bold text-dark mb-2" style="font-size: 1.75rem">
-      {{ 'common.featureModuleTitle' | translate }}
-    </h2>
-    <p class="text-muted mb-4" style="font-size: 0.95rem; line-height: 1.6">
-      {{ 'common.featureModuleMessage' | translate }}
-    </p>
+  </div>
+</div>
+
+<!-- Middle-Bottom Row: Swapped F&B Activity Log (Col 4) & Store Service Requests (Col 8) -->
+<div class="row g-3 mb-4">
+  <!-- F&B Activity Log (Col 4 - Reduced Width) -->
+  <div class="col-12 col-xl-4">
+    <div class="erp-card d-flex flex-column justify-content-between">
+      <div>
+        <div class="card-header-flex">
+          <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <span
+                class="badge badge-rose fw-bold px-2.5 py-1 rounded-pill"
+                style="font-size: 0.75rem"
+              >
+                <i class="fa-solid fa-clock-rotate-left me-1"></i>
+                Live Activity Feed
+              </span>
+            </div>
+            <h3 class="card-title-main mb-0">F&B Chain Operations Log</h3>
+          </div>
+        </div>
+
+        <div class="timeline-activity-list">
+          <!-- Activity 1 -->
+          <div class="timeline-activity-item">
+            <div class="timeline-icon-box timeline-icon-blue">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <div class="timeline-content">
+              <h4 class="timeline-title">Weekly Roster & Shift Schedule Approved</h4>
+              <p class="timeline-actor">
+                Approved shift schedule for 18 Coffee & Bistro stores (Week 25)
+              </p>
+            </div>
+            <div class="timeline-time">10 min ago</div>
+          </div>
+
+          <!-- Activity 2 -->
+          <div class="timeline-activity-item">
+            <div class="timeline-icon-box timeline-icon-green">
+              <i class="fa-solid fa-mug-hot"></i>
+            </div>
+            <div class="timeline-content">
+              <h4 class="timeline-title">Senior Barista Certification Passed</h4>
+              <p class="timeline-actor">
+                Nguyen Van An completed Master Barista training at Outlet #01
+              </p>
+            </div>
+            <div class="timeline-time">25 min ago</div>
+          </div>
+
+          <!-- Activity 3 -->
+          <div class="timeline-activity-item">
+            <div class="timeline-icon-box timeline-icon-purple">
+              <i class="fa-solid fa-boxes-packing"></i>
+            </div>
+            <div class="timeline-content">
+              <h4 class="timeline-title">Coffee Beans & Fresh Produce Inbound</h4>
+              <p class="timeline-actor">
+                500kg Arabica Beans & supplies delivered to Central Warehouse
+              </p>
+            </div>
+            <div class="timeline-time">1 hr ago</div>
+          </div>
+
+          <!-- Activity 4 -->
+          <div class="timeline-activity-item">
+            <div class="timeline-icon-box timeline-icon-orange">
+              <i class="fa-solid fa-file-invoice-dollar"></i>
+            </div>
+            <div class="timeline-content">
+              <h4 class="timeline-title">Monthly F&B Payroll Processed</h4>
+              <p class="timeline-actor">Disbursed June payroll for 1,248 chain staff & chefs</p>
+            </div>
+            <div class="timeline-time">2 hr ago</div>
+          </div>
+
+          <!-- Activity 5 -->
+          <div class="timeline-activity-item">
+            <div class="timeline-icon-box timeline-icon-pink">
+              <i class="fa-solid fa-shield-cat"></i>
+            </div>
+            <div class="timeline-content">
+              <h4 class="timeline-title">Food Safety Inspection Passed</h4>
+              <p class="timeline-actor">Outlet #04 passed ISO 22000 Food Safety Audit</p>
+            </div>
+            <div class="timeline-time">3 hr ago</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-3 border-top text-center mt-2">
+        <a
+          href="javascript:void(0)"
+          class="text-primary font-semibold text-decoration-none"
+          style="font-size: 0.85rem"
+        >
+          View All Operations Logs
+          <i class="fa-solid fa-chevron-right ms-1" style="font-size: 0.75rem"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Store Service Requests Card (Col 8 - Expanded Width) -->
+  <div class="col-12 col-xl-8">
+    <div class="erp-card d-flex flex-column justify-content-between">
+      <div>
+        <div class="card-header-flex">
+          <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <span
+                class="badge badge-orange fw-bold px-2.5 py-1 rounded-pill"
+                style="font-size: 0.75rem"
+              >
+                <i class="fa-solid fa-clipboard-list me-1"></i> 6 Active Requests
+              </span>
+            </div>
+            <h3 class="card-title-main mb-0">Store Service Requests & Requisitions</h3>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-erp align-middle">
+            <thead>
+              <tr>
+                <th>STORE / OUTLET</th>
+                <th>REQUEST TYPE</th>
+                <th>DETAILS / SPECIFICATION</th>
+                <th>PRIORITY</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold text-dark">Outlet #01 (Central)</td>
+                <td>
+                  <span class="badge-soft badge-purple"
+                    ><i class="fa-solid fa-boxes-stacked"></i> Inventory</span
+                  >
+                </td>
+                <td class="text-muted fw-semibold">200kg Arabica Beans & Premium Syrups</td>
+                <td>
+                  <span class="priority-badge badge-rose">High</span>
+                </td>
+                <td>
+                  <span class="badge-soft badge-amber">Pending Review</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="fw-bold text-dark">Outlet #04 (Skyline)</td>
+                <td>
+                  <span class="badge-soft badge-orange"
+                    ><i class="fa-solid fa-user-plus"></i> Staff Hiring</span
+                  >
+                </td>
+                <td class="text-muted fw-semibold">2 Senior Baristas & 3 Kitchen Assistants</td>
+                <td>
+                  <span class="priority-badge badge-purple">Medium</span>
+                </td>
+                <td>
+                  <span class="badge-soft badge-green">Approved</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="fw-bold text-dark">Outlet #07 (Express)</td>
+                <td>
+                  <span class="badge-soft badge-amber"
+                    ><i class="fa-solid fa-screwdriver-wrench"></i> Equipment</span
+                  >
+                </td>
+                <td class="text-muted fw-semibold">Espresso Machine #02 Maintenance</td>
+                <td>
+                  <span class="priority-badge badge-red">Urgent</span>
+                </td>
+                <td>
+                  <span class="badge-soft badge-red">In Repair</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="fw-bold text-dark">Outlet #02 (Garden)</td>
+                <td>
+                  <span class="badge-soft badge-cyan"
+                    ><i class="fa-solid fa-box-open"></i> Supplies</span
+                  >
+                </td>
+                <td class="text-muted fw-semibold">1,000 Eco Takeaway Cups & Straws</td>
+                <td>
+                  <span class="priority-badge badge-blue">Normal</span>
+                </td>
+                <td>
+                  <span class="badge-soft badge-cyan">Dispatched</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="fw-bold text-dark">Outlet #12 (Gourmet)</td>
+                <td>
+                  <span class="badge-soft badge-rose"
+                    ><i class="fa-solid fa-tablet-screen-button"></i> POS Hardware</span
+                  >
+                </td>
+                <td class="text-muted fw-semibold">2 Wireless Mobile Ordering Tablets</td>
+                <td>
+                  <span class="priority-badge badge-purple">Medium</span>
+                </td>
+                <td>
+                  <span class="badge-soft badge-amber">Pending Review</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="fw-bold text-dark">Outlet #09 (Harbor)</td>
+                <td>
+                  <span class="badge-soft badge-purple"
+                    ><i class="fa-solid fa-boxes-stacked"></i> Inventory</span
+                  >
+                </td>
+                <td class="text-muted fw-semibold">150 Cartons Organic Fresh Milk</td>
+                <td>
+                  <span class="priority-badge badge-rose">High</span>
+                </td>
+                <td>
+                  <span class="badge-soft badge-amber">Pending Review</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="pt-3 border-top text-center mt-2">
+        <a
+          href="javascript:void(0)"
+          class="text-primary font-semibold text-decoration-none"
+          style="font-size: 0.85rem"
+        >
+          View All Store Requests
+          <i class="fa-solid fa-chevron-right ms-1" style="font-size: 0.75rem"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Employee Org Chart Section (ApexTree Rich Node Card) -->
+<div class="row g-3 mb-4">
+  <div class="col-12">
+    <div class="erp-card">
+      <div class="card-header-flex align-items-center justify-content-between flex-wrap gap-3 pb-3">
+        <div>
+          <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
+            <span
+              class="badge badge-indigo fw-semibold px-2.5 py-1 rounded-pill"
+              style="font-size: 0.75rem"
+            >
+              <i class="fa-solid fa-sitemap me-1"></i> ApexTree Org Engine
+            </span>
+            <span
+              class="badge badge-teal fw-semibold px-2.5 py-1 rounded-pill"
+              style="font-size: 0.75rem"
+            >
+              <i class="fa-solid fa-users-viewfinder me-1"></i> 1,248 Active Personnel
+            </span>
+          </div>
+          <h3 class="card-title-main mb-0 d-flex align-items-center gap-2">
+            <span>Employee Organizational Structure Hierarchy</span>
+          </h3>
+        </div>
+      </div>
+
+      <!-- ApexTree Org Canvas Wrapper -->
+      <div class="apextree-container-wrapper position-relative mt-3">
+        <div #chartEmployeeOrgTree id="chartEmployeeOrgTree" class="apextree-canvas-area"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Row: ApexMaps Global Distribution Map -->
+<div class="row g-3 mb-4">
+  <div class="col-12">
+    <div class="erp-card">
+      <div class="card-header-flex align-items-center justify-content-between flex-wrap gap-3 pb-3">
+        <div>
+          <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
+            <span
+              class="badge badge-indigo fw-semibold px-2.5 py-1 rounded-pill"
+              style="font-size: 0.75rem"
+            >
+              <i class="fa-solid fa-earth-americas me-1"></i> ApexMaps Geo Engine
+            </span>
+            <span
+              class="badge badge-teal fw-semibold px-2.5 py-1 rounded-pill"
+              style="font-size: 0.75rem"
+            >
+              <i class="fa-solid fa-globe me-1"></i> Global Coverage
+            </span>
+          </div>
+          <h3 class="card-title-main mb-0 d-flex align-items-center gap-2">
+            <span>Global Workforce & Location Distribution Map</span>
+          </h3>
+        </div>
+      </div>
+
+      <!-- ApexMaps Canvas Wrapper -->
+      <div class="position-relative mt-3">
+        <div #apexMapContainer id="map" style="width: 100%; min-height: 560px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Top Performing Outlets & Stores Ranking -->
+<div class="row g-3">
+  <div class="col-12">
+    <div class="erp-card">
+      <div class="card-header-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div>
+          <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
+            <span
+              class="badge badge-amber fw-bold px-2.5 py-1 rounded-pill"
+              style="font-size: 0.75rem"
+            >
+              <i class="fa-solid fa-trophy me-1"></i> Performance Leaderboard
+            </span>
+            <span
+              class="badge badge-purple fw-bold px-2.5 py-1 rounded-pill"
+              style="font-size: 0.75rem"
+            >
+              <i class="fa-solid fa-store me-1"></i> 18 Outlets Ranked
+            </span>
+          </div>
+          <h3 class="card-title-main mb-0">Top Performing Outlets & Stores Ranking</h3>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-erp align-middle">
+          <thead>
+            <tr>
+              <th>RANK</th>
+              <th>STORE ID</th>
+              <th>OUTLET / BRANCH NAME</th>
+              <th>F&B CONCEPT</th>
+              <th>MONTHLY REVENUE</th>
+              <th>MoM GROWTH</th>
+              <th>STORE MANAGER</th>
+              <th>STAFF COUNT</th>
+              <th>STATUS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="rank-badge-gold">#1</span></td>
+              <td class="fw-bold text-muted">STR-101</td>
+              <td>
+                <div class="table-user-cell">
+                  <img
+                    src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=80&auto=format&fit=crop&q=80"
+                    alt="Outlet 01"
+                    class="table-user-avatar"
+                  />
+                  <div>
+                    <span class="table-user-name">Nexus Coffee Central - Outlet #01</span>
+                    <div class="text-muted" style="font-size: 0.75rem">
+                      District 1, Flagship Roastery
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td class="fw-semibold">Coffee & Roastery</td>
+              <td class="text-dark fw-bold">$98,500</td>
+              <td>
+                <span class="up-green fw-bold"
+                  ><i class="fa-solid fa-arrow-up me-1"></i>+14.2%</span
+                >
+              </td>
+              <td class="text-muted">Tristan Nguyen</td>
+              <td class="text-muted fw-semibold">142 Staff</td>
+              <td>
+                <span class="badge-soft badge-amber"
+                  ><i class="fa-solid fa-crown"></i> Top Revenue</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td><span class="rank-badge-silver">#2</span></td>
+              <td class="fw-bold text-muted">STR-104</td>
+              <td>
+                <div class="table-user-cell">
+                  <img
+                    src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=80&auto=format&fit=crop&q=80"
+                    alt="Outlet 04"
+                    class="table-user-avatar"
+                  />
+                  <div>
+                    <span class="table-user-name">Nexus Bistro Skyline - Outlet #04</span>
+                    <div class="text-muted" style="font-size: 0.75rem">Skyline Tower, Floor 45</div>
+                  </div>
+                </div>
+              </td>
+              <td class="fw-semibold">Fine Dining & Lounge</td>
+              <td class="text-dark fw-bold">$85,200</td>
+              <td>
+                <span class="up-green fw-bold"
+                  ><i class="fa-solid fa-arrow-up me-1"></i>+11.8%</span
+                >
+              </td>
+              <td class="text-muted">Elena Rostova</td>
+              <td class="text-muted fw-semibold">118 Staff</td>
+              <td>
+                <span class="badge-soft badge-orange"
+                  ><i class="fa-solid fa-star"></i> Top Performer</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td><span class="rank-badge-bronze">#3</span></td>
+              <td class="fw-bold text-muted">STR-107</td>
+              <td>
+                <div class="table-user-cell">
+                  <img
+                    src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=80&auto=format&fit=crop&q=80"
+                    alt="Outlet 07"
+                    class="table-user-avatar"
+                  />
+                  <div>
+                    <span class="table-user-name">Nexus Roast & Brew - Outlet #07</span>
+                    <div class="text-muted" style="font-size: 0.75rem">Metro Station Hub</div>
+                  </div>
+                </div>
+              </td>
+              <td class="fw-semibold">Express Coffee Bar</td>
+              <td class="text-dark fw-bold">$74,600</td>
+              <td>
+                <span class="down-red fw-bold"
+                  ><i class="fa-solid fa-arrow-down me-1"></i>-2.4%</span
+                >
+              </td>
+              <td class="text-muted">Marco Rossi</td>
+              <td class="text-muted fw-semibold">96 Staff</td>
+              <td>
+                <span class="badge-soft badge-green"
+                  ><i class="fa-solid fa-circle-check"></i> Active</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td><span class="rank-badge-normal">#4</span></td>
+              <td class="fw-bold text-muted">STR-102</td>
+              <td>
+                <div class="table-user-cell">
+                  <img
+                    src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=80&auto=format&fit=crop&q=80"
+                    alt="Outlet 02"
+                    class="table-user-avatar"
+                  />
+                  <div>
+                    <span class="table-user-name">Nexus Garden Cafe - Outlet #02</span>
+                    <div class="text-muted" style="font-size: 0.75rem">Riverside Promenade</div>
+                  </div>
+                </div>
+              </td>
+              <td class="fw-semibold">Garden Cafe & Bakery</td>
+              <td class="text-dark fw-bold">$68,400</td>
+              <td>
+                <span class="up-green fw-bold"><i class="fa-solid fa-arrow-up me-1"></i>+7.1%</span>
+              </td>
+              <td class="text-muted">Sophia Chen</td>
+              <td class="text-muted fw-semibold">85 Staff</td>
+              <td>
+                <span class="badge-soft badge-green"
+                  ><i class="fa-solid fa-circle-check"></i> Active</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td><span class="rank-badge-normal">#5</span></td>
+              <td class="fw-bold text-muted">STR-112</td>
+              <td>
+                <div class="table-user-cell">
+                  <img
+                    src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=80&auto=format&fit=crop&q=80"
+                    alt="Outlet 12"
+                    class="table-user-avatar"
+                  />
+                  <div>
+                    <span class="table-user-name">Nexus Gourmet Lounge - Outlet #12</span>
+                    <div class="text-muted" style="font-size: 0.75rem">Marina Bay Walk</div>
+                  </div>
+                </div>
+              </td>
+              <td class="fw-semibold">Restaurant & Bar</td>
+              <td class="text-dark fw-bold">$59,100</td>
+              <td>
+                <span class="down-red fw-bold"
+                  ><i class="fa-solid fa-arrow-down me-1"></i>-1.8%</span
+                >
+              </td>
+              <td class="text-muted">David Kim</td>
+              <td class="text-muted fw-semibold">72 Staff</td>
+              <td>
+                <span class="badge-soft badge-indigo"
+                  ><i class="fa-solid fa-shield-halved"></i> Audit Passed</span
+                >
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </div>
