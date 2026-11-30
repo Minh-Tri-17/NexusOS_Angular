@@ -686,6 +686,18 @@ export class Candidate {
     modalRef.componentInstance.initUpdateForm(item);
   }
 
+  handleEditFromDetail(modal: { close: () => void }, item: CandidateModel) {
+    modal.close();
+    const modalRef = this.modal.open(CandidateModal, {
+      size: 'lg',
+      centered: true,
+      scrollable: true,
+      windowClass: 'custom-modal',
+    });
+    modalRef.componentInstance.saveSuccess.subscribe(() => this.loadListData());
+    modalRef.componentInstance.initUpdateForm(item);
+  }
+
   getSelectedItem(): CandidateModel | null {
     const idsArray = Array.from(this.selectedIds());
     if (idsArray.length !== 1) return null;

@@ -266,7 +266,10 @@
     "managerName": "直属主管",
     "contractName": "合同名称",
     "contractTypeName": "合同类型",
-    "codeHint": "员工识别码"
+    "codeHint": "员工识别码",
+    "detailProfileEyebrow": "人力资源员工档案",
+    "viewProfile": "查看档案",
+    "action": "操作"
   },
   "role": {
     "title": "角色与权限管理",

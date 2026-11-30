@@ -266,7 +266,10 @@
     "managerName": "Người quản lý",
     "contractName": "Tên hợp đồng",
     "contractTypeName": "Loại hợp đồng",
-    "codeHint": "Mã định danh nhân viên"
+    "codeHint": "Mã định danh nhân viên",
+    "detailProfileEyebrow": "HỒ SƠ NHÂN SỰ CHI TIẾT",
+    "viewProfile": "Xem hồ sơ",
+    "action": "Thao tác"
   },
   "role": {
     "title": "Quản lý vai trò & quyền hạn",

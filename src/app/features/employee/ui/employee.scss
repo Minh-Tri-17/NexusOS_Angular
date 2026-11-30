@@ -535,3 +535,13 @@
   color: var(--text-main, #1e293b);
   font-weight: 600;
 }
+
+.emp-table-name-link {
+  cursor: pointer;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: var(--primary-600, #2563eb) !important;
+    text-decoration: underline;
+  }
+}

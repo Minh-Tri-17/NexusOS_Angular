@@ -309,7 +309,12 @@
                   }}</span
                 >
               }
-              <button class="emp-card-view-btn" title="View Profile">
+              <button
+                type="button"
+                class="emp-card-view-btn"
+                [title]="'employee.viewProfile' | translate"
+                (click)="openDetailModal(empDetailModalTpl, employee)"
+              >
                 <i class="fa-regular fa-eye"></i>
               </button>
             </div>
@@ -402,6 +407,7 @@
               />
             </th>
             <th class="text-center" style="width: 50px">#</th>
+            <th class="text-center" style="width: 60px">{{ 'employee.action' | translate }}</th>
             @for (column of employeeColumns; track column) {
               <th>{{ 'employee.' + column | translate }}</th>
             }
@@ -426,6 +432,17 @@
                 </td>
                 <td class="td-cell text-center">{{ fromRecord() + idx }}</td>
 
+                <td class="text-center">
+                  <button
+                    type="button"
+                    class="btn-action-eye"
+                    [title]="'employee.viewProfile' | translate"
+                    (click)="openDetailModal(empDetailModalTpl, employee)"
+                  >
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </td>
+
                 <td class="text-nowrap">
                   @if (employee.employeeCode) {
                     <span class="badge-soft badge-blue">#{{ employee.employeeCode }}</span>
@@ -437,8 +454,11 @@
                 <td class="text-nowrap">
                   @if (employee.employeeName) {
                     <div
-                      class="fw-semibold text-main"
+                      role="button"
+                      class="fw-semibold text-main emp-table-name-link"
                       [class.text-decoration-line-through]="filterIsDelete()"
+                      [title]="'employee.viewProfile' | translate"
+                      (click)="openDetailModal(empDetailModalTpl, employee)"
                     >
                       {{ employee.employeeName }}
                     </div>
@@ -742,3 +762,348 @@
     [pageCount]="pageCount()"
   ></app-pagination>
 </div>
+
+<!-- ==========================================
+     EMPLOYEE DETAIL PROFILE MODAL
+     ========================================== -->
+<ng-template #empDetailModalTpl let-modal>
+  @if (detailEmployee(); as item) {
+    <div class="emp-detail-modal-shell">
+      <div class="modal-bg-glow"></div>
+      <div class="modal-top-accent-bar"></div>
+
+      <!-- Modal Header -->
+      <div
+        class="modal-header border-0 px-4 pt-4 pb-3 position-relative d-flex align-items-start justify-content-between z-1"
+      >
+        <div class="d-flex align-items-center gap-3">
+          <div class="app-modal-avatar-wrap">
+            <img
+              [src]="
+                item.photo ||
+                (item.gender === Gender.Male
+                  ? '/images/avatar-male.jpg'
+                  : '/images/avatar-female.jpg')
+              "
+              [alt]="item.employeeName"
+            />
+          </div>
+          <div>
+            <div class="modal-eyebrow-tag mb-1">
+              <span class="eyebrow-dot"></span> {{ 'employee.detailProfileEyebrow' | translate }}
+            </div>
+            <h5 class="modal-title fw-bold text-dark mb-0 d-flex align-items-center flex-wrap gap-2">
+              <span>{{ item.employeeName }}</span>
+              @if (item.employeeCode) {
+                <span class="emp-card-id-chip">{{ item.employeeCode }}</span>
+              }
+            </h5>
+            <div class="d-flex align-items-center flex-wrap gap-2 mt-1">
+              <span class="text-muted small fw-medium">{{ item.jobTitleName | fallback }}</span>
+              <div class="app-modal-hero-badges d-inline-flex align-items-center flex-wrap gap-2 ms-1">
+                @if (item.departmentName) {
+                  <span class="badge-soft badge-blue">
+                    <i class="fa-solid fa-building"></i> {{ item.departmentName }}
+                  </span>
+                }
+                @if (item.contractTypeName) {
+                  <span class="badge-soft badge-indigo">
+                    <i class="fa-solid fa-file-contract"></i> {{ item.contractTypeName }}
+                  </span>
+                }
+                @if (item.employmentStatus) {
+                  <span
+                    class="badge-soft"
+                    [class]="
+                      employmentStatusConfig[item.employmentStatus]?.cssClass ?? 'badge-secondary'
+                    "
+                  >
+                    @if (employmentStatusConfig[item.employmentStatus]?.icon) {
+                      <i
+                        class="fa-solid"
+                        [class]="employmentStatusConfig[item.employmentStatus]!.icon"
+                      ></i>
+                    }
+                    {{
+                      employmentStatusConfig[item.employmentStatus]?.label
+                        ? (employmentStatusConfig[item.employmentStatus]!.label | translate)
+                        : item.employmentStatus
+                    }}
+                  </span>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <button
+            type="button"
+            class="custom-btn-close ms-1"
+            (click)="modal.dismiss()"
+            aria-label="Close"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Body -->
+      <div class="modal-body px-4 py-3 position-relative z-1 app-modal-body">
+        <!-- Section 1: Contact & Organization -->
+        <p class="app-modal-section-title">{{ 'employee.contactAndOrg' | translate }}</p>
+        <div class="app-modal-info-grid">
+          <div class="app-modal-info-item">
+            <div class="app-modal-info-icon blue"><i class="fa-solid fa-envelope"></i></div>
+            <div class="app-modal-info-text">
+              <div class="app-modal-info-label">{{ 'employee.email' | translate }}</div>
+              <div class="app-modal-info-value">{{ item.email | fallback }}</div>
+            </div>
+          </div>
+          <div class="app-modal-info-item">
+            <div class="app-modal-info-icon green"><i class="fa-solid fa-phone"></i></div>
+            <div class="app-modal-info-text">
+              <div class="app-modal-info-label">{{ 'employee.phoneNumber' | translate }}</div>
+              <div class="app-modal-info-value">{{ item.phoneNumber | fallback }}</div>
+            </div>
+          </div>
+          <div class="app-modal-info-item">
+            <div class="app-modal-info-icon purple"><i class="fa-solid fa-user-tie"></i></div>
+            <div class="app-modal-info-text">
+              <div class="app-modal-info-label">{{ 'employee.managerName' | translate }}</div>
+              <div class="app-modal-info-value">{{ item.managerName | fallback }}</div>
+            </div>
+          </div>
+          <div class="app-modal-info-item">
+            <div class="app-modal-info-icon rose"><i class="fa-solid fa-store"></i></div>
+            <div class="app-modal-info-text">
+              <div class="app-modal-info-label">{{ 'employee.storeName' | translate }}</div>
+              <div class="app-modal-info-value">
+                {{ item.storeName | fallback }}
+                @if (item.isMultiStore) {
+                  <span class="badge-soft badge-teal ms-1">{{ 'employee.isMultiStore' | translate }}</span>
+                }
+              </div>
+            </div>
+          </div>
+          <div class="app-modal-info-item">
+            <div class="app-modal-info-icon teal"><i class="fa-solid fa-calendar-check"></i></div>
+            <div class="app-modal-info-text">
+              <div class="app-modal-info-label">{{ 'employee.hireDate' | translate }}</div>
+              <div class="app-modal-info-value">
+                @if (item.hireDate) {
+                  {{ item.hireDate | date: 'mediumDate' }}
+                } @else {
+                  —
+                }
+              </div>
+            </div>
+          </div>
+          <div class="app-modal-info-item">
+            <div class="app-modal-info-icon indigo"><i class="fa-solid fa-file-signature"></i></div>
+            <div class="app-modal-info-text">
+              <div class="app-modal-info-label">{{ 'employee.contractName' | translate }}</div>
+              <div class="app-modal-info-value">
+                {{ item.contractName || item.contractTypeName | fallback }}
+              </div>
+            </div>
+          </div>
+          @if (item.terminationDate) {
+            <div class="app-modal-info-item">
+              <div class="app-modal-info-icon amber"><i class="fa-solid fa-calendar-xmark"></i></div>
+              <div class="app-modal-info-text">
+                <div class="app-modal-info-label">{{ 'employee.terminationDate' | translate }}</div>
+                <div class="app-modal-info-value">
+                  {{ item.terminationDate | date: 'mediumDate' }}
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Section 2: Personal Information & Address -->
+        <p class="app-modal-section-title">{{ 'employee.personalInfo' | translate }}</p>
+        <div class="app-modal-info-grid">
+          <div class="app-modal-info-item">
+            <div class="app-modal-info-icon rose"><i class="fa-solid fa-cake-candles"></i></div>
+            <div class="app-modal-info-text">
+              <div class="app-modal-info-label">{{ 'employee.dateOfBirth' | translate }}</div>
+              <div class="app-modal-info-value">
+                @if (item.dateOfBirth) {
+                  {{ item.dateOfBirth | date: 'mediumDate' }}
+                } @else {
+                  —
+                }
+              </div>
+            </div>
+          </div>
+          <div class="app-modal-info-item">
+            <div class="app-modal-info-icon purple"><i class="fa-solid fa-venus-mars"></i></div>
+            <div class="app-modal-info-text">
+              <div class="app-modal-info-label">{{ 'employee.gender' | translate }}</div>
+              <div class="app-modal-info-value">
+                @if (item.gender) {
+                  {{
+                    genderConfig[item.gender]?.label
+                      ? (genderConfig[item.gender]!.label | translate)
+                      : item.gender
+                  }}
+                } @else {
+                  —
+                }
+              </div>
+            </div>
+          </div>
+          <div class="app-modal-info-item">
+            <div class="app-modal-info-icon blue"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="app-modal-info-text">
+              <div class="app-modal-info-label">{{ 'employee.educationLevel' | translate }}</div>
+              <div class="app-modal-info-value">
+                @if (item.educationLevel) {
+                  {{
+                    educationLevelConfig[item.educationLevel]?.label
+                      ? (educationLevelConfig[item.educationLevel]!.label | translate)
+                      : item.educationLevel
+                  }}
+                } @else {
+                  —
+                }
+              </div>
+            </div>
+          </div>
+          <div class="app-modal-info-item">
+            <div class="app-modal-info-icon teal"><i class="fa-solid fa-flag"></i></div>
+            <div class="app-modal-info-text">
+              <div class="app-modal-info-label">{{ 'employee.countryName' | translate }}</div>
+              <div class="app-modal-info-value">{{ getFullLocation(item) | fallback }}</div>
+            </div>
+          </div>
+          <div class="app-modal-info-item" style="grid-column: 1 / -1">
+            <div class="app-modal-info-icon amber"><i class="fa-solid fa-house-chimney"></i></div>
+            <div class="app-modal-info-text">
+              <div class="app-modal-info-label">{{ 'employee.address' | translate }}</div>
+              <div class="app-modal-info-value">{{ item.address | fallback }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Legal, Insurance & Tax -->
+        <p class="app-modal-section-title">{{ 'employee.legalAndInsurance' | translate }}</p>
+        <div class="app-modal-info-grid">
+          <div class="app-modal-info-item">
+            <div class="app-modal-info-icon blue"><i class="fa-solid fa-id-card"></i></div>
+            <div class="app-modal-info-text">
+              <div class="app-modal-info-label">{{ 'employee.identityNumber' | translate }}</div>
+              <div class="app-modal-info-value">{{ item.identityNumber | fallback }}</div>
+            </div>
+          </div>
+          <div class="app-modal-info-item">
+            <div class="app-modal-info-icon green"><i class="fa-solid fa-receipt"></i></div>
+            <div class="app-modal-info-text">
+              <div class="app-modal-info-label">{{ 'employee.taxCode' | translate }}</div>
+              <div class="app-modal-info-value">{{ item.taxCode | fallback }}</div>
+            </div>
+          </div>
+          <div class="app-modal-info-item">
+            <div class="app-modal-info-icon teal"><i class="fa-solid fa-book-medical"></i></div>
+            <div class="app-modal-info-text">
+              <div class="app-modal-info-label">
+                {{ 'employee.socialInsuranceNumber' | translate }}
+              </div>
+              <div class="app-modal-info-value">{{ item.socialInsuranceNumber | fallback }}</div>
+            </div>
+          </div>
+          <div class="app-modal-info-item">
+            <div class="app-modal-info-icon rose"><i class="fa-solid fa-shield-heart"></i></div>
+            <div class="app-modal-info-text">
+              <div class="app-modal-info-label">
+                {{ 'employee.healthInsuranceNumber' | translate }}
+              </div>
+              <div class="app-modal-info-value">{{ item.healthInsuranceNumber | fallback }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 4: Banking & Emergency Contact -->
+        <p class="app-modal-section-title">{{ 'employee.bankingAndEmergency' | translate }}</p>
+        <div class="app-modal-info-grid">
+          <div class="app-modal-info-item">
+            <div class="app-modal-info-icon blue">
+              <i class="fa-solid fa-building-columns"></i>
+            </div>
+            <div class="app-modal-info-text">
+              <div class="app-modal-info-label">{{ 'employee.bankName' | translate }}</div>
+              <div class="app-modal-info-value">{{ item.bankName | fallback }}</div>
+            </div>
+          </div>
+          <div class="app-modal-info-item">
+            <div class="app-modal-info-icon indigo"><i class="fa-solid fa-credit-card"></i></div>
+            <div class="app-modal-info-text">
+              <div class="app-modal-info-label">{{ 'employee.bankAccountNumber' | translate }}</div>
+              <div class="app-modal-info-value">{{ item.bankAccountNumber | fallback }}</div>
+            </div>
+          </div>
+          <div class="app-modal-info-item">
+            <div class="app-modal-info-icon amber"><i class="fa-solid fa-user-shield"></i></div>
+            <div class="app-modal-info-text">
+              <div class="app-modal-info-label">
+                {{ 'employee.emergencyContactName' | translate }}
+              </div>
+              <div class="app-modal-info-value">{{ item.emergencyContactName | fallback }}</div>
+            </div>
+          </div>
+          <div class="app-modal-info-item">
+            <div class="app-modal-info-icon green"><i class="fa-solid fa-phone-volume"></i></div>
+            <div class="app-modal-info-text">
+              <div class="app-modal-info-label">
+                {{ 'employee.emergencyContactPhone' | translate }}
+              </div>
+              <div class="app-modal-info-value">{{ item.emergencyContactPhone | fallback }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 5: Note -->
+        @if (item.note) {
+          <p class="app-modal-section-title">{{ 'common.note' | translate }}</p>
+          <div class="p-3 bg-light rounded-3 border mb-2">
+            <p class="small text-muted mb-0">{{ item.note }}</p>
+          </div>
+        }
+      </div>
+
+      <!-- Modal Footer -->
+      <div
+        class="modal-footer px-4 py-3 border-top-0 d-flex align-items-center justify-content-between modal-footer-custom z-1"
+      >
+        <div class="d-none d-md-flex align-items-center gap-2 text-muted small">
+          <i class="fa-solid fa-shield-halved text-primary opacity-75"></i>
+          <span>{{ 'common.enterpriseEncrypted' | translate }}</span>
+          <span class="modal-footer-divider"></span>
+          <span class="d-inline-flex align-items-center gap-1">
+            <kbd class="kbd-badge">ESC</kbd> {{ 'common.close' | translate }}
+          </span>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 ms-auto">
+          @if (authService.hasPermission(permissions.update) && !filterIsDelete()) {
+            <button
+              type="button"
+              class="btn btn-sm btn-pastel-primary px-3 py-2 rounded-3"
+              (click)="handleEditFromDetail(modal, item)"
+            >
+              <i class="fa-solid fa-pen-to-square me-1"></i> {{ 'common.edit' | translate }}
+            </button>
+          }
+          <button
+            type="button"
+            class="btn btn-sm btn-pastel-slate px-3 py-2 rounded-3"
+            (click)="modal.close()"
+          >
+            <i class="fa-solid fa-xmark me-1"></i> {{ 'common.close' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</ng-template>

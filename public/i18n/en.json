@@ -266,7 +266,10 @@
     "managerName": "Manager",
     "contractName": "Contract Name",
     "contractTypeName": "Contract Type",
-    "codeHint": "Employee identification code"
+    "codeHint": "Employee identification code",
+    "detailProfileEyebrow": "HRM EMPLOYEE DIRECTORY",
+    "viewProfile": "View Profile",
+    "action": "Action"
   },
   "role": {
     "title": "Role & Permission Management",

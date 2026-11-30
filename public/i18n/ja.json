@@ -266,7 +266,10 @@
     "managerName": "管理者",
     "contractName": "契約名",
     "contractTypeName": "契約形態",
-    "codeHint": "従業員識別コード"
+    "codeHint": "従業員識別コード",
+    "detailProfileEyebrow": "人事・従業員詳細プロフィール",
+    "viewProfile": "プロフィールを見る",
+    "action": "操作"
   },
   "role": {
     "title": "役割・権限管理",

@@ -266,7 +266,10 @@
     "managerName": "Responsable",
     "contractName": "Nom du contrat",
     "contractTypeName": "Type de contrat",
-    "codeHint": "Code d'identification de l'employé"
+    "codeHint": "Code d'identification de l'employé",
+    "detailProfileEyebrow": "ANNUAIRE DES EMPLOYÉS RH",
+    "viewProfile": "Voir le profil",
+    "action": "Action"
   },
   "role": {
     "title": "Gestion des rôles & autorisations",

@@ -1,5 +1,14 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, effect, inject, Injector, linkedSignal, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  effect,
+  inject,
+  Injector,
+  linkedSignal,
+  signal,
+  TemplateRef,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -116,6 +125,7 @@ export class Employee {
   readonly selectedIds = signal<Set<string>>(new Set());
   readonly isLoading = signal(false);
   readonly isCardView = signal(true);
+  readonly detailEmployee = signal<EmployeeModel | null>(null);
 
   readonly pageIndex = linkedSignal({
     source: () => ({
@@ -379,6 +389,32 @@ export class Employee {
     //* subscribe() đăng ký nhận giá trị từ Observable, thực hiện hành động khi có giá trị mới
     modalRef.componentInstance.saveSuccess.subscribe(() => this.loadListData());
     modalRef.componentInstance.initUpdateForm(item);
+  }
+
+  openDetailModal(content: TemplateRef<unknown>, item: EmployeeModel) {
+    this.detailEmployee.set(item);
+    this.modal.open(content, {
+      size: 'lg',
+      centered: true,
+      scrollable: true,
+      windowClass: 'custom-modal',
+    });
+  }
+
+  handleEditFromDetail(modal: { close: () => void }, item: EmployeeModel) {
+    modal.close();
+    const modalRef = this.modal.open(EmployeeModal, {
+      size: 'lg',
+      centered: true,
+      scrollable: true,
+      windowClass: 'custom-modal',
+    });
+    modalRef.componentInstance.saveSuccess.subscribe(() => this.loadListData());
+    modalRef.componentInstance.initUpdateForm(item);
+  }
+
+  getFullLocation(item: EmployeeModel): string {
+    return [item.wardName, item.provinceName, item.countryName].filter(Boolean).join(', ');
   }
 
   getSelectedItem(): EmployeeModel | null {
