@@ -108,6 +108,47 @@ app-import {
   }
 }
 
+[data-theme='dark'] {
+  .import-dropzone {
+    border-color: rgba(129, 140, 248, 0.25);
+    background: rgba(129, 140, 248, 0.04);
+  }
+
+  .dropzone-icon {
+    background: linear-gradient(135deg, rgba(129, 140, 248, 0.2) 0%, rgba(167, 139, 250, 0.2) 100%);
+    color: #818cf8;
+  }
+
+  .file-preview-card {
+    background: rgba(129, 140, 248, 0.08);
+    border-color: rgba(129, 140, 248, 0.25);
+  }
+
+  .bg-soft-indigo {
+    background-color: rgba(129, 140, 248, 0.18) !important;
+  }
+
+  .custom-import-progress {
+    background: rgba(129, 140, 248, 0.15) !important;
+  }
+
+  .custom-radio-card {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-color: var(--border-color, #27272a) !important;
+
+    &:hover {
+      border-color: rgba(129, 140, 248, 0.4) !important;
+      background: rgba(129, 140, 248, 0.08) !important;
+    }
+
+    &:has(.form-check-input:checked) {
+      border-color: #818cf8 !important;
+      background: rgba(129, 140, 248, 0.12) !important;
+      box-shadow: 0 4px 14px -3px rgba(129, 140, 248, 0.2);
+    }
+  }
+}
+
 [data-theme='dark'] .custom-radio-card.disabled,
 [data-theme='dark'] .custom-radio-card:has(.form-check-input:disabled) {
   background: rgba(255, 255, 255, 0.02) !important;

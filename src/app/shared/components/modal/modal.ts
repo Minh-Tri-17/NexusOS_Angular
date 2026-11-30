@@ -7,7 +7,6 @@ import { BaseService } from '../../../core/services/base.service';
   exportAs: 'appModal',
   imports: [TranslatePipe],
   templateUrl: './modal.html',
-  styleUrl: './modal.scss',
   encapsulation: ViewEncapsulation.None,
 })
 export class Modal {

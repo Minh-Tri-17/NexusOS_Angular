@@ -13,7 +13,6 @@
       <input
         #topbarSearchInput
         type="text"
-        id="topbarSearchInput"
         placeholder="{{ 'header.searchPlaceholder' | translate }}"
         [value]="topbarSearchText()"
         (input)="topbarSearchText.set(topbarSearchInput.value)"
@@ -55,17 +54,11 @@
           <span class="badge-dot">3</span>
         </button>
 
-        <div
-          class="dropdown-menu dropdown-menu-end notif-dropdown p-0"
-          id="nexusNotifDropdownMenu"
-          ngbDropdownMenu
-        >
+        <div class="dropdown-menu dropdown-menu-end notif-dropdown p-0" ngbDropdownMenu>
           <div class="notif-header">
             <div class="notif-title">
               <i class="fa-solid fa-bell text-primary"></i> {{ 'header.notifications' | translate }}
-              <span class="notif-count-badge" id="dropdownUnreadBadge"
-                >3 {{ 'header.unread' | translate }}</span
-              >
+              <span class="notif-count-badge">3 {{ 'header.unread' | translate }}</span>
             </div>
             <button type="button" class="notif-action-btn">
               <i class="fa-solid fa-check-double me-1"></i> {{ 'header.markAllAsRead' | translate }}

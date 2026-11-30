@@ -211,3 +211,24 @@
   box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
   flex-shrink: 0;
 }
+
+:host-context([data-theme='dark']) .metric-pastel-icon-floating {
+  background: rgba(0, 0, 0, 0.35) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+}
+
+@media (max-width: 575.98px) {
+  .metric-card-pastel {
+    padding: 1.1rem 0.85rem;
+  }
+
+  .metric-pastel-val {
+    font-size: 1.55rem;
+  }
+
+  .metric-pastel-icon-floating {
+    width: 32px;
+    height: 32px;
+    font-size: 0.85rem;
+  }
+}

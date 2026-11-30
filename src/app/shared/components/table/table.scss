@@ -127,6 +127,14 @@ tr:hover td.col-pin,
   }
 }
 
+[data-theme='dark'] .app-list-table tbody tr.deleted-row {
+  background-color: rgba(239, 68, 68, 0.12) !important;
+
+  &:hover {
+    background-color: rgba(239, 68, 68, 0.18) !important;
+  }
+}
+
 .btn-action-eye {
   border: none;
   background: transparent;

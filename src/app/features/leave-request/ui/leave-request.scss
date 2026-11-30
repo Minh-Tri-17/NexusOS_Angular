@@ -39,3 +39,10 @@
   justify-content: center;
   padding: 2rem;
 }
+
+@media (max-width: 768px) {
+  .leave-emp-avatar {
+    width: 28px !important;
+    height: 28px !important;
+  }
+}

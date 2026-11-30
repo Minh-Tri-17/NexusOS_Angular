@@ -1004,11 +1004,6 @@
   --bs-dark-rgb: 248, 250, 252;
   --bs-body-color-rgb: 244, 244, 245;
 
-  .metric-pastel-icon-floating {
-    background: rgba(0, 0, 0, 0.35) !important;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
-  }
-
   .action-bar-divider {
     background-color: var(--border-color, #27272a);
   }
@@ -1091,72 +1086,12 @@
     border-top-color: var(--border-color, #27272a) !important;
   }
 
-  .import-dropzone {
-    border-color: rgba(129, 140, 248, 0.25);
-    background: rgba(129, 140, 248, 0.04);
-  }
-
-  .dropzone-icon {
-    background: linear-gradient(135deg, rgba(129, 140, 248, 0.2) 0%, rgba(167, 139, 250, 0.2) 100%);
-    color: #818cf8;
-  }
-
-  .file-preview-card {
-    background: rgba(129, 140, 248, 0.08);
-    border-color: rgba(129, 140, 248, 0.25);
-  }
-
-  .bg-soft-indigo {
-    background-color: rgba(129, 140, 248, 0.18) !important;
-  }
-
-  .custom-import-progress {
-    background: rgba(129, 140, 248, 0.15) !important;
-  }
-
-  .custom-radio-card {
-    background: rgba(255, 255, 255, 0.03) !important;
-    border-color: var(--border-color, #27272a) !important;
-
-    &:hover {
-      border-color: rgba(129, 140, 248, 0.4) !important;
-      background: rgba(129, 140, 248, 0.08) !important;
-    }
-
-    &:has(.form-check-input:checked) {
-      border-color: #818cf8 !important;
-      background: rgba(129, 140, 248, 0.12) !important;
-      box-shadow: 0 4px 14px -3px rgba(129, 140, 248, 0.2);
-    }
-  }
-
   .bg-soft-teal {
     background-color: rgba(45, 212, 191, 0.18) !important;
   }
 
   .text-purple {
     color: #a78bfa !important;
-  }
-
-  .app-page-btn:hover:not(:disabled):not(.active) {
-    background: rgba(59, 130, 246, 0.15);
-  }
-
-  .sidebar-system-status-card {
-    background: rgba(15, 23, 42, 0.65);
-    backdrop-filter: blur(12px);
-    border-color: rgba(255, 255, 255, 0.08);
-    box-shadow:
-      0 8px 24px -4px rgba(0, 0, 0, 0.4),
-      inset 0 1px 1px rgba(255, 255, 255, 0.05);
-  }
-
-  .status-indicator-pill .status-text {
-    color: #34d399;
-  }
-
-  .uptime-tag {
-    color: #34d399;
   }
 
   .emp-card:hover {
@@ -1167,12 +1102,6 @@
 
   .view-toggle-btn.active {
     background: #3b82f6;
-  }
-
-  .app-modal-skill-chip {
-    background: rgba(37, 99, 235, 0.15) !important;
-    color: #93c5fd !important;
-    border-color: rgba(37, 99, 235, 0.35) !important;
   }
 
   .pipeline-column {
@@ -1342,155 +1271,8 @@
     border: 1px solid rgba(253, 186, 116, 0.3);
   }
 
-  .notif-dropdown {
-    background-color: var(--bg-dropdown, #18181b);
-    border-color: var(--border-color, #27272a);
-    box-shadow:
-      0 20px 40px -10px rgba(0, 0, 0, 0.65),
-      0 8px 16px -4px rgba(0, 0, 0, 0.45);
-  }
-
-  .notif-header {
-    background-color: var(--bg-dropdown, #18181b);
-    border-bottom-color: var(--border-color, #27272a);
-  }
-
-  .notif-title {
-    color: var(--text-main, #f4f4f5);
-  }
-
-  .notif-count-badge {
-    background: rgba(129, 140, 248, 0.2);
-    color: #818cf8;
-  }
-
-  .notif-action-btn {
-    color: #818cf8;
-
-    &:hover {
-      background: rgba(129, 140, 248, 0.15);
-      color: #a5b4fc;
-    }
-  }
-
-  .notif-item:hover {
-    background-color: var(--bg-hover, #27272a);
-  }
-
-  .notif-item.unread {
-    background-color: rgba(99, 102, 241, 0.16) !important;
-    border-left: 3px solid #818cf8 !important;
-  }
-
-  .notif-item-title {
-    color: var(--text-main, #f4f4f5);
-  }
-
-  .notif-item-desc {
-    color: var(--text-muted, #a1a1aa);
-  }
-
-  .notif-time {
-    color: var(--text-light, #71717a);
-  }
-
-  .notif-footer {
-    background-color: var(--bg-dropdown, #18181b);
-    border-top-color: var(--border-color, #27272a);
-  }
-
-  .notif-show-more {
-    border-color: rgba(129, 140, 248, 0.3);
-    color: #818cf8;
-
-    &:hover {
-      background: rgba(129, 140, 248, 0.12);
-      border-color: #818cf8;
-      color: #a5b4fc;
-    }
-  }
-
-  .notif-modal-search-box input {
-    background-color: var(--bg-surface);
-    border-color: var(--border-color);
-    color: var(--text-main);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-
-    &:focus {
-      border-color: #818cf8;
-      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.25);
-      background-color: var(--bg-surface);
-    }
-  }
-
-  .notif-modal-search-box i {
-    color: var(--text-muted);
-  }
-
-  .notif-filter-btn {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-color);
-    color: var(--text-muted);
-
-    &:hover {
-      background: rgba(129, 140, 248, 0.15);
-      color: #818cf8;
-    }
-
-    &.active {
-      background: #6366f1;
-      border-color: #6366f1;
-      color: #ffffff;
-    }
-  }
-
-  .notif-modal-item {
-    background: var(--bg-app, #121214);
-    border-color: var(--border-color, #27272a);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-
-    &.unread {
-      background: rgba(99, 102, 241, 0.16) !important;
-      border-color: rgba(129, 140, 248, 0.35) !important;
-      border-left: 3.5px solid #818cf8 !important;
-
-      &:hover {
-        background: rgba(99, 102, 241, 0.22) !important;
-        border-color: #818cf8 !important;
-      }
-    }
-
-    &:hover {
-      background: var(--bg-hover, #1a1a20);
-      border-color: rgba(129, 140, 248, 0.5);
-    }
-  }
-
-  .notif-item-action-icon {
-    background: rgba(30, 41, 59, 0.8);
-    color: #94a3b8;
-
-    &:hover {
-      background: rgba(129, 140, 248, 0.2);
-      color: #818cf8;
-    }
-
-    &.delete:hover {
-      background: rgba(239, 68, 68, 0.2);
-      color: #f87171;
-    }
-  }
-
   .toggle-slider {
     background-color: #475569;
-  }
-
-  .app-list-table tbody tr.deleted-row {
-    background-color: rgba(239, 68, 68, 0.12) !important;
-
-    &:hover {
-      background-color: rgba(239, 68, 68, 0.18) !important;
-    }
   }
 }
 
@@ -1545,6 +1327,14 @@
   background-color: var(--modal-header-footer-bg) !important;
   color: var(--modal-color) !important;
   border-color: var(--modal-header-footer-border) !important;
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.modal-footer {
+  border-top: 1px solid var(--border-color) !important;
 }
 
 .bg-light,
@@ -2116,36 +1906,6 @@ a {
 }
 
 @media (max-width: 575.98px) {
-  .app-topbar {
-    padding: 0 0.75rem;
-    height: 64px;
-  }
-
-  .topbar-search-box {
-    flex: 1 1 auto;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 160px;
-    margin: 0 4px;
-
-    input {
-      padding-left: 2.2rem !important;
-      padding-right: 0.5rem !important;
-      font-size: 0.78rem !important;
-      text-overflow: ellipsis;
-      height: 36px;
-    }
-
-    i {
-      left: 0.75rem !important;
-      font-size: 0.85rem !important;
-    }
-  }
-
-  .topbar-actions {
-    gap: 0.35rem;
-  }
-
   .topbar-action-group {
     padding: 0.2rem 0.35rem;
   }
@@ -2156,19 +1916,6 @@ a {
     font-size: 0.95rem;
   }
 
-  .user-profile-menu {
-    padding: 0.2rem 0.4rem 0.2rem 0.25rem;
-  }
-
-  .user-avatar-img {
-    width: 34px;
-    height: 34px;
-  }
-
-  .page-container {
-    padding: 1rem 0.65rem;
-  }
-
   .erp-card {
     padding: 1.1rem 0.85rem;
     border-radius: var(--radius-lg);
@@ -2177,20 +1924,6 @@ a {
   .card-title-main {
     font-size: 0.95rem;
     flex-wrap: wrap;
-  }
-
-  .metric-card-pastel {
-    padding: 1.1rem 0.85rem;
-  }
-
-  .metric-pastel-val {
-    font-size: 1.55rem;
-  }
-
-  .metric-pastel-icon-floating {
-    width: 32px;
-    height: 32px;
-    font-size: 0.85rem;
   }
 
   .donut-legend-item {
@@ -2761,14 +2494,6 @@ svg g.apextree-selected .apextree-sleek-card {
   i {
     color: var(--btn-pastel-io-text-hover) !important;
   }
-}
-
-.modal-header {
-  border-bottom: 1px solid var(--border-color) !important;
-}
-
-.modal-footer {
-  border-top: 1px solid var(--border-color) !important;
 }
 
 /* General disabled utility class */
@@ -3654,11 +3379,6 @@ svg g.apextree-selected .apextree-sleek-card {
       padding-left: 0.5rem !important;
       padding-right: 0.5rem !important;
     }
-  }
-
-  .leave-emp-avatar {
-    width: 28px !important;
-    height: 28px !important;
   }
 
   .leave-emp-name {
