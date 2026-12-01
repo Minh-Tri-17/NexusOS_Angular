@@ -3,13 +3,16 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NIL as NIL_GUID } from 'uuid';
+import { FILE_SUB_FOLDERS, FILE_UPLOAD_RULES } from '../../../../core/models/file.model';
 import { PagingRequest } from '../../../../core/models/paging.model';
 import { BaseService } from '../../../../core/services/base.service';
+import { FileApiService } from '../../../../core/services/file-api.service';
 import { Modal } from '../../../../shared/components/modal/modal';
 import { AutoTrimDirective } from '../../../../shared/directives/auto-trim.directive';
 import { NumberOnlyDirective } from '../../../../shared/directives/number-only.directive';
 import { SelectLoadingDirective } from '../../../../shared/directives/select-loading.directive';
 import { UppercaseDirective } from '../../../../shared/directives/uppercase.directive';
+import { FileNamePipe } from '../../../../shared/pipes/file-name.pipe';
 import { DepartmentFacade } from '../../../categories/department/data-access/department.facade';
 import { DepartmentModel } from '../../../categories/department/data-access/department.model';
 import { JobTitleFacade } from '../../../categories/job-title/data-access/job-title.facade';
@@ -29,12 +32,14 @@ import { CandidateModel } from '../../data-access/candidate.model';
     AutoTrimDirective,
     UppercaseDirective,
     NumberOnlyDirective,
+    FileNamePipe,
   ],
   templateUrl: './candidate-modal.html',
   styleUrl: './candidate-modal.scss',
 })
 export class CandidateModal {
   private readonly baseService = inject(BaseService);
+  private readonly fileApi = inject(FileApiService);
   private readonly facade = inject(CandidateFacade);
   private readonly departmentFacade = inject(DepartmentFacade);
   private readonly jobTitleFacade = inject(JobTitleFacade);
@@ -42,7 +47,10 @@ export class CandidateModal {
   //#region //@ PROPS
 
   readonly saveSuccess = output<void>();
+  readonly photoInput = viewChild<ElementRef<HTMLInputElement>>('photoInput');
   readonly fileInput = viewChild<ElementRef<HTMLInputElement>>('fileAttachInput');
+  readonly imageAccept = FILE_UPLOAD_RULES.image.accept;
+  readonly documentAccept = FILE_UPLOAD_RULES.document.accept;
   readonly stages = CANDIDATE_STAGE_OPTIONS;
   readonly genders = GENDER_OPTIONS;
 
@@ -54,6 +62,7 @@ export class CandidateModal {
   readonly isLoadingDepartment = signal(false);
   readonly isLoadingJobTitle = signal(false);
   readonly photoPreview = signal<string>('');
+  readonly selectedPhotoFile = signal<File | null>(null);
   readonly selectedFile = signal<File | null>(null);
   readonly departments = signal<DepartmentModel[]>([]);
   readonly jobTitles = signal<JobTitleModel[]>([]);
@@ -169,7 +178,9 @@ export class CandidateModal {
 
   initCreateForm() {
     this.photoPreview.set('');
+    this.selectedPhotoFile.set(null);
     this.selectedFile.set(null);
+    this.baseService.resetFileInput(this.photoInput());
     this.baseService.resetFileInput(this.fileInput());
     this.candidateForm.reset({
       id: null,
@@ -199,7 +210,9 @@ export class CandidateModal {
 
   initUpdateForm(item: CandidateModel) {
     this.photoPreview.set(item.photo || '');
+    this.selectedPhotoFile.set(null);
     this.selectedFile.set(null);
+    this.baseService.resetFileInput(this.photoInput());
     this.baseService.resetFileInput(this.fileInput());
     this.candidateForm.patchValue({
       id: item.id || null,
@@ -231,24 +244,34 @@ export class CandidateModal {
     const file = this.baseService.getSelectedFile(event);
     if (!file) return;
 
+    if (!this.fileApi.validateFile(file, 'image')) {
+      this.baseService.resetFileInput(this.photoInput());
+      return;
+    }
+
     try {
       const base64 = await this.baseService.readFileAsDataUrl(file);
+      this.selectedPhotoFile.set(file);
       this.photoPreview.set(base64);
-      this.candidateForm.controls.photo.setValue(file.name);
     } catch {}
   }
 
   removePhoto(fileInput?: HTMLInputElement) {
+    this.selectedPhotoFile.set(null);
     this.photoPreview.set('');
-    this.baseService.clearFileField(this.candidateForm.controls.photo, fileInput);
+    this.baseService.clearFileField(this.candidateForm.controls.photo, fileInput ?? this.photoInput());
   }
 
   handleFileSelect(event: Event) {
     const file = this.baseService.getSelectedFile(event);
     if (!file) return;
 
+    if (!this.fileApi.validateFile(file, 'document')) {
+      this.baseService.resetFileInput(this.fileInput());
+      return;
+    }
+
     this.selectedFile.set(file);
-    this.candidateForm.controls.fileAttach.setValue(file.name);
   }
 
   handleRemoveFile() {
@@ -287,7 +310,25 @@ export class CandidateModal {
           : null,
     };
 
+    const uploadedUrls: string[] = [];
+
     try {
+      const photoFile = this.selectedPhotoFile();
+      if (photoFile) {
+        const uploadRes = await this.fileApi.upload(photoFile, FILE_SUB_FOLDERS.candidates);
+        if (!uploadRes.isSuccess || !uploadRes.result?.url) return;
+        uploadedUrls.push(uploadRes.result.url);
+        payload.photo = uploadRes.result.url;
+      }
+
+      const attachFile = this.selectedFile();
+      if (attachFile) {
+        const uploadRes = await this.fileApi.upload(attachFile, FILE_SUB_FOLDERS.candidates);
+        if (!uploadRes.isSuccess || !uploadRes.result?.url) return;
+        uploadedUrls.push(uploadRes.result.url);
+        payload.fileAttach = uploadRes.result.url;
+      }
+
       if (payload.id) {
         await this.facade.update(payload);
       } else {
@@ -298,6 +339,7 @@ export class CandidateModal {
       this.initCreateForm();
       this.baseService.closeModal();
     } catch {
+      uploadedUrls.forEach((url) => this.fileApi.delete(url).catch(() => {}));
     } finally {
       this.isSaving.set(false);
     }

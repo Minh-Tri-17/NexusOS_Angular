@@ -1,10 +1,12 @@
-import { Component, computed, inject, output, signal } from '@angular/core';
+import { Component, computed, ElementRef, inject, output, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NIL as NIL_GUID } from 'uuid';
+import { FILE_SUB_FOLDERS, FILE_UPLOAD_RULES } from '../../../../core/models/file.model';
 import { PagingRequest } from '../../../../core/models/paging.model';
 import { BaseService } from '../../../../core/services/base.service';
+import { FileApiService } from '../../../../core/services/file-api.service';
 import { Modal } from '../../../../shared/components/modal/modal';
 import { SelectLoadingDirective } from '../../../../shared/directives/select-loading.directive';
 import { AutoTrimDirective } from '../../../../shared/directives/auto-trim.directive';
@@ -48,6 +50,7 @@ import { UserModel } from '../../../system/users/data-access/user.model';
 })
 export class EmployeeModal {
   private readonly baseService = inject(BaseService);
+  private readonly fileApi = inject(FileApiService);
   private readonly facade = inject(EmployeeFacade);
   private readonly departmentFacade = inject(DepartmentFacade);
   private readonly jobTitleFacade = inject(JobTitleFacade);
@@ -58,6 +61,8 @@ export class EmployeeModal {
   //#region //@ PROPS
 
   readonly saveSuccess = output<void>();
+  readonly photoInput = viewChild<ElementRef<HTMLInputElement>>('photoInput');
+  readonly imageAccept = FILE_UPLOAD_RULES.image.accept;
   readonly employmentStatuses = EMPLOYMENT_STATUS_OPTIONS;
   readonly genders = GENDER_OPTIONS;
   readonly educationLevels = EDUCATION_LEVEL_OPTIONS;
@@ -73,6 +78,7 @@ export class EmployeeModal {
   readonly isLoadingProvince = signal(false);
   readonly isLoadingWard = signal(false);
   readonly photoPreview = signal<string>('');
+  readonly selectedPhotoFile = signal<File | null>(null);
   readonly departments = signal<DepartmentModel[]>([]);
   readonly jobTitles = signal<JobTitleModel[]>([]);
   readonly countries = signal<CountryModel[]>([]);
@@ -108,7 +114,9 @@ export class EmployeeModal {
 
     dateOfBirth: new FormControl<string | null>(null),
     gender: new FormControl<Gender | string>(Gender.Male, { nonNullable: true }),
-    educationLevel: new FormControl<EducationLevel | string>(EducationLevel.Bachelor, { nonNullable: true }),
+    educationLevel: new FormControl<EducationLevel | string>(EducationLevel.Bachelor, {
+      nonNullable: true,
+    }),
     address: new FormControl<string | null>(null),
 
     identityNumber: new FormControl<string | null>(null),
@@ -233,6 +241,8 @@ export class EmployeeModal {
 
   initCreateForm() {
     this.photoPreview.set('');
+    this.selectedPhotoFile.set(null);
+    this.baseService.resetFileInput(this.photoInput());
     this.employeeForm.reset({
       id: null,
       employeeCode: null,
@@ -269,6 +279,8 @@ export class EmployeeModal {
 
   initUpdateForm(item: EmployeeModel) {
     this.photoPreview.set(item.photo || '');
+    this.selectedPhotoFile.set(null);
+    this.baseService.resetFileInput(this.photoInput());
     this.employeeForm.patchValue({
       id: item.id || null,
       employeeCode: item.employeeCode || null,
@@ -307,16 +319,25 @@ export class EmployeeModal {
     const file = this.baseService.getSelectedFile(event);
     if (!file) return;
 
+    if (!this.fileApi.validateFile(file, 'image')) {
+      this.baseService.resetFileInput(this.photoInput());
+      return;
+    }
+
     try {
       const base64 = await this.baseService.readFileAsDataUrl(file);
+      this.selectedPhotoFile.set(file);
       this.photoPreview.set(base64);
-      this.employeeForm.controls.photo.setValue(base64);
     } catch {}
   }
 
   removePhoto(fileInput?: HTMLInputElement) {
+    this.selectedPhotoFile.set(null);
     this.photoPreview.set('');
-    this.baseService.clearFileField(this.employeeForm.controls.photo, fileInput);
+    this.baseService.clearFileField(
+      this.employeeForm.controls.photo,
+      fileInput ?? this.photoInput(),
+    );
   }
 
   async handleSave() {
@@ -337,7 +358,17 @@ export class EmployeeModal {
     payload.gender = payload.gender || null;
     payload.educationLevel = payload.educationLevel || null;
 
+    let uploadedPhotoUrl: string | null = null;
+
     try {
+      const photoFile = this.selectedPhotoFile();
+      if (photoFile) {
+        const uploadRes = await this.fileApi.upload(photoFile, FILE_SUB_FOLDERS.employees);
+        if (!uploadRes.isSuccess || !uploadRes.result?.url) return;
+        uploadedPhotoUrl = uploadRes.result.url;
+        payload.photo = uploadedPhotoUrl;
+      }
+
       if (payload.id) {
         await this.facade.update(payload);
       } else {
@@ -348,6 +379,7 @@ export class EmployeeModal {
       this.initCreateForm();
       this.baseService.closeModal();
     } catch {
+      if (uploadedPhotoUrl) this.fileApi.delete(uploadedPhotoUrl).catch(() => {});
     } finally {
       this.isSaving.set(false);
     }

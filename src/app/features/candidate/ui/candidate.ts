@@ -18,6 +18,7 @@ import { PERMISSIONS } from '../../../core/constants/permission.constant';
 import { PagingRequest } from '../../../core/models/paging.model';
 import { AuthService } from '../../../core/services/auth.service';
 import { BaseService } from '../../../core/services/base.service';
+import { FileApiService } from '../../../core/services/file-api.service';
 import { DialogService } from '../../../shared/components/dialog/dialog.service';
 import { Export } from '../../../shared/components/export/export';
 import { Import } from '../../../shared/components/import/import';
@@ -31,6 +32,7 @@ import { Table } from '../../../shared/components/table/table';
 import { Toolbar } from '../../../shared/components/toolbar/toolbar';
 import { CurrencyFormatPipe } from '../../../shared/pipes/currency-format.pipe';
 import { EmptyFallbackPipe } from '../../../shared/pipes/empty-fallback.pipe';
+import { FileNamePipe } from '../../../shared/pipes/file-name.pipe';
 import { MaskPipe } from '../../../shared/pipes/mask.pipe';
 import { DepartmentFacade } from '../../categories/department/data-access/department.facade';
 import { DepartmentModel } from '../../categories/department/data-access/department.model';
@@ -73,6 +75,7 @@ const KANBAN_INITIAL_LIMIT = 3;
     TranslatePipe,
     EmptyFallbackPipe,
     CurrencyFormatPipe,
+    FileNamePipe,
     MaskPipe,
   ],
   templateUrl: './candidate.html',
@@ -80,6 +83,7 @@ const KANBAN_INITIAL_LIMIT = 3;
 })
 export class Candidate {
   private readonly facade = inject(CandidateFacade);
+  private readonly fileApi = inject(FileApiService);
   private readonly departmentFacade = inject(DepartmentFacade);
   private readonly jobTitleFacade = inject(JobTitleFacade);
   private readonly modal = inject(NgbModal);
@@ -746,6 +750,10 @@ export class Candidate {
         ],
       }),
     });
+  }
+
+  handleDownloadFile(fileUrl: string) {
+    this.fileApi.download(fileUrl).catch(() => {});
   }
 
   //#endregion

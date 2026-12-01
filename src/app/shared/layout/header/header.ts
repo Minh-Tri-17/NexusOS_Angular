@@ -59,6 +59,7 @@ export class Header implements OnInit {
     const user = this.currentUser();
     return user?.roleName || 'Member';
   });
+  readonly avatarUrl = this.authService.avatarUrl;
 
   //#endregion
 

@@ -6,5 +6,7 @@ export interface JwtUserPayload {
   roleId?: string | null;
   roleIds?: string[];
   roleName?: string | null;
+  avatar?: string | null;
+  gender?: string | null;
   exp?: number;
 }

@@ -139,4 +139,9 @@ export const API_CONSTANTS = {
   rolePermission: {
     getPermission: 'RolePermission/GetPermission',
   },
+  file: {
+    upload: 'File/Upload',
+    download: 'File/Download',
+    delete: 'File/Delete',
+  },
 } as const;

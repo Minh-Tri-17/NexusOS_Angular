@@ -323,9 +323,10 @@
             <div class="emp-card-avatar-ring">
               <img
                 [src]="
-                  employee.gender === Gender.Male
+                  employee.photo ||
+                  (employee.gender === Gender.Male
                     ? '/images/avatar-male.jpg'
-                    : '/images/avatar-female.jpg'
+                    : '/images/avatar-female.jpg')
                 "
               />
             </div>
@@ -620,7 +621,14 @@
 
                 <td class="text-nowrap">
                   @if (employee.photo) {
-                    <span class="text-muted">{{ employee.photo }}</span>
+                    <img
+                      [src]="employee.photo"
+                      [alt]="employee.employeeName || 'Employee Photo'"
+                      class="rounded-circle border"
+                      width="32"
+                      height="32"
+                      style="object-fit: cover"
+                    />
                   } @else {
                     <span class="text-muted opacity-50">—</span>
                   }

@@ -264,6 +264,7 @@
                   #fileAttachInput
                   class="form-control custom-form-control"
                   id="inputFileAttach"
+                  [accept]="documentAccept"
                   (change)="handleFileSelect($event)"
                 />
                 @if (selectedFile() || leaveRequestForm.controls.fileAttach.value) {
@@ -280,7 +281,7 @@
               @if (!selectedFile() && leaveRequestForm.controls.fileAttach.value) {
                 <div class="form-text-hint">
                   <i class="fa-solid fa-file-lines"></i>
-                  {{ leaveRequestForm.controls.fileAttach.value }}
+                  {{ leaveRequestForm.controls.fileAttach.value | fileName }}
                 </div>
               }
             </div>

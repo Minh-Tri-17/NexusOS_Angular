@@ -1,4 +1,4 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import { AuthApiService } from '../../features/auth/data-access/auth-api.service';
 import { JwtUserPayload } from '../models/jwt-payload.model';
 
@@ -14,6 +14,14 @@ export class AuthService {
   private readonly PERMISSIONS_KEY = 'user_permissions';
   readonly currentUser = signal<JwtUserPayload | null>(this.getUserFromToken());
   readonly userPermissions = signal<string[]>(this.getPermissionsFromStorage());
+  readonly avatarUrl = computed(() => {
+    const user = this.currentUser();
+    if (user?.avatar) return user.avatar;
+
+    return user?.gender?.trim().toLowerCase() === 'male'
+      ? '/images/avatar-male.jpg'
+      : '/images/avatar-female.jpg';
+  });
 
   //#endregion
 
@@ -73,6 +81,13 @@ export class AuthService {
 
     //* Xử lý claim Role (Backend có thể lưu nhiều RoleId dạng GUID trong claim Role)
     const roleIds = this.extractRoleIds(payload);
+    const rawAvatar = payload['Avatar'] ?? payload['avatar'];
+    const avatar = typeof rawAvatar === 'string' && rawAvatar.trim() ? rawAvatar.trim() : null;
+    const rawGender =
+      payload['gender'] ??
+      payload['Gender'] ??
+      payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/gender'];
+    const gender = typeof rawGender === 'string' && rawGender.trim() ? rawGender.trim() : null;
 
     return {
       userId: payload['UserID'] || '',
@@ -90,6 +105,8 @@ export class AuthService {
       roleId: roleIds[0] || null,
       roleIds: roleIds,
       roleName: null,
+      avatar,
+      gender,
       exp: payload['exp'],
     };
   }

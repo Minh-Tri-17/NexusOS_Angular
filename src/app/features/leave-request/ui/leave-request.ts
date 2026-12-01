@@ -261,7 +261,8 @@ export class LeaveRequest {
         firstReq.employeeName || firstReq.employee?.employeeName || emp?.employeeName || '—';
       const employeeSub = emp?.jobTitleName || emp?.employeeCode || '';
       const avatarUrl =
-        emp?.gender === Gender.Male ? '/images/avatar-male.jpg' : '/images/avatar-female.jpg';
+        emp?.photo ||
+        (emp?.gender === Gender.Male ? '/images/avatar-male.jpg' : '/images/avatar-female.jpg');
 
       const segments = empRequests
         .map((req) => {

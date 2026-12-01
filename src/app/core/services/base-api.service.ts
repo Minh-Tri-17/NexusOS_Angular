@@ -47,8 +47,16 @@ export class BaseApiService {
     return firstValueFrom(this.http.get<T>(`${this.baseUrl}${url}`, { params: httpParams }));
   }
 
-  protected postHttp<T>(url: string, body: any): Promise<T> {
-    return firstValueFrom(this.http.post<T>(`${this.baseUrl}${url}`, body));
+  protected getBlobHttp(url: string, params?: any): Promise<Blob> {
+    const httpParams = this.buildParams(params);
+    return firstValueFrom(
+      this.http.get(`${this.baseUrl}${url}`, { params: httpParams, responseType: 'blob' }),
+    );
+  }
+
+  protected postHttp<T>(url: string, body: any, params?: any): Promise<T> {
+    const httpParams = this.buildParams(params);
+    return firstValueFrom(this.http.post<T>(`${this.baseUrl}${url}`, body, { params: httpParams }));
   }
 
   protected postBlobHttp(url: string, body: any): Promise<Blob> {
@@ -59,8 +67,11 @@ export class BaseApiService {
     return firstValueFrom(this.http.patch<T>(`${this.baseUrl}${url}`, body));
   }
 
-  protected deleteHttp<T>(url: string, body: any): Promise<T> {
-    return firstValueFrom(this.http.delete<T>(`${this.baseUrl}${url}`, { body }));
+  protected deleteHttp<T>(url: string, body?: any, params?: any): Promise<T> {
+    const httpParams = this.buildParams(params);
+    return firstValueFrom(
+      this.http.delete<T>(`${this.baseUrl}${url}`, { body, params: httpParams }),
+    );
   }
 
   //#endregion

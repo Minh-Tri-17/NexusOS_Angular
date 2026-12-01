@@ -3,13 +3,16 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NIL as NIL_GUID } from 'uuid';
+import { FILE_SUB_FOLDERS, FILE_UPLOAD_RULES } from '../../../../core/models/file.model';
 import { PagingRequest } from '../../../../core/models/paging.model';
 import { BaseService } from '../../../../core/services/base.service';
+import { FileApiService } from '../../../../core/services/file-api.service';
 import { Modal } from '../../../../shared/components/modal/modal';
 import { AutoTrimDirective } from '../../../../shared/directives/auto-trim.directive';
 import { NumberOnlyDirective } from '../../../../shared/directives/number-only.directive';
 import { SelectLoadingDirective } from '../../../../shared/directives/select-loading.directive';
 import { UppercaseDirective } from '../../../../shared/directives/uppercase.directive';
+import { FileNamePipe } from '../../../../shared/pipes/file-name.pipe';
 import { LeaveTypeFacade } from '../../../categories/leave-type/data-access/leave-type.facade';
 import { LeaveTypeModel } from '../../../categories/leave-type/data-access/leave-type.model';
 import { EmployeeFacade } from '../../../employee/data-access/employee.facade';
@@ -31,12 +34,14 @@ import { LeaveRequestModel } from '../../data-access/leave-request.model';
     AutoTrimDirective,
     UppercaseDirective,
     NumberOnlyDirective,
+    FileNamePipe,
   ],
   templateUrl: './leave-request-modal.html',
   styleUrl: './leave-request-modal.scss',
 })
 export class LeaveRequestModal {
   private readonly baseService = inject(BaseService);
+  private readonly fileApi = inject(FileApiService);
   private readonly facade = inject(LeaveRequestFacade);
   private readonly employeeFacade = inject(EmployeeFacade);
   private readonly leaveTypeFacade = inject(LeaveTypeFacade);
@@ -45,6 +50,7 @@ export class LeaveRequestModal {
 
   readonly saveSuccess = output<void>();
   readonly fileInput = viewChild<ElementRef<HTMLInputElement>>('fileAttachInput');
+  readonly documentAccept = FILE_UPLOAD_RULES.document.accept;
 
   readonly approvalStatuses = LEAVE_APPROVAL_STATUS_OPTIONS;
 
@@ -165,8 +171,12 @@ export class LeaveRequestModal {
     const file = this.baseService.getSelectedFile(event);
     if (!file) return;
 
+    if (!this.fileApi.validateFile(file, 'document')) {
+      this.baseService.resetFileInput(this.fileInput());
+      return;
+    }
+
     this.selectedFile.set(file);
-    this.leaveRequestForm.controls.fileAttach.setValue(file.name);
   }
 
   handleRemoveFile() {
@@ -232,7 +242,17 @@ export class LeaveRequestModal {
       leaveTypeId: formValue.leaveTypeId || null,
     };
 
+    let uploadedFileUrl: string | null = null;
+
     try {
+      const attachFile = this.selectedFile();
+      if (attachFile) {
+        const uploadRes = await this.fileApi.upload(attachFile, FILE_SUB_FOLDERS.leaveRequests);
+        if (!uploadRes.isSuccess || !uploadRes.result?.url) return;
+        uploadedFileUrl = uploadRes.result.url;
+        payload.fileAttach = uploadedFileUrl;
+      }
+
       if (payload.id) {
         await this.facade.update(payload);
       } else {
@@ -243,6 +263,7 @@ export class LeaveRequestModal {
       this.initCreateForm();
       this.baseService.closeModal();
     } catch {
+      if (uploadedFileUrl) this.fileApi.delete(uploadedFileUrl).catch(() => {});
     } finally {
       this.isSaving.set(false);
     }

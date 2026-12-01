@@ -1,6 +1,7 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
+import { AuthService } from '../../../../core/services/auth.service';
 import { showToast } from '../../../../shared/components/toast/toast.util';
 
 export type SettingsTab = 'general' | 'security' | 'notifications' | 'status';
@@ -44,7 +45,10 @@ interface HistoryLogItem {
   styleUrl: './settings.scss',
 })
 export class Settings {
+  private readonly authService = inject(AuthService);
+
   readonly activeTab = signal<SettingsTab>('general');
+  readonly avatarUrl = this.authService.avatarUrl;
 
   //#region //@ TAB 1: GENERAL (MOCK STATE)
 

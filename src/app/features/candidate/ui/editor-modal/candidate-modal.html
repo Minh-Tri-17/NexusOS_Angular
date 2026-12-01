@@ -197,7 +197,7 @@
                       type="file"
                       class="form-control custom-form-control"
                       id="inputCandidatePhoto"
-                      accept="image/*"
+                      [accept]="imageAccept"
                       (change)="onPhotoSelected($event)"
                     />
                     @if (photoPreview() || candidateForm.controls.photo.value) {
@@ -428,6 +428,7 @@
                   #fileAttachInput
                   class="form-control custom-form-control"
                   id="inputFileAttach"
+                  [accept]="documentAccept"
                   (change)="handleFileSelect($event)"
                 />
                 @if (selectedFile() || candidateForm.controls.fileAttach.value) {
@@ -444,7 +445,7 @@
               @if (!selectedFile() && candidateForm.controls.fileAttach.value) {
                 <div class="form-text-hint">
                   <i class="fa-solid fa-file-lines"></i>
-                  {{ candidateForm.controls.fileAttach.value }}
+                  {{ candidateForm.controls.fileAttach.value | fileName }}
                 </div>
               }
             </div>

@@ -172,7 +172,7 @@
                       type="file"
                       class="form-control custom-form-control"
                       id="inputEmployeePhoto"
-                      accept="image/*"
+                      [accept]="imageAccept"
                       (change)="onFileSelected($event)"
                     />
                     @if (photoPreview()) {

@@ -144,7 +144,7 @@
     <div class="dropdown" ngbDropdown>
       <div class="user-profile-menu dropdown-toggle" ngbDropdownToggle aria-expanded="false">
         <div class="avatar-wrapper">
-          <img src="/images/avatar.jpg" alt="Tristan Nguyen Avatar" class="user-avatar-img" />
+          <img [src]="avatarUrl()" [alt]="displayName()" class="user-avatar-img" />
           <span class="avatar-status-online" title="Online"></span>
         </div>
         <div class="user-info-text d-none d-md-block">
@@ -155,7 +155,7 @@
       </div>
       <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu" ngbDropdownMenu>
         <li class="dropdown-header-info">
-          <img src="/images/avatar.jpg" alt="User Avatar" class="header-avatar" />
+          <img [src]="avatarUrl()" [alt]="displayName()" class="header-avatar" />
           <div class="header-details">
             <div class="header-name">{{ displayName() }}</div>
             <div class="header-email">{{ currentUser()?.username || '' }}</div>
