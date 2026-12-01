@@ -34,7 +34,7 @@ export class Sidebar {
       '/leave-type',
       '/contract-type',
     ],
-    settings: ['/user', '/role'],
+    settings: ['/settings', '/user', '/role'],
   };
 
   constructor() {

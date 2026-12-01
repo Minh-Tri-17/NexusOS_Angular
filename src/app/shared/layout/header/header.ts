@@ -11,7 +11,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { auditTime, fromEvent } from 'rxjs';
@@ -21,7 +21,7 @@ import { Languages } from '../../components/languages/languages';
 
 @Component({
   selector: 'app-header',
-  imports: [NgbDropdownModule, Languages, TranslatePipe],
+  imports: [NgbDropdownModule, Languages, TranslatePipe, RouterLink],
   templateUrl: './header.html',
   styleUrl: './header.scss',
   encapsulation: ViewEncapsulation.None,

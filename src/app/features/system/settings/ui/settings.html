@@ -1,0 +1,1624 @@
+<!-- Header Title & Action Buttons -->
+<div
+  class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4"
+>
+  <div>
+    <h2 class="h3 fw-bold text-dark mb-1">Settings</h2>
+    <p class="text-muted mb-0">
+      Manage system preferences, notification rules, security policies, and system health.
+    </p>
+  </div>
+  <div class="d-flex align-items-center gap-2">
+    <button
+      type="button"
+      class="btn btn-sm btn-pastel-slate d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
+      (click)="handleResetDefaults()"
+    >
+      <i class="fa-solid fa-rotate-left"></i> Reset Defaults
+    </button>
+  </div>
+</div>
+
+<!-- Navigation Sub-Tabs -->
+<ul class="nav nav-tabs app-nav-tabs mb-4" role="tablist">
+  <li class="nav-item" role="presentation">
+    <button
+      type="button"
+      class="nav-link"
+      [class.active]="activeTab() === 'general'"
+      role="tab"
+      [attr.aria-selected]="activeTab() === 'general'"
+      (click)="setActiveTab('general')"
+    >
+      <i class="fa-solid fa-gear text-primary"></i> General
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button
+      type="button"
+      class="nav-link"
+      [class.active]="activeTab() === 'security'"
+      role="tab"
+      [attr.aria-selected]="activeTab() === 'security'"
+      (click)="setActiveTab('security')"
+    >
+      <i class="fa-solid fa-shield-halved text-success"></i> Security
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button
+      type="button"
+      class="nav-link"
+      [class.active]="activeTab() === 'notifications'"
+      role="tab"
+      [attr.aria-selected]="activeTab() === 'notifications'"
+      (click)="setActiveTab('notifications')"
+    >
+      <i class="fa-solid fa-bell text-warning"></i> Notifications
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button
+      type="button"
+      class="nav-link"
+      [class.active]="activeTab() === 'status'"
+      role="tab"
+      [attr.aria-selected]="activeTab() === 'status'"
+      (click)="setActiveTab('status')"
+    >
+      <i class="fa-solid fa-heart-pulse text-danger"></i> System Status &amp; Audit
+    </button>
+  </li>
+</ul>
+
+<!-- Tab Content Panes Container -->
+<div class="tab-content">
+  <!-- TAB 1: GENERAL -->
+  @if (activeTab() === 'general') {
+    <div class="tab-pane show active">
+      <!-- System Control Center Banner -->
+      <div class="control-center-banner mb-4">
+        <div
+          class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3"
+        >
+          <div class="d-flex align-items-center gap-3">
+            <div
+              class="rounded-3 d-flex align-items-center justify-content-center bg-white shadow-sm text-primary"
+              style="width: 48px; height: 48px; font-size: 1.5rem; flex-shrink: 0"
+            >
+              <i class="fa-solid fa-gears"></i>
+            </div>
+            <div>
+              <h5 class="fw-bold text-dark mb-0">System Control Center</h5>
+              <p class="text-muted small mb-0">
+                Manage system-wide settings and critical operations
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="btn btn-sm btn-pastel-indigo text-nowrap flex-shrink-0 px-3.5 py-1.5 rounded-3 shadow-xs font-semibold d-inline-flex align-items-center gap-1.5 align-self-start align-self-md-center"
+            (click)="handleDemoSave('Quick Preferences')"
+          >
+            <i class="fa-solid fa-gear"></i> Quick Preferences
+          </button>
+        </div>
+
+        <!-- 4 Quick Switches Grid -->
+        <div class="row g-3 mb-3">
+          <!-- Maintenance Mode -->
+          <div class="col-sm-6 col-xl-3">
+            <div class="toggle-card-item d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-3 min-w-0">
+                <div class="timeline-icon-box timeline-icon-orange flex-shrink-0">
+                  <i class="fa-solid fa-wrench"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="fw-bold text-dark style-sm text-truncate">Maintenance Mode</div>
+                  <div class="text-muted extra-small text-truncate">Disable user access</div>
+                </div>
+              </div>
+              <div class="form-check form-switch m-0 flex-shrink-0">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  role="switch"
+                  [ngModel]="maintenanceMode()"
+                  (ngModelChange)="maintenanceMode.set($event)"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Self-Service Portal -->
+          <div class="col-sm-6 col-xl-3">
+            <div class="toggle-card-item d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-3 min-w-0">
+                <div class="timeline-icon-box timeline-icon-green flex-shrink-0">
+                  <i class="fa-solid fa-user-check"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="fw-bold text-dark style-sm text-truncate">Self-Service Portal</div>
+                  <div class="text-muted extra-small text-truncate">Allow employee access</div>
+                </div>
+              </div>
+              <div class="form-check form-switch m-0 flex-shrink-0">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  role="switch"
+                  [ngModel]="selfServicePortal()"
+                  (ngModelChange)="selfServicePortal.set($event)"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Payroll Lock -->
+          <div class="col-sm-6 col-xl-3">
+            <div class="toggle-card-item d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-3 min-w-0">
+                <div class="timeline-icon-box timeline-icon-purple flex-shrink-0">
+                  <i class="fa-solid fa-lock"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="fw-bold text-dark style-sm text-truncate">Payroll Lock</div>
+                  <div class="text-muted extra-small text-truncate">Prevent payroll edits</div>
+                </div>
+              </div>
+              <div class="form-check form-switch m-0 flex-shrink-0">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  role="switch"
+                  [ngModel]="payrollLock()"
+                  (ngModelChange)="payrollLock.set($event)"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Auto Backups -->
+          <div class="col-sm-6 col-xl-3">
+            <div class="toggle-card-item d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-3 min-w-0">
+                <div class="timeline-icon-box timeline-icon-blue flex-shrink-0">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="fw-bold text-dark style-sm text-truncate">Auto Backups</div>
+                  <div class="text-muted extra-small text-truncate">Auto daily snapshots</div>
+                </div>
+              </div>
+              <div class="form-check form-switch m-0 flex-shrink-0">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  role="switch"
+                  [ngModel]="autoBackups()"
+                  (ngModelChange)="autoBackups.set($event)"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inner Styled Section: System Display Options -->
+        <div class="p-3 rounded-3 border bg-white shadow-xs">
+          <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+            <div class="d-flex align-items-center gap-2">
+              <i class="fa-solid fa-sliders text-primary"></i>
+              <h6 class="fw-bold text-dark mb-0 style-sm">System Display Options</h6>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label custom-form-label">Date Display Format</label>
+              <div class="input-group custom-input-group">
+                <span class="input-group-text">
+                  <i class="fa-regular fa-calendar-days text-primary"></i>
+                </span>
+                <select
+                  class="form-select custom-form-select"
+                  [ngModel]="dateFormat()"
+                  (ngModelChange)="dateFormat.set($event)"
+                >
+                  <option value="MMM DD, YYYY (May 20, 2026)">MMM DD, YYYY (May 20, 2026)</option>
+                  <option value="DD/MM/YYYY (20/05/2026)">DD/MM/YYYY (20/05/2026)</option>
+                  <option value="YYYY-MM-DD (2026-05-20)">YYYY-MM-DD (2026-05-20)</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label custom-form-label">Standard Work Week</label>
+              <div class="input-group custom-input-group">
+                <span class="input-group-text">
+                  <i class="fa-solid fa-business-time text-indigo"></i>
+                </span>
+                <select
+                  class="form-select custom-form-select"
+                  [ngModel]="workWeek()"
+                  (ngModelChange)="workWeek.set($event)"
+                >
+                  <option value="Monday - Friday (5 Days)">Monday - Friday (5 Days)</option>
+                  <option value="Monday - Saturday (6 Days)">Monday - Saturday (6 Days)</option>
+                  <option value="Sunday - Thursday (Middle East Standard)">
+                    Sunday - Thursday (Middle East Standard)
+                  </option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-top mt-3 text-muted extra-small">
+            <i class="fa-solid fa-circle-info text-primary me-1"></i> System-wide formatting options
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Organization Profile Card (Left col-lg-7) -->
+        <div class="col-lg-7">
+          <div class="erp-card p-4 shadow-sm h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex align-items-center justify-content-between mb-4 border-bottom pb-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="timeline-icon-box timeline-icon-blue">
+                    <i class="fa-solid fa-building"></i>
+                  </div>
+                  <div>
+                    <h5 class="fw-bold text-dark mb-0">Organization Profile</h5>
+                  </div>
+                </div>
+                <span class="badge-soft badge-blue">
+                  <i class="fa-solid fa-building me-1"></i> Organization Profile
+                </span>
+              </div>
+
+              <!-- Company Branding & Logo Banner Box -->
+              <div
+                class="p-3 rounded-3 border bg-body-tertiary mb-4 d-flex align-items-center justify-content-between flex-wrap gap-3"
+              >
+                <div class="d-flex align-items-center gap-3">
+                  <div
+                    class="bg-primary bg-opacity-10 text-primary rounded-3 p-3 d-flex align-items-center justify-content-center"
+                    style="width: 50px; height: 50px"
+                  >
+                    <i class="fa-solid fa-landmark fs-4"></i>
+                  </div>
+                  <div>
+                    <div class="fw-bold text-dark style-sm">Organization Logo &amp; Brand</div>
+                    <div class="text-muted extra-small">
+                      PNG, SVG or JPG (Max 2MB &bull; 400x400px)
+                    </div>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center gap-2 ms-auto">
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-pastel-indigo px-3 py-1.5 rounded-3 extra-small font-semibold"
+                    (click)="handleDemoSave('Organization Logo')"
+                  >
+                    <i class="fa-solid fa-cloud-arrow-up me-1"></i> Upload Logo
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-pastel-slate px-2.5 py-1.5 rounded-3 extra-small"
+                  >
+                    <i class="fa-solid fa-trash-can text-muted"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Organization Profile Form -->
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label custom-form-label">
+                    Organization Name <span class="text-danger fw-bold">*</span>
+                  </label>
+                  <div class="input-group custom-input-group">
+                    <span class="input-group-text">
+                      <i class="fa-solid fa-building text-primary"></i>
+                    </span>
+                    <input
+                      type="text"
+                      class="form-control custom-form-control"
+                      [ngModel]="orgName()"
+                      (ngModelChange)="orgName.set($event)"
+                    />
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label custom-form-label">Industry Sector</label>
+                  <div class="input-group custom-input-group">
+                    <span class="input-group-text">
+                      <i class="fa-solid fa-industry text-purple"></i>
+                    </span>
+                    <input
+                      type="text"
+                      class="form-control custom-form-control"
+                      [ngModel]="industrySector()"
+                      (ngModelChange)="industrySector.set($event)"
+                    />
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label custom-form-label">Company Size</label>
+                  <div class="input-group custom-input-group">
+                    <span class="input-group-text">
+                      <i class="fa-solid fa-users text-indigo"></i>
+                    </span>
+                    <select
+                      class="form-select custom-form-select"
+                      [ngModel]="companySize()"
+                      (ngModelChange)="companySize.set($event)"
+                    >
+                      <option value="500 - 1,000 employees">500 - 1,000 employees</option>
+                      <option value="100 - 500 employees">100 - 500 employees</option>
+                      <option value="1,000+ Enterprise">1,000+ Enterprise</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label custom-form-label">Timezone</label>
+                  <div class="input-group custom-input-group">
+                    <span class="input-group-text">
+                      <i class="fa-solid fa-globe text-amber"></i>
+                    </span>
+                    <select
+                      class="form-select custom-form-select"
+                      [ngModel]="timezone()"
+                      (ngModelChange)="timezone.set($event)"
+                    >
+                      <option value="(GMT-07:00) Pacific Time (US & Canada)">
+                        (GMT-07:00) Pacific Time (US &amp; Canada)
+                      </option>
+                      <option value="(GMT+07:00) Bangkok, Hanoi, Jakarta">
+                        (GMT+07:00) Bangkok, Hanoi, Jakarta
+                      </option>
+                      <option value="(GMT+00:00) UTC Universal Time">
+                        (GMT+00:00) UTC Universal Time
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label custom-form-label">Base Currency</label>
+                  <div class="input-group custom-input-group">
+                    <span class="input-group-text">
+                      <i class="fa-solid fa-money-bill-wave text-success"></i>
+                    </span>
+                    <select
+                      class="form-select custom-form-select"
+                      [ngModel]="baseCurrency()"
+                      (ngModelChange)="baseCurrency.set($event)"
+                    >
+                      <option value="USD ($) - US Dollar">USD ($) - US Dollar</option>
+                      <option value="VND (₫) - Vietnamese Dong">VND (₫) - Vietnamese Dong</option>
+                      <option value="EUR (€) - Euro">EUR (€) - Euro</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label custom-form-label">Default Language</label>
+                  <div class="input-group custom-input-group">
+                    <span class="input-group-text">
+                      <i class="fa-solid fa-language text-info"></i>
+                    </span>
+                    <select
+                      class="form-select custom-form-select"
+                      [ngModel]="defaultLanguage()"
+                      (ngModelChange)="defaultLanguage.set($event)"
+                    >
+                      <option value="English (US)">English (US)</option>
+                      <option value="Vietnamese (Tiếng Việt)">Vietnamese (Tiếng Việt)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="pt-3 border-top mt-4 d-flex align-items-center justify-content-between text-muted extra-small"
+            >
+              <span>
+                <i class="fa-solid fa-shield-halved text-success me-1"></i> HQ Reg ID:
+                <strong>ACME-GLOBAL-892</strong>
+              </span>
+              <button
+                type="button"
+                class="btn btn-sm btn-pastel-orange px-3.5 py-2 rounded-3 shadow-xs font-semibold"
+                (click)="handleDemoSave('Organization Profile')"
+              >
+                <i class="fa-solid fa-floppy-disk me-1.5"></i> Update Profile
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Profile Card (Right col-lg-5) -->
+        <div class="col-lg-5">
+          <div class="erp-card p-4 shadow-sm h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="position-relative">
+                    <img
+                      src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&auto=format&fit=crop&q=80"
+                      alt="Spencer Admin"
+                      class="rounded-circle border border-2 border-white shadow-xs"
+                      style="width: 48px; height: 48px; object-fit: cover"
+                    />
+                    <span
+                      class="position-absolute bottom-0 end-0 bg-success border border-2 border-white rounded-circle p-1"
+                      style="width: 12px; height: 12px"
+                      title="Online"
+                    ></span>
+                  </div>
+                  <div>
+                    <h6 class="fw-bold text-dark mb-0">{{ adminFullName() }}</h6>
+                    <span class="text-muted extra-small">System Administrator</span>
+                  </div>
+                </div>
+                <span class="badge-soft badge-purple extra-small">
+                  <i class="fa-solid fa-user-shield me-1"></i>Super Admin
+                </span>
+              </div>
+
+              <div class="row g-2.5">
+                <div class="col-md-6 mb-2">
+                  <label class="form-label custom-form-label">
+                    Full Name <span class="text-danger fw-bold">*</span>
+                  </label>
+                  <div class="input-group custom-input-group">
+                    <span class="input-group-text">
+                      <i class="fa-regular fa-user text-primary"></i>
+                    </span>
+                    <input
+                      type="text"
+                      class="form-control custom-form-control"
+                      [ngModel]="adminFullName()"
+                      (ngModelChange)="adminFullName.set($event)"
+                    />
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-2">
+                  <label class="form-label custom-form-label">
+                    Employee ID <span class="text-danger fw-bold">*</span>
+                  </label>
+                  <div class="input-group custom-input-group">
+                    <span class="input-group-text">
+                      <i class="fa-solid fa-id-badge text-info"></i>
+                    </span>
+                    <input
+                      type="text"
+                      class="form-control custom-form-control font-monospace"
+                      [ngModel]="adminEmployeeId()"
+                      (ngModelChange)="adminEmployeeId.set($event)"
+                    />
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-2">
+                  <label class="form-label custom-form-label">
+                    Email Address <span class="text-danger fw-bold">*</span>
+                  </label>
+                  <div class="input-group custom-input-group">
+                    <span class="input-group-text">
+                      <i class="fa-regular fa-envelope text-primary"></i>
+                    </span>
+                    <input
+                      type="email"
+                      class="form-control custom-form-control font-monospace"
+                      [ngModel]="adminEmail()"
+                      (ngModelChange)="adminEmail.set($event)"
+                    />
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-2">
+                  <label class="form-label custom-form-label">Phone Number</label>
+                  <div class="input-group custom-input-group">
+                    <span class="input-group-text">
+                      <i class="fa-solid fa-phone text-success"></i>
+                    </span>
+                    <input
+                      type="tel"
+                      class="form-control custom-form-control"
+                      [ngModel]="adminPhone()"
+                      (ngModelChange)="adminPhone.set($event)"
+                    />
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-2">
+                  <label class="form-label custom-form-label">Department</label>
+                  <div class="input-group custom-input-group">
+                    <span class="input-group-text">
+                      <i class="fa-solid fa-sitemap text-purple"></i>
+                    </span>
+                    <input
+                      type="text"
+                      class="form-control custom-form-control"
+                      [ngModel]="adminDepartment()"
+                      (ngModelChange)="adminDepartment.set($event)"
+                    />
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-2">
+                  <label class="form-label custom-form-label">Job Title</label>
+                  <div class="input-group custom-input-group">
+                    <span class="input-group-text">
+                      <i class="fa-solid fa-briefcase text-warning"></i>
+                    </span>
+                    <input
+                      type="text"
+                      class="form-control custom-form-control"
+                      [ngModel]="adminJobTitle()"
+                      (ngModelChange)="adminJobTitle.set($event)"
+                    />
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-2">
+                  <label class="form-label custom-form-label">Office Location</label>
+                  <div class="input-group custom-input-group">
+                    <span class="input-group-text">
+                      <i class="fa-solid fa-location-dot text-danger"></i>
+                    </span>
+                    <input
+                      type="text"
+                      class="form-control custom-form-control"
+                      [ngModel]="adminOfficeLocation()"
+                      (ngModelChange)="adminOfficeLocation.set($event)"
+                    />
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-2">
+                  <label class="form-label custom-form-label">Employment Type</label>
+                  <div class="input-group custom-input-group">
+                    <span class="input-group-text">
+                      <i class="fa-solid fa-user-clock text-indigo"></i>
+                    </span>
+                    <select
+                      class="form-select custom-form-select"
+                      [ngModel]="adminEmploymentType()"
+                      (ngModelChange)="adminEmploymentType.set($event)"
+                    >
+                      <option value="Full-Time (Permanent)">Full-Time (Permanent)</option>
+                      <option value="Part-Time">Part-Time</option>
+                      <option value="Contractor">Contractor</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="pt-3 border-top mt-3 d-flex align-items-center justify-content-between text-muted extra-small"
+            >
+              <span>
+                <i class="fa-solid fa-user-shield text-purple me-1"></i> Account Security:
+                <strong>MFA Enabled</strong>
+              </span>
+              <button
+                type="button"
+                class="btn btn-sm btn-pastel-orange px-3.5 py-2 rounded-3 shadow-xs font-semibold"
+                (click)="handleDemoSave('Admin Profile')"
+              >
+                <i class="fa-solid fa-floppy-disk me-1.5"></i> Update Profile
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- TAB 2: SECURITY & COMPLIANCE -->
+  @if (activeTab() === 'security') {
+    <div class="tab-pane show active">
+      <div class="row g-4 mb-4">
+        <!-- Security Policies (col-lg-6) -->
+        <div class="col-lg-6">
+          <div class="erp-card p-4 shadow-sm h-100">
+            <div class="d-flex align-items-center justify-content-between mb-4 border-bottom pb-3">
+              <h5 class="fw-bold text-dark mb-0">
+                <i class="fa-solid fa-shield-halved text-success me-2"></i>Security Policies
+              </h5>
+              <span class="badge badge-soft badge-green">ISO 27001</span>
+            </div>
+
+            <div class="d-flex flex-column gap-3">
+              <!-- 2FA -->
+              <div class="setting-item-row d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="timeline-icon-box timeline-icon-green">
+                    <i class="fa-solid fa-key"></i>
+                  </div>
+                  <div>
+                    <div class="fw-bold text-dark style-sm">Multi-Factor Auth (2FA)</div>
+                    <div class="text-muted extra-small">Require 2FA for all admins</div>
+                  </div>
+                </div>
+                <div class="form-check form-switch m-0">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    role="switch"
+                    [ngModel]="require2FA()"
+                    (ngModelChange)="require2FA.set($event)"
+                  />
+                </div>
+              </div>
+
+              <!-- Session Timeout -->
+              <div class="setting-item-row d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="timeline-icon-box timeline-icon-blue">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                  </div>
+                  <div>
+                    <div class="fw-bold text-dark style-sm">Session Timeout</div>
+                    <div class="text-muted extra-small">Auto logout on inactivity</div>
+                  </div>
+                </div>
+                <div style="width: 130px">
+                  <select
+                    class="form-select form-select-sm"
+                    [ngModel]="sessionTimeout()"
+                    (ngModelChange)="sessionTimeout.set($event)"
+                  >
+                    <option value="15 mins">15 mins</option>
+                    <option value="30 mins">30 mins</option>
+                    <option value="1 hour">1 hour</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Password Policy -->
+              <div class="setting-item-row d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="timeline-icon-box timeline-icon-purple">
+                    <i class="fa-solid fa-lock"></i>
+                  </div>
+                  <div>
+                    <div class="fw-bold text-dark style-sm">Password Policy</div>
+                    <div class="text-muted extra-small">Min 8 chars, mixed case</div>
+                  </div>
+                </div>
+                <span class="badge badge-soft badge-purple">
+                  <i class="fa-solid fa-lock me-1"></i>Strong
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Password Change & Compliance (col-lg-6) -->
+        <div class="col-lg-6">
+          <div class="erp-card p-4 shadow-sm h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3">
+                <h5 class="fw-bold text-dark mb-0 style-sm">
+                  <i class="fa-solid fa-key text-primary me-2"></i>Update Password
+                </h5>
+                <span class="badge-soft badge-indigo extra-small">
+                  <i class="fa-solid fa-shield-halved me-1"></i>Account Security
+                </span>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-12">
+                  <label class="form-label custom-form-label">
+                    Current Password <span class="text-danger fw-bold">*</span>
+                  </label>
+                  <div class="input-group custom-input-group">
+                    <span class="input-group-text">
+                      <i class="fa-solid fa-lock text-muted"></i>
+                    </span>
+                    <input
+                      type="password"
+                      class="form-control custom-form-control"
+                      placeholder="Enter current password"
+                      [ngModel]="currentPassword()"
+                      (ngModelChange)="currentPassword.set($event)"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label custom-form-label">
+                    New Password <span class="text-danger fw-bold">*</span>
+                  </label>
+                  <div class="input-group custom-input-group">
+                    <span class="input-group-text">
+                      <i class="fa-solid fa-key text-primary"></i>
+                    </span>
+                    <input
+                      type="password"
+                      class="form-control custom-form-control"
+                      placeholder="Enter new password"
+                      [ngModel]="newPassword()"
+                      (ngModelChange)="newPassword.set($event)"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label custom-form-label">
+                    Confirm New Password <span class="text-danger fw-bold">*</span>
+                  </label>
+                  <div class="input-group custom-input-group">
+                    <span class="input-group-text">
+                      <i class="fa-solid fa-shield-halved text-success"></i>
+                    </span>
+                    <input
+                      type="password"
+                      class="form-control custom-form-control"
+                      placeholder="Re-enter new password"
+                      [ngModel]="confirmPassword()"
+                      (ngModelChange)="confirmPassword.set($event)"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="pt-3 border-top mt-3 d-flex align-items-center justify-content-between text-muted extra-small"
+            >
+              <span>
+                <i class="fa-solid fa-shield-cat text-primary me-1"></i> Minimum 8 characters
+              </span>
+              <button
+                type="button"
+                class="btn btn-sm btn-pastel-purple px-3.5 py-2 rounded-3 shadow-xs font-semibold"
+                (click)="handleUpdatePassword()"
+              >
+                <i class="fa-solid fa-key me-1.5"></i> Update Password
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Administrator Sessions -->
+      <div class="erp-card p-4 shadow-sm">
+        <h6 class="fw-bold text-dark mb-3">
+          <i class="fa-solid fa-desktop text-primary me-2"></i>Active Administrator Sessions
+        </h6>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0 extra-small">
+            <thead class="table-light">
+              <tr>
+                <th>Browser &amp; Device</th>
+                <th>IP Address</th>
+                <th>Last Active</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (session of activeSessions; track session.ip) {
+                <tr>
+                  <td class="fw-semibold">
+                    <i [class]="session.icon" class="me-2"></i>{{ session.browser }}
+                  </td>
+                  <td>{{ session.ip }}</td>
+                  <td>{{ session.lastActive }}</td>
+                  <td>
+                    <span class="badge badge-soft" [class]="session.badgeClass">
+                      {{ session.status }}
+                    </span>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- TAB 3: NOTIFICATIONS -->
+  @if (activeTab() === 'notifications') {
+    <div class="tab-pane show active">
+      <!-- Top Row: Notification Channels & Preferences -->
+      <div class="control-center-banner mb-4">
+        <div
+          class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3 pb-3 border-bottom"
+        >
+          <div class="d-flex align-items-center gap-3">
+            <div
+              class="rounded-3 d-flex align-items-center justify-content-center bg-white shadow-sm text-warning"
+              style="width: 48px; height: 48px; font-size: 1.5rem; flex-shrink: 0"
+            >
+              <i class="fa-solid fa-bell"></i>
+            </div>
+            <div>
+              <h5 class="fw-bold text-dark mb-0">Notification Channels &amp; Preferences</h5>
+              <p class="text-muted small mb-0">
+                Manage real-time desktop alerts, email digests, and SMS maintenance broadcasts
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="btn btn-sm btn-pastel-indigo text-nowrap flex-shrink-0 d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-3 shadow-xs font-semibold align-self-start align-self-md-center"
+            (click)="handleDemoSave('Notification Channels')"
+          >
+            <i class="fa-solid fa-sliders"></i> Quick Preferences
+          </button>
+        </div>
+
+        <div class="row g-3">
+          <!-- Email Notifications -->
+          <div class="col-xl-4 col-md-6 col-12">
+            <div class="toggle-card-item d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-3 min-w-0">
+                <div class="timeline-icon-box timeline-icon-blue flex-shrink-0">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="fw-bold text-dark style-sm text-truncate">Email Notifications</div>
+                  <div class="text-muted extra-small text-truncate">
+                    System activity &amp; leave alerts
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <span
+                  class="extra-small font-semibold"
+                  [class.text-success]="emailNotifications()"
+                  [class.text-muted]="!emailNotifications()"
+                >
+                  {{ emailNotifications() ? 'On' : 'Off' }}
+                </span>
+                <div class="form-check form-switch m-0">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    role="switch"
+                    [ngModel]="emailNotifications()"
+                    (ngModelChange)="emailNotifications.set($event)"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Push Notifications -->
+          <div class="col-xl-4 col-md-6 col-12">
+            <div class="toggle-card-item d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-3 min-w-0">
+                <div class="timeline-icon-box timeline-icon-purple flex-shrink-0">
+                  <i class="fa-solid fa-desktop"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="fw-bold text-dark style-sm text-truncate">Push Notifications</div>
+                  <div class="text-muted extra-small text-truncate">Real-time browser popups</div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <span
+                  class="extra-small font-semibold"
+                  [class.text-success]="pushNotifications()"
+                  [class.text-muted]="!pushNotifications()"
+                >
+                  {{ pushNotifications() ? 'On' : 'Off' }}
+                </span>
+                <div class="form-check form-switch m-0">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    role="switch"
+                    [ngModel]="pushNotifications()"
+                    (ngModelChange)="pushNotifications.set($event)"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SMS Broadcasts -->
+          <div class="col-xl-4 col-md-6 col-12">
+            <div class="toggle-card-item d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-3 min-w-0">
+                <div class="timeline-icon-box timeline-icon-orange flex-shrink-0">
+                  <i class="fa-solid fa-comment-sms"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="fw-bold text-dark style-sm text-truncate">SMS Broadcasts</div>
+                  <div class="text-muted extra-small text-truncate">
+                    Urgent security &amp; maintenance
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <span
+                  class="extra-small font-semibold"
+                  [class.text-success]="smsBroadcasts()"
+                  [class.text-muted]="!smsBroadcasts()"
+                >
+                  {{ smsBroadcasts() ? 'On' : 'Off' }}
+                </span>
+                <div class="form-check form-switch m-0">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    role="switch"
+                    [ngModel]="smsBroadcasts()"
+                    (ngModelChange)="smsBroadcasts.set($event)"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 1: Notification Templates (col-lg-8) + Notification History (col-lg-4) -->
+      <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+          <div class="erp-card p-4 shadow-sm h-100">
+            <div
+              class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3 pb-3 filter-toolbar-border"
+            >
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2 me-1">
+                  <i class="fa-solid fa-message text-warning"></i>
+                  <span>Notification Templates</span>
+                </h5>
+                <div class="action-bar-divider mx-1"></div>
+                <div class="position-relative" style="min-width: 190px">
+                  <i
+                    class="fa-solid fa-magnifying-glass position-absolute top-50 start-0 translate-middle-y ms-3 filter-search-icon"
+                  ></i>
+                  <input
+                    type="text"
+                    class="form-control form-control-sm ps-5 pe-3 rounded-3 filter-input"
+                    placeholder="Search templates..."
+                    [ngModel]="notifSearch()"
+                    (ngModelChange)="notifSearch.set($event)"
+                  />
+                </div>
+                <button
+                  class="btn btn-sm btn-pastel-slate d-inline-flex align-items-center gap-2 px-3 rounded-3"
+                  type="button"
+                  (click)="notifFilterCollapsed.set(!notifFilterCollapsed())"
+                >
+                  <i class="fa-solid fa-sliders text-primary"></i> Filter
+                </button>
+              </div>
+
+              <div class="d-flex align-items-center gap-2 flex-wrap ms-auto">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-pastel-green d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
+                  (click)="handleDemoSave('Create Template')"
+                >
+                  <i class="fa-solid fa-plus"></i> Create
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-pastel-orange d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
+                  (click)="handleDemoSave('Edit Template')"
+                >
+                  <i class="fa-solid fa-pen-to-square"></i> Edit
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-pastel-red d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
+                  (click)="handleDemoSave('Delete Template')"
+                >
+                  <i class="fa-solid fa-trash-can"></i> Delete
+                </button>
+              </div>
+            </div>
+
+            <!-- Active Filter Chips -->
+            @if (notifCategoryFilter() || notifTriggerFilter() || notifStatusFilter()) {
+              <div class="active-filter-chips-bar mb-2">
+                <span class="text-muted extra-small fw-semibold me-1">Filters:</span>
+                @if (notifCategoryFilter()) {
+                  <span class="filter-chip">
+                    <i class="fa-solid fa-circle-check chip-icon text-primary"></i> Category:
+                    <strong>{{ notifCategoryFilter() }}</strong>
+                    <i
+                      class="fa-solid fa-xmark chip-remove-btn"
+                      (click)="notifCategoryFilter.set('')"
+                    ></i>
+                  </span>
+                }
+                @if (notifTriggerFilter()) {
+                  <span class="filter-chip">
+                    <i class="fa-solid fa-bolt chip-icon text-warning"></i> Trigger:
+                    <strong>{{ notifTriggerFilter() }}</strong>
+                    <i
+                      class="fa-solid fa-xmark chip-remove-btn"
+                      (click)="notifTriggerFilter.set('')"
+                    ></i>
+                  </span>
+                }
+                @if (notifStatusFilter()) {
+                  <span class="filter-chip">
+                    <i class="fa-solid fa-signal chip-icon text-success"></i> Status:
+                    <strong>{{ notifStatusFilter() }}</strong>
+                    <i
+                      class="fa-solid fa-xmark chip-remove-btn"
+                      (click)="notifStatusFilter.set('')"
+                    ></i>
+                  </span>
+                }
+                <button
+                  type="button"
+                  class="btn btn-link text-muted p-0 border-0 btn-clear-all-chips ms-auto extra-small"
+                  (click)="clearNotifFilters()"
+                >
+                  <i class="fa-solid fa-trash-can me-1"></i> Clear All
+                </button>
+              </div>
+            }
+
+            <!-- Expandable Filter Matrix -->
+            <div class="mb-3" [ngbCollapse]="notifFilterCollapsed()">
+              <div class="smart-filter-matrix">
+                <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+                  <span class="fw-bold small text-muted text-uppercase tracking-wider">
+                    <i class="fa-solid fa-sliders text-primary me-2"></i>Filter Criteria Matrix
+                  </span>
+                  <span class="text-muted small">Select criteria to refine results</span>
+                </div>
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label class="form-label small fw-semibold text-muted">Alert Category</label>
+                    <select
+                      class="form-select form-select-sm rounded-3 filter-select w-100"
+                      [ngModel]="notifCategoryFilter()"
+                      (ngModelChange)="notifCategoryFilter.set($event)"
+                    >
+                      <option value="">All Alert Types</option>
+                      <option value="In-App Alert">In-App Alert</option>
+                      <option value="Push Notice">Push Notice</option>
+                      <option value="System Banner">System Banner</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small fw-semibold text-muted">Trigger Event</label>
+                    <select
+                      class="form-select form-select-sm rounded-3 filter-select w-100"
+                      [ngModel]="notifTriggerFilter()"
+                      (ngModelChange)="notifTriggerFilter.set($event)"
+                    >
+                      <option value="">All Triggers</option>
+                      <option value="Leave Approval">Leave Approval</option>
+                      <option value="Payroll Publication">Payroll Publication</option>
+                      <option value="System">System Event</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small fw-semibold text-muted">Operational Status</label>
+                    <select
+                      class="form-select form-select-sm rounded-3 filter-select w-100"
+                      [ngModel]="notifStatusFilter()"
+                      (ngModelChange)="notifStatusFilter.set($event)"
+                    >
+                      <option value="">All Statuses</option>
+                      <option value="Active">Active</option>
+                      <option value="Inactive">Inactive</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Notification Templates List -->
+            <div class="template-scroll-grid">
+              <div class="row g-2">
+                @for (tpl of filteredNotificationTemplates(); track tpl.id) {
+                  <div class="col-12">
+                    <div class="p-2 border rounded-3 bg-body-tertiary d-flex flex-column gap-1">
+                      <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center gap-2">
+                          <input
+                            class="form-check-input m-0 flex-shrink-0"
+                            type="checkbox"
+                            [(ngModel)]="tpl.selected"
+                          />
+                          <span class="fw-semibold text-dark extra-small">{{ tpl.title }}</span>
+                        </div>
+                        <span class="badge-soft extra-small" [class]="tpl.badgeClass">
+                          {{ tpl.category }}
+                        </span>
+                      </div>
+                      <div class="text-muted extra-small ms-4">
+                        Trigger: <strong>{{ tpl.trigger }}</strong>
+                      </div>
+                      <div
+                        class="px-2 py-1 bg-surface rounded-2 border border-light-subtle text-muted extra-small font-monospace"
+                      >
+                        {{ tpl.preview }}
+                      </div>
+                    </div>
+                  </div>
+                } @empty {
+                  <div class="col-12 text-center py-4 text-muted small">
+                    No matching notification templates found.
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Notification History Card (col-lg-4) -->
+        <div class="col-lg-4">
+          <div class="erp-card p-4 shadow-sm h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3">
+                <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+                  <i class="fa-solid fa-clock-rotate-left text-warning"></i>
+                  <span>Notification History</span>
+                </h5>
+                <span class="badge-soft badge-amber extra-small">
+                  <i class="fa-solid fa-clock-rotate-left me-1"></i>Recent Logs
+                </span>
+              </div>
+
+              <div class="d-flex flex-column gap-3">
+                @for (log of notificationHistory; track log.title) {
+                  <div
+                    class="p-3 rounded-3 border bg-body-tertiary shadow-xs d-flex flex-column gap-1.5"
+                  >
+                    <div class="d-flex align-items-center justify-content-between">
+                      <span class="fw-bold text-dark style-sm">{{ log.title }}</span>
+                      <span class="badge-soft extra-small" [class]="log.badgeClass">
+                        <i class="fa-solid me-1" [class]="log.badgeIcon"></i>{{ log.badgeText }}
+                      </span>
+                    </div>
+                    <div
+                      class="d-flex align-items-center justify-content-between text-muted extra-small"
+                    >
+                      <span>To: <strong>{{ log.recipient }}</strong></span>
+                      <span>{{ log.timeAgo }}</span>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+
+            <div class="pt-3 border-top mt-3">
+              <button
+                type="button"
+                class="btn btn-sm btn-pastel-slate w-100 rounded-3 extra-small font-semibold py-2"
+                (click)="setActiveTab('status')"
+              >
+                <i class="fa-solid fa-list me-1.5"></i> View Full Audit Log
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Email Templates (col-lg-8) + Email History (col-lg-4) -->
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="erp-card p-4 shadow-sm h-100">
+            <div
+              class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3 pb-3 filter-toolbar-border"
+            >
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2 me-1">
+                  <i class="fa-solid fa-envelope-open-text text-primary"></i>
+                  <span>Email Templates</span>
+                </h5>
+                <div class="action-bar-divider mx-1"></div>
+                <div class="position-relative" style="min-width: 190px">
+                  <i
+                    class="fa-solid fa-magnifying-glass position-absolute top-50 start-0 translate-middle-y ms-3 filter-search-icon"
+                  ></i>
+                  <input
+                    type="text"
+                    class="form-control form-control-sm ps-5 pe-3 rounded-3 filter-input"
+                    placeholder="Search email templates..."
+                    [ngModel]="emailSearch()"
+                    (ngModelChange)="emailSearch.set($event)"
+                  />
+                </div>
+                <button
+                  class="btn btn-sm btn-pastel-slate d-inline-flex align-items-center gap-2 px-3 rounded-3"
+                  type="button"
+                  (click)="emailFilterCollapsed.set(!emailFilterCollapsed())"
+                >
+                  <i class="fa-solid fa-sliders text-primary"></i> Filter
+                </button>
+              </div>
+
+              <div class="d-flex align-items-center gap-2 flex-wrap ms-auto">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-pastel-green d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
+                  (click)="handleDemoSave('Create Email Template')"
+                >
+                  <i class="fa-solid fa-plus"></i> Create
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-pastel-orange d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
+                  (click)="handleDemoSave('Edit Email Template')"
+                >
+                  <i class="fa-solid fa-pen-to-square"></i> Edit
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-pastel-red d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
+                  (click)="handleDemoSave('Delete Email Template')"
+                >
+                  <i class="fa-solid fa-trash-can"></i> Delete
+                </button>
+              </div>
+            </div>
+
+            <!-- Active Filter Chips -->
+            @if (emailCategoryFilter() || emailFormatFilter() || emailStatusFilter()) {
+              <div class="active-filter-chips-bar mb-2">
+                <span class="text-muted extra-small fw-semibold me-1">Filters:</span>
+                @if (emailCategoryFilter()) {
+                  <span class="filter-chip">
+                    <i class="fa-solid fa-folder chip-icon text-primary"></i> Category:
+                    <strong>{{ emailCategoryFilter() }}</strong>
+                    <i
+                      class="fa-solid fa-xmark chip-remove-btn"
+                      (click)="emailCategoryFilter.set('')"
+                    ></i>
+                  </span>
+                }
+                @if (emailFormatFilter()) {
+                  <span class="filter-chip">
+                    <i class="fa-solid fa-code chip-icon text-indigo"></i> Format:
+                    <strong>{{ emailFormatFilter() }}</strong>
+                    <i
+                      class="fa-solid fa-xmark chip-remove-btn"
+                      (click)="emailFormatFilter.set('')"
+                    ></i>
+                  </span>
+                }
+                @if (emailStatusFilter()) {
+                  <span class="filter-chip">
+                    <i class="fa-solid fa-signal chip-icon text-success"></i> Status:
+                    <strong>{{ emailStatusFilter() }}</strong>
+                    <i
+                      class="fa-solid fa-xmark chip-remove-btn"
+                      (click)="emailStatusFilter.set('')"
+                    ></i>
+                  </span>
+                }
+                <button
+                  type="button"
+                  class="btn btn-link text-muted p-0 border-0 btn-clear-all-chips ms-auto extra-small"
+                  (click)="clearEmailFilters()"
+                >
+                  <i class="fa-solid fa-trash-can me-1"></i> Clear All
+                </button>
+              </div>
+            }
+
+            <!-- Expandable Filter Matrix -->
+            <div class="mb-3" [ngbCollapse]="emailFilterCollapsed()">
+              <div class="smart-filter-matrix">
+                <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+                  <span class="fw-bold small text-muted text-uppercase tracking-wider">
+                    <i class="fa-solid fa-sliders text-primary me-2"></i>Filter Criteria Matrix
+                  </span>
+                  <span class="text-muted small">Select criteria to refine results</span>
+                </div>
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label class="form-label small fw-semibold text-muted">Category</label>
+                    <select
+                      class="form-select form-select-sm rounded-3 filter-select w-100"
+                      [ngModel]="emailCategoryFilter()"
+                      (ngModelChange)="emailCategoryFilter.set($event)"
+                    >
+                      <option value="">All Categories</option>
+                      <option value="Onboarding">Onboarding</option>
+                      <option value="HR Operations">HR Operations</option>
+                      <option value="Security">Security</option>
+                      <option value="Payroll">Payroll</option>
+                      <option value="Finance">Finance</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small fw-semibold text-muted">Format Engine</label>
+                    <select
+                      class="form-select form-select-sm rounded-3 filter-select w-100"
+                      [ngModel]="emailFormatFilter()"
+                      (ngModelChange)="emailFormatFilter.set($event)"
+                    >
+                      <option value="">All Formats</option>
+                      <option value="HTML Engine">HTML Engine</option>
+                      <option value="Plain Text">Plain Text</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small fw-semibold text-muted">Operational Status</label>
+                    <select
+                      class="form-select form-select-sm rounded-3 filter-select w-100"
+                      [ngModel]="emailStatusFilter()"
+                      (ngModelChange)="emailStatusFilter.set($event)"
+                    >
+                      <option value="">All Statuses</option>
+                      <option value="Active">Active</option>
+                      <option value="Draft">Draft</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Email Templates List -->
+            <div class="template-scroll-grid">
+              <div class="row g-2">
+                @for (tpl of filteredEmailTemplates(); track tpl.id) {
+                  <div class="col-12">
+                    <div class="p-2 border rounded-3 bg-body-tertiary d-flex flex-column gap-1">
+                      <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center gap-2">
+                          <input
+                            class="form-check-input m-0 flex-shrink-0"
+                            type="checkbox"
+                            [(ngModel)]="tpl.selected"
+                          />
+                          <span class="fw-semibold text-dark extra-small">{{ tpl.title }}</span>
+                        </div>
+                        <span class="badge-soft extra-small" [class]="tpl.badgeClass">
+                          {{ tpl.category }}
+                        </span>
+                      </div>
+                      <div class="text-muted extra-small ms-4">
+                        Subject: <strong>{{ tpl.subject }}</strong>
+                      </div>
+                      <div
+                        class="px-2 py-1 bg-surface rounded-2 border border-light-subtle text-muted extra-small"
+                      >
+                        <i class="fa-solid fa-code text-primary me-1"></i> {{ tpl.meta }}
+                      </div>
+                    </div>
+                  </div>
+                } @empty {
+                  <div class="col-12 text-center py-4 text-muted small">
+                    No matching email templates found.
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Email History Card (col-lg-4) -->
+        <div class="col-lg-4">
+          <div class="erp-card p-4 shadow-sm h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3">
+                <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+                  <i class="fa-solid fa-history text-primary"></i>
+                  <span>Email History</span>
+                </h5>
+                <span class="badge-soft badge-purple extra-small">
+                  <i class="fa-solid fa-server me-1"></i>SMTP Logs
+                </span>
+              </div>
+
+              <div class="d-flex flex-column gap-3">
+                @for (log of emailHistory; track log.title) {
+                  <div
+                    class="p-3 rounded-3 border bg-body-tertiary shadow-xs d-flex flex-column gap-1.5"
+                  >
+                    <div class="d-flex align-items-center justify-content-between">
+                      <span class="fw-bold text-dark style-sm">{{ log.title }}</span>
+                      <span class="badge-soft extra-small" [class]="log.badgeClass">
+                        <i class="fa-solid me-1" [class]="log.badgeIcon"></i>{{ log.badgeText }}
+                      </span>
+                    </div>
+                    <div
+                      class="d-flex align-items-center justify-content-between text-muted extra-small"
+                    >
+                      <span>To: <strong>{{ log.recipient }}</strong></span>
+                      <span>{{ log.timeAgo }}</span>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+
+            <div class="pt-3 border-top mt-3">
+              <button
+                type="button"
+                class="btn btn-sm btn-pastel-slate w-100 rounded-3 extra-small font-semibold py-2"
+                (click)="handleDemoSave('Mail Log Archive')"
+              >
+                <i class="fa-solid fa-envelope-open-text me-1.5"></i> View Mail Log Archive
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- TAB 4: SYSTEM STATUS & AUDIT -->
+  @if (activeTab() === 'status') {
+    <div class="tab-pane show active">
+      <!-- Row 1: System Health & Recent Config Changes -->
+      <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+          <div class="erp-card p-4 shadow-sm h-100">
+            <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3">
+              <h5 class="fw-bold text-dark mb-0">
+                <i class="fa-solid fa-heart-pulse text-danger me-2"></i>System Health
+              </h5>
+              <span class="badge badge-soft badge-green">
+                <span class="live-pulse-dot me-1"></span> All Operational
+              </span>
+            </div>
+
+            <div class="d-flex flex-column gap-2 extra-small">
+              <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
+                <span class="text-dark fw-semibold">
+                  <i class="fa-solid fa-database text-success me-2"></i>Database Connection
+                </span>
+                <span class="badge badge-soft badge-green">Healthy</span>
+              </div>
+              <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
+                <span class="text-dark fw-semibold">
+                  <i class="fa-solid fa-cloud-arrow-up text-success me-2"></i>Backup Service
+                </span>
+                <span class="text-muted">Last run 2 hours ago</span>
+              </div>
+              <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
+                <span class="text-dark fw-semibold">
+                  <i class="fa-solid fa-paper-plane text-success me-2"></i>Email Gateway (SMTP)
+                </span>
+                <span class="badge badge-soft badge-green">Healthy</span>
+              </div>
+              <div class="d-flex align-items-center justify-content-between py-2">
+                <span class="text-dark fw-semibold">
+                  <i class="fa-solid fa-hard-drive text-success me-2"></i>File Storage
+                </span>
+                <span class="badge badge-soft badge-green">Healthy</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="erp-card p-4 shadow-sm h-100">
+            <h5 class="fw-bold text-dark mb-3 border-bottom pb-3">
+              <i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>Recent Config Changes
+            </h5>
+            <div class="d-flex flex-column gap-3 extra-small">
+              @for (item of recentConfigChanges; track item.title) {
+                <div class="d-flex align-items-center gap-3">
+                  <img
+                    [src]="item.avatar"
+                    [alt]="item.title"
+                    class="rounded-circle"
+                    style="width: 32px; height: 32px; object-fit: cover"
+                  />
+                  <div>
+                    <div class="fw-bold text-dark">{{ item.title }}</div>
+                    <div class="text-muted">{{ item.meta }}</div>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Data & Backup -->
+      <div class="row g-4 mb-4">
+        <div class="col-12">
+          <div class="erp-card p-4 shadow-sm">
+            <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3">
+              <div>
+                <h5 class="fw-bold text-dark mb-0">
+                  <i class="fa-solid fa-database text-primary me-2"></i>Data &amp; Backup
+                </h5>
+                <p class="text-muted small mb-0">Manage data storage, backups, and retention</p>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="d-flex justify-content-between extra-small font-semibold mb-1">
+                <span>Storage Usage</span>
+                <span class="text-primary fw-bold">68% (341 GB of 500 GB used)</span>
+              </div>
+              <div class="progress" style="height: 10px; border-radius: 9999px">
+                <div
+                  class="progress-bar bg-primary"
+                  role="progressbar"
+                  style="width: 68%"
+                  aria-valuenow="68"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+
+            <div
+              class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 extra-small text-muted pt-2"
+            >
+              <div>Last Backup: <strong class="text-dark">May 20, 2026 02:30 AM</strong></div>
+              <div>Backup Frequency: <strong class="text-dark">Daily</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3: Danger Zone -->
+      <div class="row g-4">
+        <div class="col-12">
+          <div class="erp-card danger-zone-card p-4 shadow-sm">
+            <div class="d-flex align-items-center gap-2 text-danger fw-bold mb-2">
+              <i class="fa-solid fa-triangle-exclamation fs-4"></i>
+              <h5 class="fw-bold text-danger mb-0">Danger Zone</h5>
+            </div>
+            <p class="text-muted small mb-4">
+              Critical system operations that directly affect user access and data.
+            </p>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="danger-item-box">
+                  <div>
+                    <div class="fw-bold style-sm mb-1">Deactivate Employee Portal</div>
+                    <div class="text-muted extra-small mb-3">
+                      Temporarily disable self-service access for all non-admin users.
+                    </div>
+                  </div>
+                  <div>
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-pastel-red d-inline-flex align-items-center gap-2 px-3.5 py-2 rounded-3 shadow-xs font-semibold"
+                      (click)="handleDangerAction('deactivate')"
+                    >
+                      <i class="fa-solid fa-power-off"></i> Deactivate Portal
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="danger-item-box">
+                  <div>
+                    <div class="fw-bold style-sm mb-1">Reset System Settings</div>
+                    <div class="text-muted extra-small mb-3">
+                      Restore all system configurations and preferences to default values.
+                    </div>
+                  </div>
+                  <div>
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-pastel-red d-inline-flex align-items-center gap-2 px-3.5 py-2 rounded-3 shadow-xs font-semibold"
+                      (click)="handleDangerAction('reset')"
+                    >
+                      <i class="fa-solid fa-trash-can"></i> Reset System
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

@@ -111,6 +111,11 @@ export const routes: Routes = [
         data: { permission: PERMISSIONS.user.view },
         loadComponent: () => import('./features/system/users/ui/user').then((m) => m.User),
       },
+      {
+        path: 'settings',
+        loadComponent: () =>
+          import('./features/system/settings/ui/settings').then((m) => m.Settings),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

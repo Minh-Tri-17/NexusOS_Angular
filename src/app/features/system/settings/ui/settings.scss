@@ -1,0 +1,37 @@
+.template-scroll-grid {
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 4px;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb, #cbd5e1);
+    border-radius: 10px;
+
+    &:hover {
+      background: var(--scrollbar-thumb-hover, #94a3b8);
+    }
+  }
+}
+
+.danger-zone-card {
+  border: 1px solid var(--badge-red-border) !important;
+}
+
+.danger-item-box {
+  height: 100%;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-lg, 14px);
+  border: 1px solid var(--badge-red-border);
+  background: var(--soft-red-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}

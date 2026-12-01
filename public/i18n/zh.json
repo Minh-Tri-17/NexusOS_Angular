@@ -183,6 +183,7 @@
     "categories": "分类管理",
     "geography": "地理信息",
     "settings": "系统设置",
+    "systemSettings": "常规设置",
     "operational": "运行正常",
     "uptime": "运行时间",
     "general": "通用",
