@@ -8,11 +8,12 @@ import {
   OnInit,
   PLATFORM_ID,
   signal,
+  TemplateRef,
   ViewEncapsulation,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
-import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbDropdownModule, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { auditTime, fromEvent } from 'rxjs';
 import { AuthService } from '../../../core/services/auth.service';
@@ -28,6 +29,7 @@ import { Languages } from '../../components/languages/languages';
 })
 export class Header implements OnInit {
   private readonly router = inject(Router);
+  private readonly modal = inject(NgbModal);
   private readonly ngZone = inject(NgZone);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
@@ -40,6 +42,7 @@ export class Header implements OnInit {
 
   readonly isScrolled = signal(false);
   readonly topbarSearchText = signal('');
+  readonly notifModalFilter = signal<'all' | 'unread' | 'work'>('all');
   readonly currentUser = this.authService.currentUser;
   readonly userInitials = computed(() => {
     const user = this.currentUser();
@@ -101,6 +104,16 @@ export class Header implements OnInit {
 
   handleToggleCollapsed() {
     this.themeService.toggleCollapsed();
+  }
+
+  openAllNotifModal(content: TemplateRef<unknown>) {
+    this.notifModalFilter.set('all');
+    this.modal.open(content, {
+      size: 'lg',
+      centered: true,
+      scrollable: true,
+      windowClass: 'custom-modal',
+    });
   }
 
   async handleLogout() {

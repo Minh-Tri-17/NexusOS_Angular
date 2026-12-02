@@ -42,7 +42,12 @@
         <i class="fa-regular" [class]="themeService.isDark() ? 'fa-sun' : 'fa-moon'"></i>
       </button>
 
-      <div class="dropdown d-inline-block notif-wrapper" ngbDropdown autoClose="outside">
+      <div
+        class="dropdown d-inline-block notif-wrapper"
+        ngbDropdown
+        #notifDropdown="ngbDropdown"
+        autoClose="outside"
+      >
         <button
           class="btn-icon-action"
           id="notifBellBtn"
@@ -132,7 +137,11 @@
             </div>
           </div>
           <div class="notif-footer">
-            <button type="button" class="notif-show-more" disabled>
+            <button
+              type="button"
+              class="notif-show-more"
+              (click)="notifDropdown.close(); openAllNotifModal(allNotifModalTpl)"
+            >
               <span>{{ 'header.viewAllNotifications' | translate }}</span>
               <i class="fa-solid fa-chevron-right fs-xs"></i>
             </button>
@@ -187,3 +196,282 @@
     </div>
   </div>
 </header>
+
+<!-- All Notifications Modal -->
+<ng-template #allNotifModalTpl let-modal>
+  <div class="notif-modal-shell">
+    <!-- Ambient Radial Glow Backdrop & Top Accent Line -->
+    <div class="modal-bg-glow"></div>
+    <div class="modal-top-accent-bar"></div>
+
+    <!-- Modal Header -->
+    <div
+      class="modal-header border-0 px-4 pt-4 pb-3 position-relative d-flex align-items-start justify-content-between z-1"
+    >
+      <div class="d-flex align-items-center gap-3">
+        <div class="modal-icon-badge">
+          <i class="fa-solid fa-bell text-primary"></i>
+        </div>
+        <div>
+          <div class="modal-eyebrow-tag mb-1">
+            <span class="eyebrow-dot"></span> SYSTEM NOTIFICATION CENTER
+          </div>
+          <h5 class="modal-title fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+            <i class="fa-solid fa-inbox text-primary"></i>
+            <span>{{ 'header.viewAllNotifications' | translate }}</span>
+            <span class="badge bg-primary-subtle text-primary fs-xs rounded-pill px-2 py-1">5</span>
+          </h5>
+        </div>
+      </div>
+      <button
+        type="button"
+        class="custom-btn-close ms-1"
+        (click)="modal.dismiss()"
+        aria-label="Close"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body px-4 py-3 position-relative z-1">
+      <div class="row g-3 align-items-center mt-1 mb-3">
+        <div class="col-md-7">
+          <div class="notif-modal-filter-tabs">
+            <button
+              type="button"
+              class="notif-filter-btn"
+              [class.active]="notifModalFilter() === 'all'"
+              (click)="notifModalFilter.set('all')"
+            >
+              Tất cả
+            </button>
+            <button
+              type="button"
+              class="notif-filter-btn"
+              [class.active]="notifModalFilter() === 'unread'"
+              (click)="notifModalFilter.set('unread')"
+            >
+              Chưa đọc
+            </button>
+            <button
+              type="button"
+              class="notif-filter-btn"
+              [class.active]="notifModalFilter() === 'work'"
+              (click)="notifModalFilter.set('work')"
+            >
+              Công việc
+            </button>
+          </div>
+        </div>
+        <div class="col-md-5">
+          <div class="notif-modal-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Tìm kiếm thông báo..." />
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="d-flex align-items-center justify-content-between pt-3 pb-2 border-top border-light-subtle"
+      >
+        <div class="text-muted fs-xs d-inline-flex align-items-center gap-2 flex-wrap">
+          <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5">
+            <i class="fa-solid fa-circle-dot me-1 fs-xs"></i>3 chưa đọc
+          </span>
+          <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-0.5">
+            <i class="fa-solid fa-check me-1 fs-xs"></i>2 đã đọc
+          </span>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <button
+            type="button"
+            class="btn btn-link btn-xs text-decoration-none text-primary fw-semibold p-0"
+          >
+            <i class="fa-solid fa-check-double me-1"></i>Đánh dấu tất cả đã đọc
+          </button>
+          <span class="text-muted opacity-40">|</span>
+          <button
+            type="button"
+            class="btn btn-link btn-xs text-decoration-none text-danger fw-semibold p-0"
+          >
+            <i class="fa-solid fa-trash-can me-1"></i>Xóa đã đọc
+          </button>
+        </div>
+      </div>
+
+      <div class="notif-modal-list">
+        <div class="notif-modal-item unread">
+          <div class="notif-icon bg-primary-subtle text-primary flex-shrink-0">
+            <i class="fa-solid fa-user-plus"></i>
+          </div>
+          <div class="flex-grow-1 min-w-0">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+              <h6 class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0">
+                <span class="text-truncate">New Employee Onboarded</span>
+                <span class="badge bg-indigo text-white fs-xs px-2 py-0.5 rounded-pill flex-shrink-0"
+                  >New</span
+                >
+              </h6>
+              <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <span class="notif-time text-muted fs-xs"
+                  ><i class="fa-regular fa-clock me-1"></i>10 mins ago</span
+                >
+                <div class="notif-modal-actions ms-1">
+                  <button type="button" class="notif-item-action-icon" title="Mark as read">
+                    <i class="fa-solid fa-check"></i>
+                  </button>
+                  <button type="button" class="notif-item-action-icon delete" title="Delete">
+                    <i class="fa-solid fa-trash-can"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p class="text-secondary fs-xs mb-0 leading-relaxed text-truncate">
+              Nguyen Van A has completed onboarding profile.
+            </p>
+          </div>
+        </div>
+
+        <div class="notif-modal-item unread">
+          <div class="notif-icon bg-warning-subtle text-warning flex-shrink-0">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
+          <div class="flex-grow-1 min-w-0">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+              <h6 class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0">
+                <span class="text-truncate">New Leave Request</span>
+                <span class="badge bg-indigo text-white fs-xs px-2 py-0.5 rounded-pill flex-shrink-0"
+                  >New</span
+                >
+              </h6>
+              <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <span class="notif-time text-muted fs-xs"
+                  ><i class="fa-regular fa-clock me-1"></i>30 mins ago</span
+                >
+                <div class="notif-modal-actions ms-1">
+                  <button type="button" class="notif-item-action-icon" title="Mark as read">
+                    <i class="fa-solid fa-check"></i>
+                  </button>
+                  <button type="button" class="notif-item-action-icon delete" title="Delete">
+                    <i class="fa-solid fa-trash-can"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p class="text-secondary fs-xs mb-0 leading-relaxed text-truncate">
+              Tran Thi B submitted a 2-day leave request.
+            </p>
+          </div>
+        </div>
+
+        <div class="notif-modal-item unread">
+          <div class="notif-icon bg-danger-subtle text-danger flex-shrink-0">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <div class="flex-grow-1 min-w-0">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+              <h6 class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0">
+                <span class="text-truncate">Contract Expiring Soon</span>
+                <span class="badge bg-indigo text-white fs-xs px-2 py-0.5 rounded-pill flex-shrink-0"
+                  >New</span
+                >
+              </h6>
+              <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <span class="notif-time text-muted fs-xs"
+                  ><i class="fa-regular fa-clock me-1"></i>1 hour ago</span
+                >
+                <div class="notif-modal-actions ms-1">
+                  <button type="button" class="notif-item-action-icon" title="Mark as read">
+                    <i class="fa-solid fa-check"></i>
+                  </button>
+                  <button type="button" class="notif-item-action-icon delete" title="Delete">
+                    <i class="fa-solid fa-trash-can"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p class="text-secondary fs-xs mb-0 leading-relaxed text-truncate">
+              5 employee contracts are expiring within the next 7 days.
+            </p>
+          </div>
+        </div>
+
+        <div class="notif-modal-item">
+          <div class="notif-icon bg-success-subtle text-success flex-shrink-0">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <div class="flex-grow-1 min-w-0">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+              <h6 class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0">
+                <span class="text-truncate">Salary Increase Approved</span>
+              </h6>
+              <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <span class="notif-time text-muted fs-xs"
+                  ><i class="fa-regular fa-clock me-1"></i>3 hours ago</span
+                >
+                <div class="notif-modal-actions ms-1">
+                  <button type="button" class="notif-item-action-icon delete" title="Delete">
+                    <i class="fa-solid fa-trash-can"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p class="text-secondary fs-xs mb-0 leading-relaxed text-truncate">
+              Q3 salary increment proposal has been approved.
+            </p>
+          </div>
+        </div>
+
+        <div class="notif-modal-item">
+          <div class="notif-icon bg-info-subtle text-info flex-shrink-0">
+            <i class="fa-solid fa-bullhorn"></i>
+          </div>
+          <div class="flex-grow-1 min-w-0">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+              <h6 class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0">
+                <span class="text-truncate">Announcement from Board</span>
+              </h6>
+              <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <span class="notif-time text-muted fs-xs"
+                  ><i class="fa-regular fa-clock me-1"></i>5 hours ago</span
+                >
+                <div class="notif-modal-actions ms-1">
+                  <button type="button" class="notif-item-action-icon delete" title="Delete">
+                    <i class="fa-solid fa-trash-can"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p class="text-secondary fs-xs mb-0 leading-relaxed text-truncate">
+              Official holiday schedule released.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div
+      class="modal-footer px-4 py-3 border-top-0 d-flex align-items-center justify-content-between modal-footer-custom z-1"
+    >
+      <div class="d-none d-md-flex align-items-center gap-2 text-muted small">
+        <i class="fa-solid fa-shield-halved text-primary opacity-75"></i>
+        <span>{{ 'common.liveSync' | translate }}</span>
+        <span class="modal-footer-divider"></span>
+        <span class="d-inline-flex align-items-center gap-1">
+          <kbd class="kbd-badge">ESC</kbd> {{ 'common.close' | translate }}
+        </span>
+      </div>
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <button
+          type="button"
+          class="btn btn-sm btn-pastel-slate px-3 py-2 rounded-3"
+          (click)="modal.close()"
+        >
+          <i class="fa-solid fa-xmark me-1"></i> {{ 'common.close' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+</ng-template>

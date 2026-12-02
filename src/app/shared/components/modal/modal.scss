@@ -249,7 +249,8 @@
 .modal-dialog-scrollable {
   app-modal,
   .candidate-detail-modal-shell,
-  .emp-detail-modal-shell {
+  .emp-detail-modal-shell,
+  .notif-modal-shell {
     display: flex;
     flex-direction: column;
     height: 100%;
