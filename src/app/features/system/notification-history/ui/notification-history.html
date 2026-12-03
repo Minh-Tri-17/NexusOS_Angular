@@ -1,0 +1,62 @@
+<div class="erp-card p-4 shadow-sm h-100 d-flex flex-column justify-content-between">
+  <div>
+    <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3">
+      <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+        <i class="fa-solid fa-clock-rotate-left text-warning"></i>
+        <span>Notification History</span>
+      </h5>
+      <span class="badge-soft badge-amber extra-small">
+        <i class="fa-solid fa-clock-rotate-left me-1"></i>{{ totalRecord() }} Logs
+      </span>
+    </div>
+
+    @if (isLoading()) {
+      <div class="d-flex align-items-center justify-content-center py-5 text-muted gap-2 small">
+        <span class="spinner-border spinner-border-sm text-warning" role="status"></span>
+        <span>Loading recent logs...</span>
+      </div>
+    } @else {
+      <div class="d-flex flex-column gap-3">
+        @for (log of histories(); track log.id) {
+          <div
+            class="p-3 rounded-3 border bg-body-tertiary shadow-xs d-flex flex-column gap-1.5 history-card-item"
+            (click)="handleOpenDetail(log)"
+          >
+            <div class="d-flex align-items-center justify-content-between gap-2">
+              <span class="fw-bold text-dark style-sm text-truncate">
+                {{ log.notificationSubject || log.notificationTemplateName || 'Notification' }}
+              </span>
+              <span
+                class="badge-soft extra-small flex-shrink-0"
+                [class]="getStatusBadgeClass(log.sentStatus)"
+              >
+                <i class="fa-solid me-1" [class]="getStatusIcon(log.sentStatus)"></i>
+                {{ log.sentStatus || 'Sent' }}
+              </span>
+            </div>
+            <div class="d-flex align-items-center justify-content-between text-muted extra-small gap-2">
+              <span class="text-truncate">
+                To: <strong>{{ log.receiverName || 'System' }}</strong>
+              </span>
+              <span class="flex-shrink-0">
+                {{ log.createdAt ? (log.createdAt | date: 'dd/MM HH:mm') : '—' }}
+              </span>
+            </div>
+          </div>
+        } @empty {
+          <div class="text-center py-4 text-muted small">No notification history logs found.</div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="pt-3 border-top mt-3">
+    <button
+      type="button"
+      class="btn btn-sm btn-pastel-slate w-100 rounded-3 extra-small font-semibold py-2"
+      (click)="handleOpenFullList()"
+    >
+      <i class="fa-solid fa-list me-1.5"></i> View Full Notification History
+    </button>
+  </div>
+</div>

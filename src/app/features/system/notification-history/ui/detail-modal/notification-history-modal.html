@@ -1,0 +1,294 @@
+<app-modal>
+  <ng-container modal-eyebrow>Notification History</ng-container>
+
+  <ng-container modal-title>
+    @if (mode() === 'detail') {
+      Notification Log Detail
+    } @else {
+      Full Notification History
+    }
+  </ng-container>
+
+  <ng-container modal-header-extra>
+    <span class="badge-soft badge-amber d-none d-sm-inline-flex">
+      <i class="fa-solid fa-clock-rotate-left"></i>
+      @if (mode() === 'detail') {
+        Log Inspection
+      } @else {
+        {{ totalRecord() }} Logs
+      }
+    </span>
+  </ng-container>
+
+  <ng-container modal-form>
+    <div class="modal-body px-4 py-3 position-relative z-1">
+      @if (mode() === 'detail' && selectedItem(); as log) {
+        <div class="form-section-card mb-3">
+          <div class="form-section-header">
+            <div class="d-flex align-items-center gap-2">
+              <i class="fa-solid fa-bell text-warning"></i>
+              <span class="fw-bold">{{ log.notificationSubject || 'Notification Log' }}</span>
+            </div>
+            <span class="badge-soft extra-small" [class]="getStatusBadgeClass(log.sentStatus)">
+              {{ log.sentStatus || 'Sent' }}
+            </span>
+          </div>
+
+          <div class="row g-3 small">
+            <div class="col-md-6">
+              <div class="text-muted extra-small">Template</div>
+              <div class="fw-semibold text-dark">{{ log.notificationTemplateName || '—' }}</div>
+            </div>
+            <div class="col-md-6">
+              <div class="text-muted extra-small">Receiver</div>
+              <div class="fw-semibold text-dark">
+                {{ log.receiverName || log.receiverId || '—' }}
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="text-muted extra-small">Entity Type</div>
+              <div class="fw-semibold text-dark">{{ log.entityType || '—' }}</div>
+            </div>
+            <div class="col-md-4">
+              <div class="text-muted extra-small">Read Status</div>
+              <div>
+                @if (log.isRead) {
+                  <span class="badge-soft badge-green extra-small">
+                    Read {{ log.readAt ? '(' + (log.readAt | date: 'dd/MM/yyyy HH:mm') + ')' : '' }}
+                  </span>
+                } @else {
+                  <span class="badge-soft badge-slate extra-small">Unread</span>
+                }
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="text-muted extra-small">Sent At</div>
+              <div class="fw-semibold text-dark">
+                {{ log.createdAt ? (log.createdAt | date: 'dd/MM/yyyy HH:mm:ss') : '—' }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section-card">
+          <div class="form-section-header">
+            <div class="d-flex align-items-center gap-2">
+              <i class="fa-solid fa-file-lines text-primary"></i>
+              <span class="fw-bold">Message Body</span>
+            </div>
+          </div>
+          <div
+            class="p-3 rounded-3 bg-body-tertiary border font-monospace extra-small history-body-box"
+          >
+            {{ log.notificationBody || 'No content recorded.' }}
+          </div>
+          @if (log.note) {
+            <div class="mt-3 pt-2 border-top extra-small text-muted">
+              <strong>Note:</strong> {{ log.note }}
+            </div>
+          }
+        </div>
+      } @else {
+        <!-- Search & Filter Toolbar -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div class="d-flex flex-wrap align-items-center gap-2 flex-grow-1">
+            <div class="position-relative flex-grow-1" style="min-width: 220px">
+              <i
+                class="fa-solid fa-magnifying-glass position-absolute top-50 start-0 translate-middle-y ms-3 filter-search-icon"
+                style="cursor: pointer"
+                (click)="handleSearch(searchInput.value)"
+              ></i>
+              <input
+                #searchInput
+                type="text"
+                class="form-control form-control-sm ps-5 pe-4 rounded-3 filter-input"
+                placeholder="Search by subject or entity type (Press Enter)..."
+                [value]="searchText()"
+                (input)="handleInputChange(searchInput.value)"
+                (keyup.enter)="handleSearch(searchInput.value)"
+              />
+              @if (searchText() || currentInput()) {
+                <button
+                  type="button"
+                  class="btn btn-link position-absolute top-50 end-0 translate-middle-y py-0 px-2 text-muted"
+                  (click)="handleClearSearch(searchInput)"
+                >
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              }
+            </div>
+            <button
+              class="btn btn-sm btn-pastel-slate d-inline-flex align-items-center gap-2 px-3 rounded-3"
+              type="button"
+              (click)="filterCollapsed.set(!filterCollapsed())"
+            >
+              <i class="fa-solid fa-sliders text-primary"></i> Filter
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Filter Chips -->
+        @if (hasActiveFilters()) {
+          <div class="active-filter-chips-bar mb-2">
+            <span class="text-muted extra-small fw-semibold me-1">Filters:</span>
+            @if (filterStatus()) {
+              <span class="filter-chip">
+                <i class="fa-solid fa-signal chip-icon text-primary"></i> Status:
+                <strong>{{ filterStatus() }}</strong>
+                <i class="fa-solid fa-xmark chip-remove-btn" (click)="filterStatus.set('')"></i>
+              </span>
+            }
+            @if (filterIsRead() !== null) {
+              <span class="filter-chip">
+                <i class="fa-solid fa-envelope-open chip-icon text-success"></i> Read:
+                <strong>{{ filterIsRead() ? 'Read' : 'Unread' }}</strong>
+                <i class="fa-solid fa-xmark chip-remove-btn" (click)="filterIsRead.set(null)"></i>
+              </span>
+            }
+            <button
+              type="button"
+              class="btn btn-link text-muted p-0 border-0 btn-clear-all-chips ms-auto extra-small"
+              (click)="clearFilters()"
+            >
+              <i class="fa-solid fa-trash-can me-1"></i> Clear All
+            </button>
+          </div>
+        }
+
+        <!-- Expandable Filter Criteria Matrix -->
+        <div class="mb-3" [ngbCollapse]="filterCollapsed()">
+          <div class="smart-filter-matrix">
+            <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+              <span class="fw-bold small text-muted text-uppercase tracking-wider">
+                <i class="fa-solid fa-sliders text-primary me-2"></i>Filter Criteria Matrix
+              </span>
+              <span class="text-muted small">Refine notification history</span>
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold text-muted">Sent Status</label>
+                <select
+                  class="form-select form-select-sm rounded-3 filter-select w-100"
+                  [ngModel]="filterStatus()"
+                  (ngModelChange)="filterStatus.set($event)"
+                >
+                  <option value="">All</option>
+                  @for (opt of sentStatusOptions; track opt.value) {
+                    <option [value]="opt.value">{{ opt.label }}</option>
+                  }
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold text-muted">Read Status</label>
+                <select
+                  class="form-select form-select-sm rounded-3 filter-select w-100"
+                  [value]="filterIsRead() === null ? '' : filterIsRead() ? 'true' : 'false'"
+                  (change)="
+                    filterIsRead.set(
+                      $any($event.target).value === '' ? null : $any($event.target).value === 'true'
+                    )
+                  "
+                >
+                  <option [selected]="filterIsRead() === null" value="">All</option>
+                  <option [selected]="filterIsRead() === true" value="true">Read</option>
+                  <option [selected]="filterIsRead() === false" value="false">Unread</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        @if (isLoading()) {
+          <div class="d-flex align-items-center justify-content-center py-5 text-muted gap-2 small">
+            <span class="spinner-border spinner-border-sm text-warning" role="status"></span>
+            <span>Loading notification history...</span>
+          </div>
+        } @else {
+          <div class="d-flex flex-column gap-2 history-modal-list">
+            @for (log of items(); track log.id) {
+              <div
+                class="p-3 rounded-3 border bg-body-tertiary history-list-item"
+                (click)="viewDetail(log)"
+              >
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                  <span class="fw-bold text-dark small text-truncate">
+                    {{ log.notificationSubject || log.notificationTemplateName || 'Notification' }}
+                  </span>
+                  <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                    @if (log.isRead) {
+                      <span class="badge-soft badge-green extra-small">Read</span>
+                    } @else {
+                      <span class="badge-soft badge-slate extra-small">Unread</span>
+                    }
+                    <span
+                      class="badge-soft extra-small"
+                      [class]="getStatusBadgeClass(log.sentStatus)"
+                    >
+                      {{ log.sentStatus || 'Sent' }}
+                    </span>
+                  </div>
+                </div>
+                <div
+                  class="d-flex align-items-center justify-content-between text-muted extra-small"
+                >
+                  <span>
+                    To: <strong>{{ log.receiverName || 'System' }}</strong>
+                    @if (log.entityType) {
+                      <span class="ms-2">• {{ log.entityType }}</span>
+                    }
+                  </span>
+                  <span>{{
+                    log.createdAt ? (log.createdAt | date: 'dd/MM/yyyy HH:mm') : '—'
+                  }}</span>
+                </div>
+              </div>
+            } @empty {
+              <div class="text-center py-4 text-muted small">
+                No notification history logs found.
+              </div>
+            }
+          </div>
+
+          @if (pageCount() > 1) {
+            <div class="d-flex align-items-center justify-content-between pt-3 mt-3 border-top">
+              <span class="text-muted extra-small">
+                Page <strong>{{ pageIndex() }}</strong> / {{ pageCount() }} ({{ totalRecord() }}
+                logs)
+              </span>
+              <div class="d-flex align-items-center gap-1">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-pastel-slate px-2 py-1 rounded-2 extra-small"
+                  [disabled]="pageIndex() <= 1 || isLoading()"
+                  (click)="handlePrevPage()"
+                >
+                  <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-pastel-slate px-2 py-1 rounded-2 extra-small"
+                  [disabled]="pageIndex() >= pageCount() || isLoading()"
+                  (click)="handleNextPage()"
+                >
+                  <i class="fa-solid fa-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          }
+        }
+      }
+    </div>
+  </ng-container>
+
+  <ng-container modal-actions>
+    @if (mode() === 'detail') {
+      <button
+        type="button"
+        class="btn btn-sm btn-pastel-slate px-3 py-2 rounded-3"
+        (click)="backToList()"
+      >
+        <i class="fa-solid fa-list me-1"></i> View All Logs
+      </button>
+    }
+  </ng-container>
+</app-modal>

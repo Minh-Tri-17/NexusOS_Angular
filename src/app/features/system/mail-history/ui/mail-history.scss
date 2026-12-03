@@ -1,0 +1,8 @@
+.history-card-item {
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    border-color: var(--bs-primary) !important;
+  }
+}

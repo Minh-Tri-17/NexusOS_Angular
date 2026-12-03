@@ -1,0 +1,34 @@
+.template-scroll-grid {
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 4px;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb, #cbd5e1);
+    border-radius: 10px;
+
+    &:hover {
+      background: var(--scrollbar-thumb-hover, #94a3b8);
+    }
+  }
+}
+
+.template-item-card {
+  transition: border-color 0.15s ease;
+}
+
+.template-preview-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: pre-line;
+}

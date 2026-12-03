@@ -1,0 +1,240 @@
+<div class="erp-card p-4 shadow-sm h-100 d-flex flex-column">
+  <div
+    class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3 pb-3 filter-toolbar-border"
+  >
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2 me-1">
+        <i class="fa-solid fa-message text-warning"></i>
+        <span>Notification Templates</span>
+      </h5>
+      <div class="action-bar-divider mx-1"></div>
+      <div class="position-relative" style="min-width: 190px">
+        <i
+          class="fa-solid fa-magnifying-glass position-absolute top-50 start-0 translate-middle-y ms-3 filter-search-icon"
+          style="cursor: pointer"
+          (click)="handleSearch(searchInput.value)"
+        ></i>
+        <input
+          #searchInput
+          type="text"
+          class="form-control form-control-sm ps-5 pe-4 rounded-3 filter-input"
+          placeholder="Search templates..."
+          [value]="searchText()"
+          (input)="handleInputChange(searchInput.value)"
+          (keyup.enter)="handleSearch(searchInput.value)"
+        />
+        @if (searchText() || currentInput()) {
+          <button
+            type="button"
+            class="btn btn-link position-absolute top-50 end-0 translate-middle-y py-0 px-2 text-muted"
+            (click)="handleClearSearch(searchInput)"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        }
+      </div>
+      <button
+        class="btn btn-sm btn-pastel-slate d-inline-flex align-items-center gap-2 px-3 rounded-3"
+        type="button"
+        (click)="filterCollapsed.set(!filterCollapsed())"
+      >
+        <i class="fa-solid fa-sliders text-primary"></i> Filter
+      </button>
+      <label
+        class="d-inline-flex align-items-center gap-2 ms-md-1 px-3 py-1 bg-light border rounded-3 text-nowrap user-select-none shadow-xs"
+        style="cursor: pointer; height: 31px"
+        for="chkNotifTemplateIsDelete"
+      >
+        <span class="toggle-switch">
+          <input
+            type="checkbox"
+            id="chkNotifTemplateIsDelete"
+            class="toggle-input"
+            [checked]="filterIsDelete()"
+            (change)="filterIsDelete.set(!filterIsDelete())"
+          />
+          <span class="toggle-slider"></span>
+        </span>
+        <span class="small fw-semibold text-secondary mb-0">
+          <i class="fa-solid fa-trash-arrow-up text-danger me-1"></i>
+          Show Deleted
+        </span>
+      </label>
+    </div>
+
+    <div class="d-flex align-items-center gap-2 flex-wrap ms-auto">
+      <button
+        type="button"
+        class="btn btn-sm btn-pastel-green d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
+        (click)="handleOpenCreate()"
+      >
+        <i class="fa-solid fa-plus"></i> Create
+      </button>
+      <button
+        type="button"
+        class="btn btn-sm btn-pastel-orange d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
+        [disabled]="selectedCount() !== 1"
+        (click)="handleOpenUpdate()"
+      >
+        <i class="fa-solid fa-pen-to-square"></i> Edit
+      </button>
+      <button
+        type="button"
+        class="btn btn-sm btn-pastel-red d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
+        [disabled]="selectedCount() === 0"
+        (click)="handleDeleteSelected()"
+      >
+        <i class="fa-solid fa-trash-can"></i> Delete
+      </button>
+      <div class="action-bar-divider mx-1"></div>
+      <button
+        type="button"
+        class="btn btn-sm btn-pastel-indigo d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
+        (click)="openImportModal()"
+      >
+        <i class="fa-solid fa-file-import"></i> Import
+      </button>
+      <button
+        type="button"
+        class="btn btn-sm btn-pastel-indigo d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
+        (click)="openExportModal()"
+      >
+        <i class="fa-solid fa-file-export"></i> Export
+      </button>
+    </div>
+  </div>
+
+  <!-- Active Filter Chips -->
+  @if (hasActiveFilters()) {
+    <div class="active-filter-chips-bar mb-2">
+      <span class="text-muted extra-small fw-semibold me-1">Filters:</span>
+      @if (filterCode()) {
+        <span class="filter-chip">
+          <i class="fa-solid fa-hashtag chip-icon text-primary"></i> Code:
+          <strong>{{ filterCode() }}</strong>
+          <i class="fa-solid fa-xmark chip-remove-btn" (click)="filterCode.set('')"></i>
+        </span>
+      }
+      @if (filterSubject()) {
+        <span class="filter-chip">
+          <i class="fa-solid fa-heading chip-icon text-warning"></i> Subject:
+          <strong>{{ filterSubject() }}</strong>
+          <i class="fa-solid fa-xmark chip-remove-btn" (click)="filterSubject.set('')"></i>
+        </span>
+      }
+      @if (filterIsDelete()) {
+        <span class="filter-chip chip-is-delete">
+          <i class="fa-solid fa-trash-arrow-up chip-icon text-danger"></i>
+          Filter:
+          <strong class="text-danger">Show Deleted</strong>
+          <i class="fa-solid fa-xmark chip-remove-btn" (click)="filterIsDelete.set(false)"></i>
+        </span>
+      }
+      <button
+        type="button"
+        class="btn btn-link text-muted p-0 border-0 btn-clear-all-chips ms-auto extra-small"
+        (click)="clearFilters()"
+      >
+        <i class="fa-solid fa-trash-can me-1"></i> Clear All
+      </button>
+    </div>
+  }
+
+  <!-- Expandable Filter Matrix -->
+  <div class="mb-3" [ngbCollapse]="filterCollapsed()">
+    <div class="smart-filter-matrix">
+      <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+        <span class="fw-bold small text-muted text-uppercase tracking-wider">
+          <i class="fa-solid fa-sliders text-primary me-2"></i>Filter Criteria Matrix
+        </span>
+        <span class="text-muted small">Refine notification templates</span>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label small fw-semibold text-muted">Template Code</label>
+          <input
+            type="text"
+            class="form-control form-control-sm rounded-3 filter-input"
+            placeholder="Filter by code..."
+            [ngModel]="filterCode()"
+            (ngModelChange)="filterCode.set($event)"
+          />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small fw-semibold text-muted">Subject</label>
+          <input
+            type="text"
+            class="form-control form-control-sm rounded-3 filter-input"
+            placeholder="Filter by subject..."
+            [ngModel]="filterSubject()"
+            (ngModelChange)="filterSubject.set($event)"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Templates List -->
+  <div class="template-scroll-grid flex-grow-1">
+    @if (isLoading()) {
+      <div class="d-flex align-items-center justify-content-center py-5 text-muted gap-2 small">
+        <span class="spinner-border spinner-border-sm text-warning" role="status"></span>
+        <span>Loading notification templates...</span>
+      </div>
+    } @else {
+      <div class="row g-2">
+        @for (tpl of templates(); track tpl.id) {
+          <div class="col-12">
+            <div
+              class="p-2 border rounded-3 bg-body-tertiary d-flex flex-column gap-1 template-item-card"
+              [class.border-primary]="isSelected(tpl.id)"
+              (dblclick)="handleOpenUpdate(tpl)"
+            >
+              <div class="d-flex align-items-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-2 min-w-0">
+                  <input
+                    class="form-check-input m-0 flex-shrink-0"
+                    type="checkbox"
+                    [checked]="isSelected(tpl.id)"
+                    (change)="handleToggleSelect(tpl.id)"
+                  />
+                  <span class="fw-semibold text-dark extra-small text-truncate">
+                    {{ tpl.notificationTemplateName || 'Untitled Template' }}
+                  </span>
+                </div>
+                @if (tpl.notificationTemplateCode) {
+                  <span class="badge-soft badge-blue extra-small flex-shrink-0 font-monospace">
+                    {{ tpl.notificationTemplateCode }}
+                  </span>
+                }
+              </div>
+              <div class="text-muted extra-small ms-4 text-truncate">
+                Subject: <strong>{{ tpl.notificationTemplateSubject || '—' }}</strong>
+              </div>
+              @if (tpl.notificationTemplateContent) {
+                <div
+                  class="px-2 py-1 bg-surface rounded-2 border border-light-subtle text-muted extra-small font-monospace template-preview-clamp"
+                >
+                  {{ tpl.notificationTemplateContent }}
+                </div>
+              }
+            </div>
+          </div>
+        } @empty {
+          <div class="col-12 text-center py-4 text-muted small">
+            No matching notification templates found.
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Pagination -->
+  <app-pagination
+    [(pageIndex)]="pageIndex"
+    [(pageSize)]="pageSize"
+    [totalRecord]="totalRecord()"
+    [recordRange]="recordRange()"
+    [pageCount]="pageCount()"
+  ></app-pagination>
+</div>

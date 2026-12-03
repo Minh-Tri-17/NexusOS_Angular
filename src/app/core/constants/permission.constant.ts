@@ -22,5 +22,9 @@ export const PERMISSIONS = {
   candidate: createCrudPermissions('Candidate'),
   user: createCrudPermissions('User'),
   role: createCrudPermissions('Role'),
+  notificationTemplate: createCrudPermissions('NotificationTemplate'),
+  notificationHistory: createCrudPermissions('NotificationHistory'),
+  mailTemplate: createCrudPermissions('MailTemplate'),
+  mailHistory: createCrudPermissions('MailHistory'),
 } as const;
 
