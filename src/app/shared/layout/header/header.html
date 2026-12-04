@@ -47,6 +47,7 @@
         ngbDropdown
         #notifDropdown="ngbDropdown"
         autoClose="outside"
+        (openChange)="handleDropdownOpenChange($event)"
       >
         <button
           class="btn-icon-action"
@@ -56,91 +57,72 @@
           title="Notifications"
         >
           <i class="fa-regular fa-bell"></i>
-          <span class="badge-dot">3</span>
+          @if (dropdownUnreadCount() > 0) {
+            <span class="badge-dot">{{
+              dropdownUnreadCount() > 99 ? '99+' : dropdownUnreadCount()
+            }}</span>
+          }
         </button>
 
         <div class="dropdown-menu dropdown-menu-end notif-dropdown p-0" ngbDropdownMenu>
           <div class="notif-header">
             <div class="notif-title">
               <i class="fa-solid fa-bell text-primary"></i> {{ 'header.notifications' | translate }}
-              <span class="notif-count-badge">3 {{ 'header.unread' | translate }}</span>
+              <span class="notif-count-badge"
+                >{{ dropdownUnreadCount() }} {{ 'header.unread' | translate }}</span
+              >
             </div>
-            <button type="button" class="notif-action-btn">
+            <button
+              type="button"
+              class="notif-action-btn"
+              [disabled]="dropdownUnreadCount() === 0 || isLoadingDropdown()"
+              (click)="handleDropdownMarkAllAsRead()"
+            >
               <i class="fa-solid fa-check-double me-1"></i> {{ 'header.markAllAsRead' | translate }}
             </button>
           </div>
           <div class="notif-body">
-            <div class="notif-item unread" data-notif-id="1">
-              <div class="notif-icon bg-primary-subtle text-primary">
-                <i class="fa-solid fa-user-plus"></i>
+            @if (isLoadingDropdown()) {
+              <div class="d-flex align-items-center justify-content-center py-4 text-muted gap-2 small">
+                <span class="spinner-border spinner-border-sm text-primary" role="status"></span>
+                <span>Đang tải...</span>
               </div>
-              <div class="notif-content">
-                <div class="notif-item-title">
-                  <span>New Employee Onboarded</span>
-                  <span class="unread-dot"></span>
+            } @else {
+              @for (item of dropdownNotifications(); track item.id) {
+                <div
+                  class="notif-item"
+                  [class.unread]="!item.isRead"
+                  (click)="handleDropdownItemClick(item)"
+                >
+                  <div class="notif-icon" [class]="getNotificationIconClass(item.entityType)">
+                    <i class="fa-solid" [class]="getNotificationIcon(item.entityType)"></i>
+                  </div>
+                  <div class="notif-content">
+                    <div class="notif-item-title">
+                      <span>{{
+                        item.notificationSubject || item.notificationTemplateName || 'Notification'
+                      }}</span>
+                      @if (!item.isRead) {
+                        <span class="unread-dot"></span>
+                      }
+                    </div>
+                    <div class="notif-item-desc">{{ item.notificationBody || '—' }}</div>
+                    <div class="notif-time">
+                      <i class="fa-regular fa-clock me-1"></i
+                      >{{ item.createdAt ? (item.createdAt | date: 'dd/MM/yyyy HH:mm') : '—' }}
+                    </div>
+                  </div>
                 </div>
-                <div class="notif-item-desc">Nguyen Van A has completed onboarding profile.</div>
-                <div class="notif-time"><i class="fa-regular fa-clock me-1"></i>10 mins ago</div>
-              </div>
-            </div>
-            <div class="notif-item unread" data-notif-id="2">
-              <div class="notif-icon bg-warning-subtle text-warning">
-                <i class="fa-solid fa-calendar-check"></i>
-              </div>
-              <div class="notif-content">
-                <div class="notif-item-title">
-                  <span>New Leave Request</span>
-                  <span class="unread-dot"></span>
-                </div>
-                <div class="notif-item-desc">Tran Thi B submitted a 2-day leave request.</div>
-                <div class="notif-time"><i class="fa-regular fa-clock me-1"></i>30 mins ago</div>
-              </div>
-            </div>
-            <div class="notif-item unread" data-notif-id="3">
-              <div class="notif-icon bg-danger-subtle text-danger">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-              </div>
-              <div class="notif-content">
-                <div class="notif-item-title">
-                  <span>Contract Expiring Soon</span>
-                  <span class="unread-dot"></span>
-                </div>
-                <div class="notif-item-desc">
-                  5 employee contracts are expiring within the next 7 days.
-                </div>
-                <div class="notif-time"><i class="fa-regular fa-clock me-1"></i>1 hour ago</div>
-              </div>
-            </div>
-            <div class="notif-item" data-notif-id="4">
-              <div class="notif-icon bg-success-subtle text-success">
-                <i class="fa-solid fa-circle-check"></i>
-              </div>
-              <div class="notif-content">
-                <div class="notif-item-title">
-                  <span>Salary Increase Approved</span>
-                </div>
-                <div class="notif-item-desc">Q3 salary increment proposal has been approved.</div>
-                <div class="notif-time"><i class="fa-regular fa-clock me-1"></i>3 hours ago</div>
-              </div>
-            </div>
-            <div class="notif-item" data-notif-id="5">
-              <div class="notif-icon bg-info-subtle text-info">
-                <i class="fa-solid fa-bullhorn"></i>
-              </div>
-              <div class="notif-content">
-                <div class="notif-item-title">
-                  <span>Announcement from Board</span>
-                </div>
-                <div class="notif-item-desc">Official holiday schedule released.</div>
-                <div class="notif-time"><i class="fa-regular fa-clock me-1"></i>5 hours ago</div>
-              </div>
-            </div>
+              } @empty {
+                <div class="text-center py-4 text-muted small">Không có thông báo nào.</div>
+              }
+            }
           </div>
           <div class="notif-footer">
             <button
               type="button"
               class="notif-show-more"
-              (click)="notifDropdown.close(); openAllNotifModal(allNotifModalTpl)"
+              (click)="notifDropdown.close(); openNotificationModal(allNotifModalTpl)"
             >
               <span>{{ 'header.viewAllNotifications' | translate }}</span>
               <i class="fa-solid fa-chevron-right fs-xs"></i>
@@ -219,7 +201,6 @@
           <h5 class="modal-title fw-bold text-dark mb-0 d-flex align-items-center gap-2">
             <i class="fa-solid fa-inbox text-primary"></i>
             <span>{{ 'header.viewAllNotifications' | translate }}</span>
-            <span class="badge bg-primary-subtle text-primary fs-xs rounded-pill px-2 py-1">5</span>
           </h5>
         </div>
       </div>
@@ -241,33 +222,53 @@
             <button
               type="button"
               class="notif-filter-btn"
-              [class.active]="notifModalFilter() === 'all'"
-              (click)="notifModalFilter.set('all')"
+              [class.active]="filterTab() === 'all'"
+              (click)="handleFilterTabChange('all')"
             >
               Tất cả
             </button>
             <button
               type="button"
               class="notif-filter-btn"
-              [class.active]="notifModalFilter() === 'unread'"
-              (click)="notifModalFilter.set('unread')"
+              [class.active]="filterTab() === 'unread'"
+              (click)="handleFilterTabChange('unread')"
             >
               Chưa đọc
             </button>
             <button
               type="button"
               class="notif-filter-btn"
-              [class.active]="notifModalFilter() === 'work'"
-              (click)="notifModalFilter.set('work')"
+              [class.active]="filterTab() === 'read'"
+              (click)="handleFilterTabChange('read')"
             >
-              Công việc
+              Đã đọc
             </button>
           </div>
         </div>
         <div class="col-md-5">
-          <div class="notif-modal-search-box">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" placeholder="Tìm kiếm thông báo..." />
+          <div class="notif-modal-search-box position-relative">
+            <i
+              class="fa-solid fa-magnifying-glass"
+              style="cursor: pointer"
+              (click)="handleSearch(notifModalSearchEl.value)"
+            ></i>
+            <input
+              #notifModalSearchEl
+              type="text"
+              placeholder="Tìm kiếm thông báo..."
+              [value]="searchText()"
+              (input)="handleInputChange(notifModalSearchEl.value)"
+              (keyup.enter)="handleSearch(notifModalSearchEl.value)"
+            />
+            @if (searchText() || currentInput()) {
+              <button
+                type="button"
+                class="btn btn-link position-absolute top-50 end-0 translate-middle-y py-0 px-2 text-muted"
+                (click)="handleClearSearch(notifModalSearchEl)"
+              >
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            }
           </div>
         </div>
       </div>
@@ -277,16 +278,18 @@
       >
         <div class="text-muted fs-xs d-inline-flex align-items-center gap-2 flex-wrap">
           <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5">
-            <i class="fa-solid fa-circle-dot me-1 fs-xs"></i>3 chưa đọc
+            <i class="fa-solid fa-circle-dot me-1 fs-xs"></i>{{ modalUnreadCount() }} chưa đọc
           </span>
           <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-0.5">
-            <i class="fa-solid fa-check me-1 fs-xs"></i>2 đã đọc
+            <i class="fa-solid fa-check me-1 fs-xs"></i>{{ modalReadCount() }} đã đọc
           </span>
         </div>
         <div class="d-flex align-items-center gap-3">
           <button
             type="button"
             class="btn btn-link btn-xs text-decoration-none text-primary fw-semibold p-0"
+            [disabled]="modalUnreadCount() === 0 || isLoading()"
+            (click)="handleMarkAllAsRead()"
           >
             <i class="fa-solid fa-check-double me-1"></i>Đánh dấu tất cả đã đọc
           </button>
@@ -294,6 +297,8 @@
           <button
             type="button"
             class="btn btn-link btn-xs text-decoration-none text-danger fw-semibold p-0"
+            [disabled]="modalReadCount() === 0 || isLoading()"
+            (click)="handleDeleteReadNotifications()"
           >
             <i class="fa-solid fa-trash-can me-1"></i>Xóa đã đọc
           </button>
@@ -301,154 +306,99 @@
       </div>
 
       <div class="notif-modal-list">
-        <div class="notif-modal-item unread">
-          <div class="notif-icon bg-primary-subtle text-primary flex-shrink-0">
-            <i class="fa-solid fa-user-plus"></i>
+        @if (isLoading()) {
+          <div class="d-flex align-items-center justify-content-center py-5 text-muted gap-2 small">
+            <span class="spinner-border spinner-border-sm text-primary" role="status"></span>
+            <span>Đang tải thông báo...</span>
           </div>
-          <div class="flex-grow-1 min-w-0">
-            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-              <h6 class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0">
-                <span class="text-truncate">New Employee Onboarded</span>
-                <span class="badge bg-indigo text-white fs-xs px-2 py-0.5 rounded-pill flex-shrink-0"
-                  >New</span
-                >
-              </h6>
-              <div class="d-flex align-items-center gap-2 flex-shrink-0">
-                <span class="notif-time text-muted fs-xs"
-                  ><i class="fa-regular fa-clock me-1"></i>10 mins ago</span
-                >
-                <div class="notif-modal-actions ms-1">
-                  <button type="button" class="notif-item-action-icon" title="Mark as read">
-                    <i class="fa-solid fa-check"></i>
-                  </button>
-                  <button type="button" class="notif-item-action-icon delete" title="Delete">
-                    <i class="fa-solid fa-trash-can"></i>
-                  </button>
+        } @else {
+          @for (item of notifications(); track item.id) {
+            <div class="notif-modal-item" [class.unread]="!item.isRead">
+              <div
+                class="notif-icon flex-shrink-0"
+                [class]="getNotificationIconClass(item.entityType)"
+              >
+                <i class="fa-solid" [class]="getNotificationIcon(item.entityType)"></i>
+              </div>
+              <div class="flex-grow-1 min-w-0">
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                  <h6 class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0">
+                    <span class="text-truncate">{{
+                      item.notificationSubject || item.notificationTemplateName || 'Notification'
+                    }}</span>
+                    @if (!item.isRead) {
+                      <span
+                        class="badge bg-indigo text-white fs-xs px-2 py-0.5 rounded-pill flex-shrink-0"
+                        >New</span
+                      >
+                    }
+                  </h6>
+                  <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                    <span class="notif-time text-muted fs-xs">
+                      <i class="fa-regular fa-clock me-1"></i
+                      >{{ item.createdAt ? (item.createdAt | date: 'dd/MM/yyyy HH:mm') : '—' }}
+                    </span>
+                    <div class="notif-modal-actions ms-1">
+                      @if (!item.isRead) {
+                        <button
+                          type="button"
+                          class="notif-item-action-icon"
+                          title="Mark as read"
+                          (click)="handleMarkAsRead(item)"
+                        >
+                          <i class="fa-solid fa-check"></i>
+                        </button>
+                      }
+                      <button
+                        type="button"
+                        class="notif-item-action-icon delete"
+                        title="Delete"
+                        (click)="handleDeleteNotification(item)"
+                      >
+                        <i class="fa-solid fa-trash-can"></i>
+                      </button>
+                    </div>
+                  </div>
                 </div>
+                <p class="text-secondary fs-xs mb-0 leading-relaxed text-truncate">
+                  {{ item.notificationBody || '—' }}
+                </p>
               </div>
             </div>
-            <p class="text-secondary fs-xs mb-0 leading-relaxed text-truncate">
-              Nguyen Van A has completed onboarding profile.
-            </p>
-          </div>
-        </div>
-
-        <div class="notif-modal-item unread">
-          <div class="notif-icon bg-warning-subtle text-warning flex-shrink-0">
-            <i class="fa-solid fa-calendar-check"></i>
-          </div>
-          <div class="flex-grow-1 min-w-0">
-            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-              <h6 class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0">
-                <span class="text-truncate">New Leave Request</span>
-                <span class="badge bg-indigo text-white fs-xs px-2 py-0.5 rounded-pill flex-shrink-0"
-                  >New</span
-                >
-              </h6>
-              <div class="d-flex align-items-center gap-2 flex-shrink-0">
-                <span class="notif-time text-muted fs-xs"
-                  ><i class="fa-regular fa-clock me-1"></i>30 mins ago</span
-                >
-                <div class="notif-modal-actions ms-1">
-                  <button type="button" class="notif-item-action-icon" title="Mark as read">
-                    <i class="fa-solid fa-check"></i>
-                  </button>
-                  <button type="button" class="notif-item-action-icon delete" title="Delete">
-                    <i class="fa-solid fa-trash-can"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-            <p class="text-secondary fs-xs mb-0 leading-relaxed text-truncate">
-              Tran Thi B submitted a 2-day leave request.
-            </p>
-          </div>
-        </div>
-
-        <div class="notif-modal-item unread">
-          <div class="notif-icon bg-danger-subtle text-danger flex-shrink-0">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-          </div>
-          <div class="flex-grow-1 min-w-0">
-            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-              <h6 class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0">
-                <span class="text-truncate">Contract Expiring Soon</span>
-                <span class="badge bg-indigo text-white fs-xs px-2 py-0.5 rounded-pill flex-shrink-0"
-                  >New</span
-                >
-              </h6>
-              <div class="d-flex align-items-center gap-2 flex-shrink-0">
-                <span class="notif-time text-muted fs-xs"
-                  ><i class="fa-regular fa-clock me-1"></i>1 hour ago</span
-                >
-                <div class="notif-modal-actions ms-1">
-                  <button type="button" class="notif-item-action-icon" title="Mark as read">
-                    <i class="fa-solid fa-check"></i>
-                  </button>
-                  <button type="button" class="notif-item-action-icon delete" title="Delete">
-                    <i class="fa-solid fa-trash-can"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-            <p class="text-secondary fs-xs mb-0 leading-relaxed text-truncate">
-              5 employee contracts are expiring within the next 7 days.
-            </p>
-          </div>
-        </div>
-
-        <div class="notif-modal-item">
-          <div class="notif-icon bg-success-subtle text-success flex-shrink-0">
-            <i class="fa-solid fa-circle-check"></i>
-          </div>
-          <div class="flex-grow-1 min-w-0">
-            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-              <h6 class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0">
-                <span class="text-truncate">Salary Increase Approved</span>
-              </h6>
-              <div class="d-flex align-items-center gap-2 flex-shrink-0">
-                <span class="notif-time text-muted fs-xs"
-                  ><i class="fa-regular fa-clock me-1"></i>3 hours ago</span
-                >
-                <div class="notif-modal-actions ms-1">
-                  <button type="button" class="notif-item-action-icon delete" title="Delete">
-                    <i class="fa-solid fa-trash-can"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-            <p class="text-secondary fs-xs mb-0 leading-relaxed text-truncate">
-              Q3 salary increment proposal has been approved.
-            </p>
-          </div>
-        </div>
-
-        <div class="notif-modal-item">
-          <div class="notif-icon bg-info-subtle text-info flex-shrink-0">
-            <i class="fa-solid fa-bullhorn"></i>
-          </div>
-          <div class="flex-grow-1 min-w-0">
-            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-              <h6 class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0">
-                <span class="text-truncate">Announcement from Board</span>
-              </h6>
-              <div class="d-flex align-items-center gap-2 flex-shrink-0">
-                <span class="notif-time text-muted fs-xs"
-                  ><i class="fa-regular fa-clock me-1"></i>5 hours ago</span
-                >
-                <div class="notif-modal-actions ms-1">
-                  <button type="button" class="notif-item-action-icon delete" title="Delete">
-                    <i class="fa-solid fa-trash-can"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-            <p class="text-secondary fs-xs mb-0 leading-relaxed text-truncate">
-              Official holiday schedule released.
-            </p>
-          </div>
-        </div>
+          } @empty {
+            <div class="text-center py-5 text-muted small">Không có thông báo nào.</div>
+          }
+        }
       </div>
+
+      @if (pageCount() > 1) {
+        <div class="d-flex align-items-center justify-content-between pt-3 mt-3 border-top">
+          <span class="text-muted fs-xs">
+            Trang <strong>{{ pageIndex() }}</strong> / {{ pageCount() }} ({{
+              totalRecord()
+            }}
+            thông báo)
+          </span>
+          <div class="d-flex align-items-center gap-1">
+            <button
+              type="button"
+              class="btn btn-sm btn-pastel-slate px-2 py-1 rounded-2 fs-xs"
+              [disabled]="pageIndex() <= 1 || isLoading()"
+              (click)="handlePrevPage()"
+            >
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button
+              type="button"
+              class="btn btn-sm btn-pastel-slate px-2 py-1 rounded-2 fs-xs"
+              [disabled]="pageIndex() >= pageCount() || isLoading()"
+              (click)="handleNextPage()"
+            >
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      }
     </div>
 
     <!-- Modal Footer -->
