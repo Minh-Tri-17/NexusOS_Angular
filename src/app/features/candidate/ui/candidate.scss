@@ -1,6 +1,423 @@
-.candidate-card.selected-card {
-  border-color: var(--primary-500, #3b82f6) !important;
-  box-shadow:
-    0 0 0 2px rgba(59, 130, 246, 0.2),
-    0 8px 20px -4px rgba(15, 23, 42, 0.08);
+/* ==========================================================================
+   RECRUITMENT HIRING PIPELINE (KANBAN BOARD) STYLES
+   ========================================================================== */
+
+/* Kanban Board Layout */
+
+.pipeline-board-container {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(270px, 1fr));
+  gap: 1.25rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+}
+
+@media (max-width: 1600px) {
+  .pipeline-board-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .pipeline-column {
+    flex: 0 0 290px;
+    scroll-snap-align: start;
+  }
+}
+
+/* Pipeline Column */
+
+.pipeline-column {
+  background: rgba(248, 250, 252, 0.75);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 210px);
+  min-height: 540px;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(8px);
+
+  &.drag-over {
+    background: rgba(59, 130, 246, 0.08) !important;
+    border: 2px dashed var(--primary-500) !important;
+    transform: scale(1.01);
+  }
+
+  &.column-applied {
+    border-top: 4px solid var(--palette-blue-500, #3b82f6) !important;
+  }
+
+  &.column-screening {
+    border-top: 4px solid var(--palette-cyan-500, #06b6d4) !important;
+  }
+
+  &.column-interview {
+    border-top: 4px solid var(--palette-purple-500, #8b5cf6) !important;
+  }
+
+  &.column-offer {
+    border-top: 4px solid var(--palette-amber-500, #f59e0b) !important;
+  }
+
+  &.column-hired {
+    border-top: 4px solid var(--palette-green-500, #10b981) !important;
+  }
+
+  &.column-rejected {
+    border-top: 4px solid var(--palette-red-500, #ef4444) !important;
+  }
+}
+
+/* Stage Top Accent Borders */
+
+.column-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.column-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.text-applied {
+  color: #2563eb;
+}
+
+.text-screening {
+  color: #0891b2;
+}
+
+.text-interview {
+  color: #7c3aed;
+}
+
+.text-offer {
+  color: #d97706;
+}
+
+.text-hired {
+  color: #059669;
+}
+
+.text-rejected {
+  color: #dc2626;
+}
+
+.column-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-applied {
+  background-color: #3b82f6;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+}
+
+.dot-screening {
+  background-color: #06b6d4;
+  box-shadow: 0 0 8px rgba(6, 182, 212, 0.5);
+}
+
+.dot-interview {
+  background-color: #8b5cf6;
+  box-shadow: 0 0 8px rgba(139, 92, 246, 0.5);
+}
+
+.dot-offer {
+  background-color: #f59e0b;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+}
+
+.dot-hired {
+  background-color: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+}
+
+.dot-rejected {
+  background-color: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+}
+
+.column-count-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  line-height: 1;
+}
+
+/* Column Body */
+
+.column-body {
+  padding: 0.85rem;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+
+  &::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.3);
+    border-radius: 10px;
+  }
+}
+
+/* Candidate Card Styling */
+
+.candidate-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  cursor: grab;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+  position: relative;
+  user-select: none;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px -5px rgba(15, 23, 42, 0.08);
+    border-color: var(--primary-300, #93c5fd);
+  }
+
+  &.dragging {
+    opacity: 0.45;
+    transform: scale(0.96);
+    cursor: grabbing;
+  }
+
+  &.selected-card {
+    border-color: var(--primary-500, #3b82f6) !important;
+    box-shadow:
+      0 0 0 2px rgba(59, 130, 246, 0.2),
+      0 8px 20px -4px rgba(15, 23, 42, 0.08);
+  }
+}
+
+.candidate-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+.candidate-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.2;
+  margin-bottom: 2px;
+  transition: color 0.15s;
+
+  &:hover {
+    color: var(--primary-600);
+    cursor: pointer;
+  }
+}
+
+.candidate-role {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Candidate Card Header & Controls Alignment */
+
+.candidate-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+  margin-bottom: 0.5rem;
+}
+
+/* Star button */
+
+.btn-star-candidate,
+.card-action-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-light);
+  font-size: 0.95rem;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.btn-star-candidate:hover,
+.btn-star-candidate.starred {
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+  transform: scale(1.1);
+}
+
+.card-action-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-main);
+  transform: scale(1.1);
+}
+
+/* Card Sub-info Footer */
+
+.candidate-card-footer {
+  margin-top: 0.85rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  font-size: 0.73rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+
+  &.tag-applied {
+    background: #f1f5f9;
+    color: #475569;
+  }
+
+  &.tag-screening {
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+
+  &.tag-interview {
+    background: #f3e8ff;
+    color: #6b21a8;
+  }
+
+  &.tag-offer {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  &.tag-hired {
+    background: #d1fae5;
+    color: #065f46;
+  }
+
+  &.tag-rejected {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+}
+
+/* Column Footer */
+
+.column-footer {
+  padding: 0.75rem;
+  text-align: center;
+  border-top: 1px solid var(--border-light);
+}
+
+.btn-more-candidates {
+  border: none;
+  background: transparent;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  transition: all 0.15s ease;
+  width: 100%;
+
+  &:hover {
+    background: var(--bg-surface);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+/* Dark Mode Overrides */
+
+:host-context([data-theme='dark']) {
+  .pipeline-column {
+    background: rgba(15, 23, 42, 0.4);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .text-applied {
+    color: #60a5fa;
+  }
+
+  .text-screening {
+    color: #22d3ee;
+  }
+
+  .text-interview {
+    color: #a78bfa;
+  }
+
+  .text-offer {
+    color: #fbbf24;
+  }
+
+  .text-hired {
+    color: #34d399;
+  }
+
+  .text-rejected {
+    color: #f87171;
+  }
+
+  .status-tag.tag-applied {
+    background: rgba(241, 245, 249, 0.1);
+    color: #cbd5e1;
+  }
+
+  .status-tag.tag-screening {
+    background: rgba(6, 182, 212, 0.15);
+    color: #7dd3fc;
+  }
+
+  .status-tag.tag-interview {
+    background: rgba(139, 92, 246, 0.15);
+    color: #d8b4fe;
+  }
+
+  .status-tag.tag-offer {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fde047;
+  }
+
+  .status-tag.tag-hired {
+    background: rgba(16, 185, 129, 0.15);
+    color: #6ee7b7;
+  }
+
+  .status-tag.tag-rejected {
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+  }
 }

@@ -25,12 +25,6 @@
   border: 2px solid var(--border-color);
 }
 
-.leave-pill-block.is-selected {
-  outline: 2px solid var(--primary-600, #2563eb);
-  outline-offset: 1px;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
-}
-
 .schedule-state-box {
   min-height: 220px;
   display: flex;
@@ -44,5 +38,396 @@
   .leave-emp-avatar {
     width: 28px !important;
     height: 28px !important;
+  }
+}
+
+/* ==========================================================================
+   SCHEDULE PLANNER GRID SCROLLABLE & STICKY 2D MATRIX STYLES
+   ========================================================================== */
+
+.leave-planner-grid-wrapper {
+  max-height: 520px;
+  overflow-x: auto !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-lg, 12px);
+  border: 1px solid var(--border-light, #e2e8f0);
+  background: var(--bg-card, #ffffff);
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.05));
+  position: relative;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+
+    &:hover {
+      background: #94a3b8;
+    }
+  }
+}
+
+.leave-planner-table {
+  width: 100% !important;
+  min-width: 1250px !important;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-bottom: 0;
+  table-layout: fixed;
+
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 20 !important;
+    background-color: var(--bg-header-table);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+    &.col-employee {
+      position: sticky;
+      top: 0;
+      left: 0;
+      z-index: 30 !important;
+      background-color: var(--bg-header-table);
+      box-shadow: 2px 2px 5px -1px rgba(0, 0, 0, 0.08);
+    }
+  }
+
+  tbody td.col-employee {
+    position: sticky;
+    left: 0;
+    z-index: 10 !important;
+    background-color: var(--bg-surface);
+    box-shadow: 2px 0 5px -2px rgba(0, 0, 0, 0.06);
+  }
+
+  .col-employee {
+    width: 220px !important;
+    min-width: 220px !important;
+    max-width: 220px !important;
+    overflow: hidden !important;
+  }
+
+  th {
+    background: var(--bg-header-table, #f8fafc);
+    padding: 0.65rem 0.5rem;
+    text-align: center;
+    font-size: 0.775rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-light);
+    vertical-align: middle;
+    user-select: none;
+
+    &.col-employee {
+      text-align: left;
+      padding-left: 1.25rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    &.is-weekend {
+      background-color: var(--bg-app, #f1f5f9);
+      color: var(--text-light);
+    }
+
+    &.is-today {
+      background-color: #dbeafe;
+      color: #1e40af;
+    }
+  }
+
+  td {
+    height: 64px;
+    border-bottom: 1px solid var(--border-light);
+    border-right: 1px solid var(--border-light);
+    position: relative;
+    padding: 0;
+    vertical-align: middle;
+
+    &.col-employee {
+      padding: 0.6rem 1.25rem;
+    }
+
+    &.is-weekend {
+      background-color: rgba(15, 23, 42, 0.025);
+    }
+
+    &.is-today {
+      background-color: rgba(59, 130, 246, 0.04);
+    }
+  }
+
+  tbody tr:hover td:not(.col-employee) {
+    background-color: rgba(59, 130, 246, 0.02);
+  }
+}
+
+/* 2D Matrix Sticky Layering */
+
+.leave-emp-name {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--text-main);
+  line-height: 1.2;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.leave-emp-role {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.leave-planner-table th:not(.col-employee),
+.leave-planner-table td:not(.col-employee) {
+  min-width: 35px !important;
+  width: 35px !important;
+  text-align: center;
+}
+
+@media (min-width: 1400px) {
+  .leave-planner-table {
+    min-width: 100% !important;
+  }
+
+  .leave-planner-table th:not(.col-employee),
+  .leave-planner-table td:not(.col-employee) {
+    width: calc((100% - 220px) / 31) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .leave-planner-table {
+    min-width: 1200px !important;
+
+    .col-employee {
+      width: 150px !important;
+      min-width: 150px !important;
+      max-width: 150px !important;
+      padding-left: 0.5rem !important;
+      padding-right: 0.5rem !important;
+    }
+  }
+
+  .leave-emp-name {
+    font-size: 0.75rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .leave-emp-role {
+    font-size: 0.65rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .leave-planner-table th:not(.col-employee),
+  .leave-planner-table td:not(.col-employee) {
+    min-width: 34px !important;
+    width: 34px !important;
+  }
+}
+
+.date-day-num {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-main);
+  display: block;
+  line-height: 1.2;
+}
+
+.date-day-name {
+  font-size: 0.725rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.leave-employee-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+
+  > div {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+  }
+}
+
+/* Leave Timeline Block Bar */
+
+.leave-pill-block {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 4px;
+  right: 4px;
+  border-radius: 12px;
+  padding: 4px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 8;
+  transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(4px);
+  user-select: none;
+
+  &:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    z-index: 20;
+  }
+
+  &.is-selected {
+    outline: 2px solid var(--primary-600, #2563eb);
+    outline-offset: 1px;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
+  }
+}
+
+.leave-pill-title {
+  font-size: 0.775rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.leave-pill-subtitle {
+  font-size: 0.7rem;
+  font-weight: 500;
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Leave Types Themes */
+
+.leave-pill-annual {
+  background: #e0f2fe;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+}
+
+.leave-pill-sick {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.leave-pill-personal {
+  background: #f3e8ff;
+  color: #6b21a8;
+  border: 1px solid #e9d5ff;
+}
+
+.leave-pill-maternity {
+  background: #fce7f3;
+  color: #9f1239;
+  border: 1px solid #f9a8d4;
+}
+
+.leave-pill-remote {
+  background: #ffedd5;
+  color: #9a3412;
+  border: 1px solid #fdba74;
+}
+
+.leave-pill-other {
+  background: var(--badge-slate-bg);
+  color: var(--badge-slate-text);
+  border: 1px solid var(--badge-slate-border);
+}
+
+/* Dark Mode Overrides */
+
+:host-context([data-theme='dark']) {
+  .leave-planner-table thead th {
+    background-color: var(--bg-header-table) !important;
+    color: var(--text-main) !important;
+  }
+
+  .leave-planner-table thead th.col-employee,
+  .leave-planner-table tbody td.col-employee {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-main) !important;
+    box-shadow: 2px 0 5px -2px rgba(0, 0, 0, 0.4);
+  }
+
+  .leave-planner-table th.is-weekend {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    color: var(--text-muted) !important;
+  }
+
+  .leave-planner-table td.is-weekend {
+    background-color: rgba(255, 255, 255, 0.035) !important;
+  }
+
+  .leave-planner-table th.is-today {
+    background-color: rgba(59, 130, 246, 0.25) !important;
+    color: #60a5fa !important;
+  }
+
+  .leave-planner-table td.is-today {
+    background-color: rgba(59, 130, 246, 0.12) !important;
+  }
+
+  .leave-pill-annual {
+    background: rgba(30, 64, 175, 0.35);
+    color: #93c5fd;
+    border: 1px solid rgba(147, 197, 253, 0.3);
+  }
+
+  .leave-pill-sick {
+    background: rgba(22, 101, 52, 0.35);
+    color: #86efac;
+    border: 1px solid rgba(134, 239, 172, 0.3);
+  }
+
+  .leave-pill-personal {
+    background: rgba(107, 33, 168, 0.35);
+    color: #d8b4fe;
+    border: 1px solid rgba(216, 180, 254, 0.3);
+  }
+
+  .leave-pill-maternity {
+    background: rgba(159, 18, 57, 0.35);
+    color: #f472b6;
+    border: 1px solid rgba(244, 114, 182, 0.3);
+  }
+
+  .leave-pill-remote {
+    background: rgba(154, 52, 18, 0.35);
+    color: #fdba74;
+    border: 1px solid rgba(253, 186, 116, 0.3);
   }
 }

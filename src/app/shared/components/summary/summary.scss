@@ -23,6 +23,17 @@
   }
 }
 
+.metric-tag-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 99px !important;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
 .card-pastel-blue {
   background: var(--grad-card-blue);
   border: 1px solid var(--badge-blue-border);

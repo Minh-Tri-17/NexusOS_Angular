@@ -545,3 +545,9 @@
     text-decoration: underline;
   }
 }
+
+:host-context([data-theme='dark']) .emp-card:hover {
+  box-shadow:
+    0 20px 40px -10px rgba(0, 0, 0, 0.5),
+    0 6px 16px -4px rgba(0, 0, 0, 0.3);
+}
