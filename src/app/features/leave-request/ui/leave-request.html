@@ -490,7 +490,8 @@
                     <span
                       class="badge-soft"
                       [class]="
-                        approvalStatusConfig[item.approvalStatus]?.cssClass ?? 'badge-secondary'
+                        approvalStatusConfig[item.approvalStatus]?.cssClass ??
+                        approvalStatusConfig['default'].cssClass
                       "
                     >
                       @if (approvalStatusConfig[item.approvalStatus]?.icon) {

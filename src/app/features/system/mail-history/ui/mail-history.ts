@@ -7,7 +7,7 @@ import { PERMISSIONS } from '../../../../core/constants/permission.constant';
 import { PagingRequest } from '../../../../core/models/paging.model';
 import { AuthService } from '../../../../core/services/auth.service';
 import { BaseService } from '../../../../core/services/base.service';
-import { MAIL_SENT_STATUS_CONFIG, MailSentStatus } from '../data-access/mail-history.enum';
+import { MAIL_SENT_STATUS_CONFIG } from '../data-access/mail-history.enum';
 import { MailHistoryFacade } from '../data-access/mail-history.facade';
 import { MailHistoryModel } from '../data-access/mail-history.model';
 import { MailHistoryModal } from './detail-modal/mail-history-modal';
@@ -89,14 +89,14 @@ export class MailHistory {
   getStatusBadgeClass(status?: string | null): string {
     return (
       MAIL_SENT_STATUS_CONFIG[status ?? '']?.cssClass ??
-      MAIL_SENT_STATUS_CONFIG[MailSentStatus.Sent].cssClass
+      MAIL_SENT_STATUS_CONFIG['default'].cssClass
     );
   }
 
   getStatusIcon(status?: string | null): string {
     return (
       MAIL_SENT_STATUS_CONFIG[status ?? '']?.icon ??
-      MAIL_SENT_STATUS_CONFIG[MailSentStatus.Sent].icon ??
+      MAIL_SENT_STATUS_CONFIG['default'].icon ??
       'fa-circle-check'
     );
   }

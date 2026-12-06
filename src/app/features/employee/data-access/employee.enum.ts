@@ -50,6 +50,10 @@ export const EMPLOYMENT_STATUS_CONFIG: Record<string, EnumOptionConfig> = {
     icon: 'fa-circle-xmark',
     cssClass: 'badge-red',
   },
+  default: {
+    label: '',
+    cssClass: 'badge-secondary',
+  },
 };
 
 export const GENDER_CONFIG: Record<string, EnumOptionConfig> = {
@@ -67,6 +71,10 @@ export const GENDER_CONFIG: Record<string, EnumOptionConfig> = {
     label: 'common.other',
     icon: 'fa-genderless',
     cssClass: 'badge-amber',
+  },
+  default: {
+    label: '',
+    cssClass: 'badge-secondary',
   },
 };
 
@@ -96,6 +104,10 @@ export const EDUCATION_LEVEL_CONFIG: Record<string, EnumOptionConfig> = {
     icon: 'fa-award',
     cssClass: 'badge-teal',
   },
+  default: {
+    label: '',
+    cssClass: 'badge-secondary',
+  },
 };
 
 export const EMPLOYMENT_STATUS_OPTIONS: EnumOption<EmploymentStatus>[] = Object.values(
@@ -103,14 +115,15 @@ export const EMPLOYMENT_STATUS_OPTIONS: EnumOption<EmploymentStatus>[] = Object.
 ).map((value) => ({
   value,
   label: EMPLOYMENT_STATUS_CONFIG[value]?.label ?? `employee.${value.toLowerCase()}`,
-  cssClass: EMPLOYMENT_STATUS_CONFIG[value]?.cssClass ?? 'badge-secondary',
+  cssClass:
+    EMPLOYMENT_STATUS_CONFIG[value]?.cssClass ?? EMPLOYMENT_STATUS_CONFIG['default'].cssClass,
   icon: EMPLOYMENT_STATUS_CONFIG[value]?.icon,
 }));
 
 export const GENDER_OPTIONS: EnumOption<Gender>[] = Object.values(Gender).map((value) => ({
   value,
   label: GENDER_CONFIG[value]?.label ?? `common.${value.toLowerCase()}`,
-  cssClass: GENDER_CONFIG[value]?.cssClass ?? 'badge-secondary',
+  cssClass: GENDER_CONFIG[value]?.cssClass ?? GENDER_CONFIG['default'].cssClass,
   icon: GENDER_CONFIG[value]?.icon,
 }));
 
@@ -119,6 +132,6 @@ export const EDUCATION_LEVEL_OPTIONS: EnumOption<EducationLevel>[] = Object.valu
 ).map((value) => ({
   value,
   label: EDUCATION_LEVEL_CONFIG[value]?.label ?? `employee.${value.toLowerCase()}`,
-  cssClass: EDUCATION_LEVEL_CONFIG[value]?.cssClass ?? 'badge-secondary',
+  cssClass: EDUCATION_LEVEL_CONFIG[value]?.cssClass ?? EDUCATION_LEVEL_CONFIG['default'].cssClass,
   icon: EDUCATION_LEVEL_CONFIG[value]?.icon,
 }));

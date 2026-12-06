@@ -223,7 +223,10 @@
               @if (user.userStatus) {
                 <span
                   class="badge-soft"
-                  [class]="userStatusConfig[user.userStatus]?.cssClass ?? 'badge-secondary'"
+                  [class]="
+                    userStatusConfig[user.userStatus]?.cssClass ??
+                    userStatusConfig['default'].cssClass
+                  "
                 >
                   @if (userStatusConfig[user.userStatus]?.icon) {
                     <i class="fa-solid" [class]="userStatusConfig[user.userStatus]!.icon"></i>
@@ -243,7 +246,9 @@
               @if (user.userType) {
                 <span
                   class="badge-soft"
-                  [class]="userTypeConfig[user.userType]?.cssClass ?? 'badge-secondary'"
+                  [class]="
+                    userTypeConfig[user.userType]?.cssClass ?? userTypeConfig['default'].cssClass
+                  "
                 >
                   @if (userTypeConfig[user.userType]?.icon) {
                     <i class="fa-solid" [class]="userTypeConfig[user.userType]!.icon"></i>

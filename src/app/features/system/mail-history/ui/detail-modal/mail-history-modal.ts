@@ -10,7 +10,6 @@ import { Modal } from '../../../../../shared/components/modal/modal';
 import {
   MAIL_SENT_STATUS_CONFIG,
   MAIL_SENT_STATUS_OPTIONS,
-  MailSentStatus,
 } from '../../data-access/mail-history.enum';
 import { MailHistoryFacade } from '../../data-access/mail-history.facade';
 import { MailHistoryFields, MailHistoryModel } from '../../data-access/mail-history.model';
@@ -171,7 +170,7 @@ export class MailHistoryModal {
   getStatusBadgeClass(status?: string | null): string {
     return (
       this.sentStatusConfig[status ?? '']?.cssClass ??
-      this.sentStatusConfig[MailSentStatus.Sent].cssClass
+      this.sentStatusConfig['default'].cssClass
     );
   }
 

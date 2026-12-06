@@ -293,7 +293,8 @@
                 <span
                   class="badge-soft"
                   [class]="
-                    employmentStatusConfig[employee.employmentStatus]?.cssClass ?? 'badge-secondary'
+                    employmentStatusConfig[employee.employmentStatus]?.cssClass ??
+                    employmentStatusConfig['default'].cssClass
                   "
                 >
                   @if (employmentStatusConfig[employee.employmentStatus]?.icon) {
@@ -343,7 +344,8 @@
               <span
                 class="badge-soft"
                 [class]="
-                  educationLevelConfig[employee.educationLevel]?.cssClass ?? 'badge-secondary'
+                  educationLevelConfig[employee.educationLevel]?.cssClass ??
+                  educationLevelConfig['default'].cssClass
                 "
               >
                 @if (educationLevelConfig[employee.educationLevel]?.icon) {
@@ -528,7 +530,7 @@
                   @if (employee.gender) {
                     <span
                       class="badge-soft"
-                      [class]="genderConfig[employee.gender]?.cssClass ?? 'badge-secondary'"
+                      [class]="genderConfig[employee.gender]?.cssClass ?? genderConfig['default'].cssClass"
                     >
                       @if (genderConfig[employee.gender]?.icon) {
                         <i class="fa-solid" [class]="genderConfig[employee.gender]!.icon"></i>
@@ -595,7 +597,7 @@
                       class="badge-soft"
                       [class]="
                         employmentStatusConfig[employee.employmentStatus]?.cssClass ??
-                        'badge-secondary'
+                        employmentStatusConfig['default'].cssClass
                       "
                     >
                       @if (employmentStatusConfig[employee.employmentStatus]?.icon) {
@@ -655,7 +657,8 @@
                     <span
                       class="badge-soft"
                       [class]="
-                        educationLevelConfig[employee.educationLevel]?.cssClass ?? 'badge-secondary'
+                        educationLevelConfig[employee.educationLevel]?.cssClass ??
+                        educationLevelConfig['default'].cssClass
                       "
                     >
                       @if (educationLevelConfig[employee.educationLevel]?.icon) {
@@ -823,7 +826,8 @@
                   <span
                     class="badge-soft"
                     [class]="
-                      employmentStatusConfig[item.employmentStatus]?.cssClass ?? 'badge-secondary'
+                      employmentStatusConfig[item.employmentStatus]?.cssClass ??
+                      employmentStatusConfig['default'].cssClass
                     "
                   >
                     @if (employmentStatusConfig[item.employmentStatus]?.icon) {

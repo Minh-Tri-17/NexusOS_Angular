@@ -30,6 +30,10 @@ export const LEAVE_APPROVAL_STATUS_CONFIG: Record<string, EnumOptionConfig> = {
     icon: 'fa-ban',
     cssClass: 'badge-slate',
   },
+  default: {
+    label: '',
+    cssClass: 'badge-secondary',
+  },
 };
 
 export const LEAVE_APPROVAL_STATUS_OPTIONS: EnumOption<LeaveApprovalStatus>[] = Object.values(
@@ -37,6 +41,8 @@ export const LEAVE_APPROVAL_STATUS_OPTIONS: EnumOption<LeaveApprovalStatus>[] = 
 ).map((value) => ({
   value,
   label: LEAVE_APPROVAL_STATUS_CONFIG[value]?.label ?? `leaveRequest.${value.toLowerCase()}`,
-  cssClass: LEAVE_APPROVAL_STATUS_CONFIG[value]?.cssClass ?? 'badge-secondary',
+  cssClass:
+    LEAVE_APPROVAL_STATUS_CONFIG[value]?.cssClass ??
+    LEAVE_APPROVAL_STATUS_CONFIG['default'].cssClass,
   icon: LEAVE_APPROVAL_STATUS_CONFIG[value]?.icon,
 }));

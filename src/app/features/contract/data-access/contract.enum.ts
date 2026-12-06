@@ -51,6 +51,10 @@ export const CONTRACT_STATUS_CONFIG: Record<string, EnumOptionConfig> = {
     icon: 'fa-arrows-rotate',
     cssClass: 'badge-blue',
   },
+  default: {
+    label: '',
+    cssClass: 'badge-secondary',
+  },
 };
 
 export const APPROVAL_STATUS_CONFIG: Record<string, EnumOptionConfig> = {
@@ -74,6 +78,10 @@ export const APPROVAL_STATUS_CONFIG: Record<string, EnumOptionConfig> = {
     icon: 'fa-ban',
     cssClass: 'badge-slate',
   },
+  default: {
+    label: '',
+    cssClass: 'badge-secondary',
+  },
 };
 
 export const CONTRACT_STATUS_OPTIONS: EnumOption<ContractStatus>[] = Object.values(
@@ -81,7 +89,7 @@ export const CONTRACT_STATUS_OPTIONS: EnumOption<ContractStatus>[] = Object.valu
 ).map((value) => ({
   value,
   label: CONTRACT_STATUS_CONFIG[value]?.label ?? `contract.${value.toLowerCase()}`,
-  cssClass: CONTRACT_STATUS_CONFIG[value]?.cssClass ?? 'badge-secondary',
+  cssClass: CONTRACT_STATUS_CONFIG[value]?.cssClass ?? CONTRACT_STATUS_CONFIG['default'].cssClass,
   icon: CONTRACT_STATUS_CONFIG[value]?.icon,
 }));
 
@@ -90,7 +98,7 @@ export const APPROVAL_STATUS_OPTIONS: EnumOption<ApprovalStatus>[] = Object.valu
 ).map((value) => ({
   value,
   label: APPROVAL_STATUS_CONFIG[value]?.label ?? `contract.${value.toLowerCase()}`,
-  cssClass: APPROVAL_STATUS_CONFIG[value]?.cssClass ?? 'badge-secondary',
+  cssClass: APPROVAL_STATUS_CONFIG[value]?.cssClass ?? APPROVAL_STATUS_CONFIG['default'].cssClass,
   icon: APPROVAL_STATUS_CONFIG[value]?.icon,
 }));
 
@@ -115,13 +123,17 @@ export const SALARY_UNIT_CONFIG: Record<string, EnumOptionConfig> = {
     label: 'CNY',
     cssClass: 'badge-rose',
   },
+  default: {
+    label: '',
+    cssClass: 'badge-secondary',
+  },
 };
 
 export const SALARY_UNIT_OPTIONS: EnumOption<SalaryUnit>[] = Object.values(SalaryUnit).map(
   (value) => ({
     value,
     label: SALARY_UNIT_CONFIG[value]?.label ?? value,
-    cssClass: SALARY_UNIT_CONFIG[value]?.cssClass ?? 'badge-secondary',
+    cssClass: SALARY_UNIT_CONFIG[value]?.cssClass ?? SALARY_UNIT_CONFIG['default'].cssClass,
   }),
 );
 

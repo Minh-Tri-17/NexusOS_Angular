@@ -93,6 +93,16 @@ export const CANDIDATE_STAGE_CONFIG: Record<string, CandidateStageColumnConfig> 
     tagClass: 'tag-rejected',
     subtextKey: 'candidate.stageSubtextRejected',
   },
+  default: {
+    key: 'default',
+    label: '',
+    cssClass: 'badge-secondary',
+    columnClass: '',
+    dotClass: '',
+    textClass: '',
+    tagClass: '',
+    subtextKey: '',
+  },
 };
 
 export const MATCH_SCORE_LEVEL_CONFIG: Record<string, EnumOptionConfig> = {
@@ -111,6 +121,11 @@ export const MATCH_SCORE_LEVEL_CONFIG: Record<string, EnumOptionConfig> = {
     icon: 'fa-circle-dot',
     cssClass: 'match-fair',
   },
+  default: {
+    label: '',
+    icon: 'fa-star-half-stroke',
+    cssClass: 'match-medium',
+  },
 };
 
 export const CANDIDATE_STAGE_OPTIONS: EnumOption<CandidateStage>[] = Object.values(
@@ -118,7 +133,7 @@ export const CANDIDATE_STAGE_OPTIONS: EnumOption<CandidateStage>[] = Object.valu
 ).map((value) => ({
   value,
   label: CANDIDATE_STAGE_CONFIG[value]?.label ?? `candidate.${value.toLowerCase()}`,
-  cssClass: CANDIDATE_STAGE_CONFIG[value]?.cssClass ?? 'badge-secondary',
+  cssClass: CANDIDATE_STAGE_CONFIG[value]?.cssClass ?? CANDIDATE_STAGE_CONFIG['default'].cssClass,
   icon: CANDIDATE_STAGE_CONFIG[value]?.icon,
 }));
 
@@ -127,6 +142,7 @@ export const MATCH_SCORE_LEVEL_OPTIONS: EnumOption<MatchScoreLevel>[] = Object.v
 ).map((value) => ({
   value,
   label: MATCH_SCORE_LEVEL_CONFIG[value]?.label ?? `candidate.match${value}`,
-  cssClass: MATCH_SCORE_LEVEL_CONFIG[value]?.cssClass ?? 'match-medium',
+  cssClass:
+    MATCH_SCORE_LEVEL_CONFIG[value]?.cssClass ?? MATCH_SCORE_LEVEL_CONFIG['default'].cssClass,
   icon: MATCH_SCORE_LEVEL_CONFIG[value]?.icon,
 }));

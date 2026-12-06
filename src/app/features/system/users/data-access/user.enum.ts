@@ -30,6 +30,10 @@ export const USER_STATUS_CONFIG: Record<string, EnumOptionConfig> = {
     icon: 'fa-lock',
     cssClass: 'badge-rose',
   },
+  default: {
+    label: '',
+    cssClass: 'badge-secondary',
+  },
 };
 
 export const USER_TYPE_CONFIG: Record<string, EnumOptionConfig> = {
@@ -48,20 +52,24 @@ export const USER_TYPE_CONFIG: Record<string, EnumOptionConfig> = {
     icon: 'fa-gear',
     cssClass: 'badge-cyan',
   },
+  default: {
+    label: '',
+    cssClass: 'badge-secondary',
+  },
 };
 
 export const USER_STATUS_OPTIONS: EnumOption<UserStatus>[] = Object.values(UserStatus).map(
   (value) => ({
     value,
     label: USER_STATUS_CONFIG[value]?.label ?? `user.${value.toLowerCase()}`,
-    cssClass: USER_STATUS_CONFIG[value]?.cssClass ?? 'badge-secondary',
+    cssClass: USER_STATUS_CONFIG[value]?.cssClass ?? USER_STATUS_CONFIG['default'].cssClass,
     icon: USER_STATUS_CONFIG[value]?.icon,
-  })
+  }),
 );
 
 export const USER_TYPE_OPTIONS: EnumOption<UserType>[] = Object.values(UserType).map((value) => ({
   value,
   label: USER_TYPE_CONFIG[value]?.label ?? `user.${value.toLowerCase()}`,
-  cssClass: USER_TYPE_CONFIG[value]?.cssClass ?? 'badge-secondary',
+  cssClass: USER_TYPE_CONFIG[value]?.cssClass ?? USER_TYPE_CONFIG['default'].cssClass,
   icon: USER_TYPE_CONFIG[value]?.icon,
 }));

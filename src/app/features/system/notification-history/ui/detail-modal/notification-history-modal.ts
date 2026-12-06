@@ -10,7 +10,6 @@ import { Modal } from '../../../../../shared/components/modal/modal';
 import {
   NOTIFICATION_SENT_STATUS_CONFIG,
   NOTIFICATION_SENT_STATUS_OPTIONS,
-  NotificationSentStatus,
 } from '../../data-access/notification-history.enum';
 import { NotificationHistoryFacade } from '../../data-access/notification-history.facade';
 import {
@@ -188,7 +187,7 @@ export class NotificationHistoryModal {
   getStatusBadgeClass(status?: string | null): string {
     return (
       this.sentStatusConfig[status ?? '']?.cssClass ??
-      this.sentStatusConfig[NotificationSentStatus.Sent].cssClass
+      this.sentStatusConfig['default'].cssClass
     );
   }
 

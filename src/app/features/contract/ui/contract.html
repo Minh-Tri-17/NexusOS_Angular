@@ -244,7 +244,10 @@
               @if (item.contractStatus) {
                 <span
                   class="badge-soft"
-                  [class]="contractStatusConfig[item.contractStatus]?.cssClass ?? 'badge-secondary'"
+                  [class]="
+                    contractStatusConfig[item.contractStatus]?.cssClass ??
+                    contractStatusConfig['default'].cssClass
+                  "
                 >
                   @if (contractStatusConfig[item.contractStatus]?.icon) {
                     <i class="fa-solid" [class]="contractStatusConfig[item.contractStatus]!.icon"></i>
@@ -264,7 +267,10 @@
               @if (item.approvalStatus) {
                 <span
                   class="badge-soft"
-                  [class]="approvalStatusConfig[item.approvalStatus]?.cssClass ?? 'badge-secondary'"
+                  [class]="
+                    approvalStatusConfig[item.approvalStatus]?.cssClass ??
+                    approvalStatusConfig['default'].cssClass
+                  "
                 >
                   @if (approvalStatusConfig[item.approvalStatus]?.icon) {
                     <i class="fa-solid" [class]="approvalStatusConfig[item.approvalStatus]!.icon"></i>
@@ -310,7 +316,10 @@
               @if (item.salaryUnit) {
                 <span
                   class="badge-soft"
-                  [class]="salaryUnitConfig[item.salaryUnit]?.cssClass ?? 'badge-blue'"
+                  [class]="
+                    salaryUnitConfig[item.salaryUnit]?.cssClass ??
+                    salaryUnitConfig['default'].cssClass
+                  "
                 >
                   {{ item.salaryUnit }}
                 </span>

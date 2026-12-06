@@ -36,11 +36,15 @@ export const REGION_CONFIG: Record<string, EnumOptionConfig> = {
     icon: 'fa-earth-oceania',
     cssClass: 'badge-indigo',
   },
+  default: {
+    label: '',
+    cssClass: 'badge-secondary',
+  },
 };
 
 export const REGION_OPTIONS: EnumOption<Region>[] = Object.values(Region).map((value) => ({
   value,
   label: REGION_CONFIG[value]?.label ?? `country.${value.toLowerCase()}`,
-  cssClass: REGION_CONFIG[value]?.cssClass ?? 'badge-secondary',
+  cssClass: REGION_CONFIG[value]?.cssClass ?? REGION_CONFIG['default'].cssClass,
   icon: REGION_CONFIG[value]?.icon,
 }));

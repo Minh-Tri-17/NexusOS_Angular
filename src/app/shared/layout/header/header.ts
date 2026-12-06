@@ -23,6 +23,7 @@ import { AuthService } from '../../../core/services/auth.service';
 import { BaseService } from '../../../core/services/base.service';
 import { ThemeService } from '../../../core/services/theme.service';
 import { NotificationHistoryFacade } from '../../../features/system/notification-history/data-access/notification-history.facade';
+import { NOTIFICATION_ENTITY_TYPE_CONFIG } from '../../../features/system/notification-history/data-access/notification-history.enum';
 import {
   NotificationHistoryFields,
   NotificationHistoryModel,
@@ -48,6 +49,12 @@ export class Header implements OnInit {
 
   protected readonly themeService = inject(ThemeService);
   protected readonly authService = inject(AuthService);
+
+  //#region //@ PROPS
+
+  readonly entityTypeConfig = NOTIFICATION_ENTITY_TYPE_CONFIG;
+
+  //#endregion
 
   //#region //@ STATE
 
@@ -183,28 +190,6 @@ export class Header implements OnInit {
     }
 
     return filter;
-  }
-
-  getNotificationIcon(entityType?: string | null): string {
-    const normalized = (entityType || '').toLowerCase();
-    if (normalized.includes('employee') || normalized.includes('candidate')) return 'fa-user-plus';
-    if (normalized.includes('leave')) return 'fa-calendar-check';
-    if (normalized.includes('contract')) return 'fa-file-contract';
-    if (normalized.includes('role') || normalized.includes('user')) return 'fa-shield-halved';
-    return 'fa-bell';
-  }
-
-  getNotificationIconClass(entityType?: string | null): string {
-    const normalized = (entityType || '').toLowerCase();
-    if (normalized.includes('employee') || normalized.includes('candidate')) {
-      return 'bg-primary-subtle text-primary';
-    }
-    if (normalized.includes('leave')) return 'bg-warning-subtle text-warning';
-    if (normalized.includes('contract')) return 'bg-danger-subtle text-danger';
-    if (normalized.includes('role') || normalized.includes('user')) {
-      return 'bg-success-subtle text-success';
-    }
-    return 'bg-info-subtle text-info';
   }
 
   //#endregion

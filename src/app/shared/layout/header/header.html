@@ -94,8 +94,20 @@
                   [class.unread]="!item.isRead"
                   (click)="handleDropdownItemClick(item)"
                 >
-                  <div class="notif-icon" [class]="getNotificationIconClass(item.entityType)">
-                    <i class="fa-solid" [class]="getNotificationIcon(item.entityType)"></i>
+                  <div
+                    class="notif-icon"
+                    [class]="
+                      entityTypeConfig[item.entityType ?? '']?.cssClass ??
+                      entityTypeConfig['default'].cssClass
+                    "
+                  >
+                    <i
+                      class="fa-solid"
+                      [class]="
+                        entityTypeConfig[item.entityType ?? '']?.icon ??
+                        entityTypeConfig['default'].icon
+                      "
+                    ></i>
                   </div>
                   <div class="notif-content">
                     <div class="notif-item-title">
@@ -316,9 +328,17 @@
             <div class="notif-modal-item" [class.unread]="!item.isRead">
               <div
                 class="notif-icon flex-shrink-0"
-                [class]="getNotificationIconClass(item.entityType)"
+                [class]="
+                  entityTypeConfig[item.entityType ?? '']?.cssClass ??
+                  entityTypeConfig['default'].cssClass
+                "
               >
-                <i class="fa-solid" [class]="getNotificationIcon(item.entityType)"></i>
+                <i
+                  class="fa-solid"
+                  [class]="
+                    entityTypeConfig[item.entityType ?? '']?.icon ?? entityTypeConfig['default'].icon
+                  "
+                ></i>
               </div>
               <div class="flex-grow-1 min-w-0">
                 <div class="d-flex align-items-center justify-content-between gap-2 mb-1">

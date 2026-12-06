@@ -8,10 +8,7 @@ import { PagingRequest } from '../../../../core/models/paging.model';
 import { AuthService } from '../../../../core/services/auth.service';
 import { BaseService } from '../../../../core/services/base.service';
 import { NotificationHistoryFacade } from '../data-access/notification-history.facade';
-import {
-  NOTIFICATION_SENT_STATUS_CONFIG,
-  NotificationSentStatus,
-} from '../data-access/notification-history.enum';
+import { NOTIFICATION_SENT_STATUS_CONFIG } from '../data-access/notification-history.enum';
 import { NotificationHistoryModel } from '../data-access/notification-history.model';
 import { NotificationHistoryModal } from './detail-modal/notification-history-modal';
 
@@ -92,14 +89,14 @@ export class NotificationHistory {
   getStatusBadgeClass(status?: string | null): string {
     return (
       NOTIFICATION_SENT_STATUS_CONFIG[status ?? '']?.cssClass ??
-      NOTIFICATION_SENT_STATUS_CONFIG[NotificationSentStatus.Sent].cssClass
+      NOTIFICATION_SENT_STATUS_CONFIG['default'].cssClass
     );
   }
 
   getStatusIcon(status?: string | null): string {
     return (
       NOTIFICATION_SENT_STATUS_CONFIG[status ?? '']?.icon ??
-      NOTIFICATION_SENT_STATUS_CONFIG[NotificationSentStatus.Sent].icon ??
+      NOTIFICATION_SENT_STATUS_CONFIG['default'].icon ??
       'fa-circle-check'
     );
   }

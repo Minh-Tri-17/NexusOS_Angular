@@ -506,7 +506,7 @@
                   @if (candidate.gender) {
                     <span
                       class="badge-soft"
-                      [class]="genderConfig[candidate.gender]?.cssClass ?? 'badge-secondary'"
+                      [class]="genderConfig[candidate.gender]?.cssClass ?? genderConfig['default'].cssClass"
                     >
                       @if (genderConfig[candidate.gender]?.icon) {
                         <i class="fa-solid" [class]="genderConfig[candidate.gender]!.icon"></i>
@@ -583,7 +583,8 @@
                     <span
                       class="badge-soft"
                       [class]="
-                        stageConfig[normalizeStage(candidate.stage)]?.cssClass ?? 'badge-secondary'
+                        stageConfig[normalizeStage(candidate.stage)]?.cssClass ??
+                        stageConfig['default'].cssClass
                       "
                     >
                       @if (stageConfig[normalizeStage(candidate.stage)]?.icon) {
@@ -772,7 +773,10 @@
               @if (item.stage) {
                 <span
                   class="badge-soft"
-                  [class]="stageConfig[normalizeStage(item.stage)]?.cssClass ?? 'badge-green'"
+                  [class]="
+                    stageConfig[normalizeStage(item.stage)]?.cssClass ??
+                    stageConfig['default'].cssClass
+                  "
                 >
                   @if (stageConfig[normalizeStage(item.stage)]?.icon) {
                     <i class="fa-solid" [class]="stageConfig[normalizeStage(item.stage)]!.icon"></i>

@@ -183,7 +183,7 @@
               @if (country.region) {
                 <span
                   class="badge-soft"
-                  [class]="regionConfig[country.region]?.cssClass ?? 'badge-secondary'"
+                  [class]="regionConfig[country.region]?.cssClass ?? regionConfig['default'].cssClass"
                 >
                   @if (regionConfig[country.region]?.icon) {
                     <i class="fa-solid" [class]="regionConfig[country.region]!.icon"></i>
