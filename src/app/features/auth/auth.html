@@ -21,7 +21,7 @@
       <div>
         <div class="d-flex align-items-center gap-3 mb-4 animate-item delay-1">
           <img
-            src="/logo.png"
+            src="/images/logo.png"
             alt="Nexus Logo"
             class="brand-logo-img"
             style="height: 48px; width: auto"
@@ -44,7 +44,11 @@
         <h2 class="auth-title animate-item delay-2">{{ 'auth.enterprisePlatform' | translate }}</h2>
 
         <div class="topic-showcase mb-0">
-          <img src="/topic.png" alt="Nexus Enterprise Overview" class="topic-img" />
+          <img
+            [src]="themeService.isDark() ? '/images/topic-dark.png' : '/images/topic-light.png'"
+            alt="Nexus Enterprise Overview"
+            class="topic-img"
+          />
         </div>
       </div>
     </div>
