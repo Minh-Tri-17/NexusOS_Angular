@@ -20,7 +20,7 @@ import { AuthModel } from '../../data-access/auth.model';
 import { OTPModel } from '../../data-access/otp.model';
 
 interface PasswordStrengthState {
-  width: string;
+  segments: number;
   color: string;
   label: string;
 }
@@ -62,10 +62,15 @@ export class ForgotPasswordModal {
 
   private readonly startCountdown$ = new Subject<number>();
   readonly currentForgotStep = signal(1);
+  readonly stepDirection = signal<'forward' | 'backward'>('forward');
 
   //* toSignal() chuyển đổi luồng thay đổi giá trị của form (Observable) sang Signal
   private readonly passwordValue = toSignal(
     this.forgotNewPasswordForm.controls.password.valueChanges,
+    { initialValue: '' },
+  );
+  private readonly confirmPasswordValue = toSignal(
+    this.forgotNewPasswordForm.controls.confirmPassword.valueChanges,
     { initialValue: '' },
   );
   readonly otpCountDown = toSignal(
@@ -88,24 +93,30 @@ export class ForgotPasswordModal {
   readonly pwdStrength = computed<PasswordStrengthState>(() => {
     const val = this.passwordValue();
 
-    if (!val) return { width: '0%', color: 'transparent', label: 'common.strength' };
+    if (!val) return { segments: 0, color: 'transparent', label: '' };
 
     switch (this.score()) {
       case 1:
-        return { width: '16%', color: '#ef4444', label: 'common.veryWeak' };
+        return { segments: 1, color: '#ef4444', label: 'common.veryWeak' };
       case 2:
-        return { width: '33%', color: '#f97316', label: 'common.weak' };
+        return { segments: 1, color: '#f97316', label: 'common.weak' };
       case 3:
-        return { width: '50%', color: '#f59e0b', label: 'common.medium' };
+        return { segments: 2, color: '#f59e0b', label: 'common.medium' };
       case 4:
-        return { width: '67%', color: '#eab308', label: 'common.good' };
+        return { segments: 2, color: '#eab308', label: 'common.good' };
       case 5:
-        return { width: '83%', color: '#3b82f6', label: 'common.veryGood' };
+        return { segments: 3, color: '#3b82f6', label: 'common.veryGood' };
       case 6:
       default:
-        return { width: '100%', color: '#10b981', label: 'common.veryStrong' };
+        return { segments: 4, color: '#10b981', label: 'common.veryStrong' };
     }
   });
+
+  readonly strengthSegments = [1, 2, 3, 4] as const;
+
+  readonly isPasswordMatch = computed(
+    () => !!this.passwordValue() && this.passwordValue() === this.confirmPasswordValue(),
+  );
 
   readonly hasLength = computed(() => (this.passwordValue()?.length ?? 0) >= 8);
   readonly hasUpper = computed(() => /[A-Z]/.test(this.passwordValue() ?? ''));
@@ -151,6 +162,7 @@ export class ForgotPasswordModal {
   //#region //@ METHODS
 
   goToResetStep(step: number) {
+    this.stepDirection.set(step < this.currentForgotStep() ? 'backward' : 'forward');
     this.currentForgotStep.set(step);
   }
 

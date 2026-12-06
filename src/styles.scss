@@ -1033,7 +1033,8 @@
     color: var(--text-muted) !important;
   }
 
-  .custom-modal .modal-content {
+  .custom-modal .modal-content,
+  .auth-modal .modal-content {
     background: var(--bg-surface, #1e1e24) !important;
     border-color: var(--border-color, #27272a) !important;
     box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85) !important;

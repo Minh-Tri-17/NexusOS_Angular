@@ -18,38 +18,38 @@
 <div class="auth-wrapper">
   <div class="auth-card">
     <div class="auth-brand-side">
-      <div>
-        <div class="d-flex align-items-center gap-3 mb-4 animate-item delay-1">
+      <div class="brand-top">
+        <div class="brand-header animate-item delay-1">
           <img
             src="/images/logo.png"
             alt="Nexus Logo"
             class="brand-logo-img"
-            style="height: 48px; width: auto"
           />
           <div>
-            <h1 class="brand-title m-0 fs-3">Nexus</h1>
+            <div class="d-flex align-items-center flex-wrap gap-2">
+              <h1 class="brand-title m-0 fs-4">Nexus</h1>
+              <span class="brand-badge-pill animate-item delay-2">
+                <i class="fa-solid fa-cube"></i> {{ 'common.enterprisePortal' | translate }} v2.4.0
+              </span>
+            </div>
             <div
               class="brand-subtitle text-uppercase font-mono text-muted"
-              style="font-size: 0.72rem; letter-spacing: 0.12em"
+              style="font-size: 0.68rem; letter-spacing: 0.1em"
             >
               {{ 'common.brandSubtitle' | translate }}
             </div>
           </div>
         </div>
 
-        <div class="brand-badge-pill animate-item delay-2">
-          <i class="fa-solid fa-cube"></i> {{ 'common.enterprisePortal' | translate }} v2.4.0
-        </div>
+        <h2 class="auth-title animate-item delay-3">{{ 'auth.enterprisePlatform' | translate }}</h2>
+      </div>
 
-        <h2 class="auth-title animate-item delay-2">{{ 'auth.enterprisePlatform' | translate }}</h2>
-
-        <div class="topic-showcase mb-0">
-          <img
-            [src]="themeService.isDark() ? '/images/topic-dark.png' : '/images/topic-light.png'"
-            alt="Nexus Enterprise Overview"
-            class="topic-img"
-          />
-        </div>
+      <div class="topic-showcase mb-0">
+        <img
+          [src]="themeService.isDark() ? '/images/topic-dark.png' : '/images/topic-light.png'"
+          alt="Nexus Enterprise Overview"
+          class="topic-img"
+        />
       </div>
     </div>
 

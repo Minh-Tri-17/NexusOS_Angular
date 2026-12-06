@@ -1,18 +1,15 @@
 <div class="auth-form-side">
-  <div class="mb-4 animate-item delay-1">
+  <div class="auth-form-header animate-item delay-1">
     <h2 class="fw-bold fs-3 text-main mb-0" style="letter-spacing: -0.02em">
       {{ 'auth.titleForm' | translate }}
     </h2>
   </div>
 
   <div class="demo-box animate-item delay-2">
-    <div
-      class="d-flex align-items-center gap-2 mb-2 text-muted fw-bold text-uppercase"
-      style="font-size: 0.72rem; letter-spacing: 0.08em"
-    >
+    <div class="demo-label text-muted fw-bold text-uppercase">
       <i class="fa-solid fa-bolt text-warning"></i> {{ 'auth.quickLogin' | translate }}
     </div>
-    <div class="d-flex flex-wrap gap-2">
+    <div class="demo-pills-group">
       @for (item of demoRoles; track item.key) {
         <button
           type="button"
@@ -43,7 +40,7 @@
   </div>
 
   <form [formGroup]="loginForm" ngNativeValidate (ngSubmit)="handleLogin()">
-    <div class="form-field">
+    <div class="form-field animate-item delay-4">
       <label for="inputUsername" class="form-label-custom">{{
         'auth.' + (currentTab() == 'email' ? 'workEmail' : 'workID') | translate
       }}</label>
@@ -61,7 +58,7 @@
       </div>
     </div>
 
-    <div class="form-field">
+    <div class="form-field animate-item delay-5">
       <label for="inputPassword" class="form-label-custom">
         {{ 'auth.password' | translate }}
       </label>
@@ -87,7 +84,7 @@
       </div>
     </div>
 
-    <div class="d-flex align-items-center justify-content-between mb-4 small">
+    <div class="auth-form-options d-flex align-items-center justify-content-between small animate-item delay-6">
       <label class="d-flex align-items-center gap-2 cursor-pointer text-muted font-weight-medium">
         <input type="checkbox" class="form-check-input mt-0" formControlName="remember" />
         <span>{{ 'auth.rememberMe' | translate }}</span>
@@ -101,26 +98,28 @@
       </a>
     </div>
 
-    <button
-      type="submit"
-      class="btn btn-pastel-purple w-100 py-2.5 rounded-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2"
-      [disabled]="isSigning()"
-    >
-      @if (isSigning()) {
-        <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
-        {{ 'auth.signing' | translate }}
-      } @else {
-        {{ 'auth.sign' | translate }}
-        <i class="fa-solid fa-arrow-right text-xs"></i>
-      }
-    </button>
+    <div class="animate-item delay-7">
+      <button
+        type="submit"
+        class="btn btn-pastel-purple w-100 py-2.5 rounded-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2"
+        [disabled]="isSigning()"
+      >
+        @if (isSigning()) {
+          <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+          {{ 'auth.signing' | translate }}
+        } @else {
+          {{ 'auth.sign' | translate }}
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        }
+      </button>
+    </div>
   </form>
 
-  <div class="auth-divider">
+  <div class="auth-divider animate-item delay-8">
     <span>{{ 'auth.orSignInWith' | translate }}</span>
   </div>
 
-  <div class="sso-grid">
+  <div class="sso-grid animate-item delay-9">
     <button type="button" class="sso-btn disabled">
       <i class="fa-brands fa-microsoft text-primary"></i>
       <span>Microsoft</span>
