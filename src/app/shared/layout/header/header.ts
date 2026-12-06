@@ -273,13 +273,12 @@ export class Header implements OnInit {
   }
 
   handleDropdownOpenChange(isOpen: boolean) {
-    if (isOpen) {
-      this.loadDropdownNotifications();
-    }
+    if (isOpen) this.loadDropdownNotifications();
   }
 
   async handleDropdownItemClick(item: NotificationHistoryModel) {
     if (item.isRead) return;
+
     try {
       await this.notificationHistoryFacade.update({
         ...item,
@@ -305,6 +304,7 @@ export class Header implements OnInit {
           }),
         ),
       );
+
       await this.loadDropdownNotifications();
     } catch {
     } finally {
@@ -314,6 +314,7 @@ export class Header implements OnInit {
 
   handleFilterTabChange(tab: 'all' | 'unread' | 'read') {
     if (this.filterTab() === tab) return;
+
     this.filterTab.set(tab);
     this.pageIndex.set(1);
     this.loadListData();
@@ -328,6 +329,7 @@ export class Header implements OnInit {
 
   handleInputChange(value: string) {
     this.currentInput.set(value);
+
     if (!value && this.searchText()) {
       this.searchText.set('');
       this.pageIndex.set(1);
@@ -338,6 +340,7 @@ export class Header implements OnInit {
   handleClearSearch(input: HTMLInputElement) {
     input.value = '';
     this.currentInput.set('');
+
     if (this.searchText()) {
       this.searchText.set('');
       this.pageIndex.set(1);
@@ -361,6 +364,7 @@ export class Header implements OnInit {
 
   async handleMarkAsRead(item: NotificationHistoryModel) {
     if (item.isRead) return;
+
     try {
       await this.notificationHistoryFacade.update({
         ...item,
