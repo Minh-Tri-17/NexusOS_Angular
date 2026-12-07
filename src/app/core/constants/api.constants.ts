@@ -179,6 +179,13 @@ export const API_CONSTANTS = {
   rolePermission: {
     getPermission: 'RolePermission/GetPermission',
   },
+  systemSetting: {
+    getAllSettings: 'SystemSetting/GetAllSettings',
+    saveBatch: 'SystemSetting/SaveBatch',
+    resetDefaults: 'SystemSetting/ResetDefaults',
+    getSystemHealth: 'SystemSetting/GetSystemHealth',
+    getRecentChanges: 'SystemSetting/GetRecentChanges',
+  },
   file: {
     upload: 'File/Upload',
     download: 'File/Download',

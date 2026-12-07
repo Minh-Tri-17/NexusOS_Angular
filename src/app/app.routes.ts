@@ -113,6 +113,8 @@ export const routes: Routes = [
       },
       {
         path: 'settings',
+        canActivate: [permissionGuard],
+        data: { permission: PERMISSIONS.systemSetting.view },
         loadComponent: () =>
           import('./features/system/settings/ui/settings').then((m) => m.Settings),
       },

@@ -9,13 +9,21 @@
     </p>
   </div>
   <div class="d-flex align-items-center gap-2">
-    <button
-      type="button"
-      class="btn btn-sm btn-pastel-slate d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
-      (click)="handleResetDefaults()"
-    >
-      <i class="fa-solid fa-rotate-left"></i> Reset Defaults
-    </button>
+    @if (canUpdate()) {
+      <button
+        type="button"
+        class="btn btn-sm btn-pastel-slate d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
+        [disabled]="isResetting() || isLoadingSettings()"
+        (click)="handleResetDefaults()"
+      >
+        @if (isResetting()) {
+          <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+        } @else {
+          <i class="fa-solid fa-rotate-left"></i>
+        }
+        Reset Defaults
+      </button>
+    }
   </div>
 </div>
 
@@ -98,9 +106,15 @@
           <button
             type="button"
             class="btn btn-sm btn-pastel-indigo text-nowrap flex-shrink-0 px-3.5 py-1.5 rounded-3 shadow-xs font-semibold d-inline-flex align-items-center gap-1.5 align-self-start align-self-md-center"
-            (click)="handleDemoSave('Quick Preferences')"
+            [disabled]="!canUpdate() || isSavingGeneral() || isLoadingSettings()"
+            (click)="handleSaveGeneral()"
           >
-            <i class="fa-solid fa-gear"></i> Quick Preferences
+            @if (isSavingGeneral()) {
+              <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+            } @else {
+              <i class="fa-solid fa-floppy-disk"></i>
+            }
+            Save Preferences
           </button>
         </div>
 
@@ -123,6 +137,7 @@
                   class="form-check-input"
                   type="checkbox"
                   role="switch"
+                  [disabled]="!canUpdate() || isLoadingSettings()"
                   [ngModel]="maintenanceMode()"
                   (ngModelChange)="maintenanceMode.set($event)"
                 />
@@ -147,6 +162,7 @@
                   class="form-check-input"
                   type="checkbox"
                   role="switch"
+                  [disabled]="!canUpdate() || isLoadingSettings()"
                   [ngModel]="selfServicePortal()"
                   (ngModelChange)="selfServicePortal.set($event)"
                 />
@@ -171,6 +187,7 @@
                   class="form-check-input"
                   type="checkbox"
                   role="switch"
+                  [disabled]="!canUpdate() || isLoadingSettings()"
                   [ngModel]="payrollLock()"
                   (ngModelChange)="payrollLock.set($event)"
                 />
@@ -195,6 +212,7 @@
                   class="form-check-input"
                   type="checkbox"
                   role="switch"
+                  [disabled]="!canUpdate() || isLoadingSettings()"
                   [ngModel]="autoBackups()"
                   (ngModelChange)="autoBackups.set($event)"
                 />
@@ -221,6 +239,7 @@
                 </span>
                 <select
                   class="form-select custom-form-select"
+                  [disabled]="!canUpdate() || isLoadingSettings()"
                   [ngModel]="dateFormat()"
                   (ngModelChange)="dateFormat.set($event)"
                 >
@@ -238,6 +257,7 @@
                 </span>
                 <select
                   class="form-select custom-form-select"
+                  [disabled]="!canUpdate() || isLoadingSettings()"
                   [ngModel]="workWeek()"
                   (ngModelChange)="workWeek.set($event)"
                 >
@@ -282,29 +302,52 @@
               >
                 <div class="d-flex align-items-center gap-3">
                   <div
-                    class="bg-primary bg-opacity-10 text-primary rounded-3 p-3 d-flex align-items-center justify-content-center"
-                    style="width: 50px; height: 50px"
+                    class="org-logo-box bg-primary bg-opacity-10 text-primary rounded-3 d-flex align-items-center justify-content-center border"
                   >
-                    <i class="fa-solid fa-landmark fs-4"></i>
+                    @if (orgLogoUrl()) {
+                      <img [src]="orgLogoUrl()" alt="Organization Logo" class="org-logo-img" />
+                    } @else {
+                      <i class="fa-solid fa-landmark fs-4"></i>
+                    }
                   </div>
                   <div>
                     <div class="fw-bold text-dark style-sm">Organization Logo &amp; Brand</div>
                     <div class="text-muted extra-small">
-                      PNG, SVG or JPG (Max 2MB &bull; 400x400px)
+                      JPG, PNG, WEBP or GIF (Max 10MB)
                     </div>
                   </div>
                 </div>
+                <input
+                  #logoInput
+                  type="file"
+                  class="d-none"
+                  [accept]="imageAccept"
+                  (change)="handleLogoSelected($event)"
+                />
                 <div class="d-flex align-items-center gap-2 ms-auto">
                   <button
                     type="button"
-                    class="btn btn-sm btn-pastel-indigo px-3 py-1.5 rounded-3 extra-small font-semibold"
-                    (click)="handleDemoSave('Organization Logo')"
+                    class="btn btn-sm btn-pastel-indigo px-3 py-1.5 rounded-3 extra-small font-semibold d-inline-flex align-items-center gap-1.5"
+                    [disabled]="!canUpdate() || isUploadingLogo()"
+                    (click)="triggerLogoUpload()"
                   >
-                    <i class="fa-solid fa-cloud-arrow-up me-1"></i> Upload Logo
+                    @if (isUploadingLogo()) {
+                      <span
+                        class="spinner-border spinner-border-sm"
+                        role="status"
+                        aria-hidden="true"
+                      ></span>
+                    } @else {
+                      <i class="fa-solid fa-cloud-arrow-up"></i>
+                    }
+                    Upload Logo
                   </button>
                   <button
                     type="button"
                     class="btn btn-sm btn-pastel-slate px-2.5 py-1.5 rounded-3 extra-small"
+                    title="Remove Logo"
+                    [disabled]="!canUpdate() || isUploadingLogo() || !orgLogoUrl()"
+                    (click)="handleRemoveLogo()"
                   >
                     <i class="fa-solid fa-trash-can text-muted"></i>
                   </button>
@@ -324,6 +367,7 @@
                     <input
                       type="text"
                       class="form-control custom-form-control"
+                      [disabled]="!canUpdate() || isLoadingSettings()"
                       [ngModel]="orgName()"
                       (ngModelChange)="orgName.set($event)"
                     />
@@ -339,6 +383,7 @@
                     <input
                       type="text"
                       class="form-control custom-form-control"
+                      [disabled]="!canUpdate() || isLoadingSettings()"
                       [ngModel]="industrySector()"
                       (ngModelChange)="industrySector.set($event)"
                     />
@@ -353,6 +398,7 @@
                     </span>
                     <select
                       class="form-select custom-form-select"
+                      [disabled]="!canUpdate() || isLoadingSettings()"
                       [ngModel]="companySize()"
                       (ngModelChange)="companySize.set($event)"
                     >
@@ -371,6 +417,7 @@
                     </span>
                     <select
                       class="form-select custom-form-select"
+                      [disabled]="!canUpdate() || isLoadingSettings()"
                       [ngModel]="timezone()"
                       (ngModelChange)="timezone.set($event)"
                     >
@@ -395,6 +442,7 @@
                     </span>
                     <select
                       class="form-select custom-form-select"
+                      [disabled]="!canUpdate() || isLoadingSettings()"
                       [ngModel]="baseCurrency()"
                       (ngModelChange)="baseCurrency.set($event)"
                     >
@@ -413,6 +461,7 @@
                     </span>
                     <select
                       class="form-select custom-form-select"
+                      [disabled]="!canUpdate() || isLoadingSettings()"
                       [ngModel]="defaultLanguage()"
                       (ngModelChange)="defaultLanguage.set($event)"
                     >
@@ -433,10 +482,20 @@
               </span>
               <button
                 type="button"
-                class="btn btn-sm btn-pastel-orange px-3.5 py-2 rounded-3 shadow-xs font-semibold"
-                (click)="handleDemoSave('Organization Profile')"
+                class="btn btn-sm btn-pastel-orange px-3.5 py-2 rounded-3 shadow-xs font-semibold d-inline-flex align-items-center gap-1.5"
+                [disabled]="!canUpdate() || isSavingOrg() || isLoadingSettings()"
+                (click)="handleSaveOrganization()"
               >
-                <i class="fa-solid fa-floppy-disk me-1.5"></i> Update Profile
+                @if (isSavingOrg()) {
+                  <span
+                    class="spinner-border spinner-border-sm"
+                    role="status"
+                    aria-hidden="true"
+                  ></span>
+                } @else {
+                  <i class="fa-solid fa-floppy-disk"></i>
+                }
+                Update Profile
               </button>
             </div>
           </div>
@@ -450,8 +509,8 @@
                 <div class="d-flex align-items-center gap-3">
                   <div class="position-relative">
                     <img
-                      [src]="avatarUrl()"
-                      [alt]="adminFullName()"
+                      [src]="adminEmployee()?.photo || avatarUrl()"
+                      [alt]="adminFullName() || authService.currentUser()?.fullName || 'User'"
                       class="rounded-circle border border-2 border-white shadow-xs"
                       style="width: 48px; height: 48px; object-fit: cover"
                     />
@@ -462,12 +521,17 @@
                     ></span>
                   </div>
                   <div>
-                    <h6 class="fw-bold text-dark mb-0">{{ adminFullName() }}</h6>
-                    <span class="text-muted extra-small">System Administrator</span>
+                    <h6 class="fw-bold text-dark mb-0">
+                      {{ adminFullName() || authService.currentUser()?.fullName || 'User' }}
+                    </h6>
+                    <span class="text-muted extra-small">
+                      {{ adminJobTitle() || 'System Administrator' }}
+                    </span>
                   </div>
                 </div>
                 <span class="badge-soft badge-purple extra-small">
-                  <i class="fa-solid fa-user-shield me-1"></i>Super Admin
+                  <i class="fa-solid fa-user-shield me-1"></i>
+                  {{ authService.currentUser()?.roleName || 'Administrator' }}
                 </span>
               </div>
 
@@ -483,6 +547,7 @@
                     <input
                       type="text"
                       class="form-control custom-form-control"
+                      [disabled]="!canUpdateAdminProfile() || isLoadingAdminProfile()"
                       [ngModel]="adminFullName()"
                       (ngModelChange)="adminFullName.set($event)"
                     />
@@ -490,9 +555,7 @@
                 </div>
 
                 <div class="col-md-6 mb-2">
-                  <label class="form-label custom-form-label">
-                    Employee ID <span class="text-danger fw-bold">*</span>
-                  </label>
+                  <label class="form-label custom-form-label">Employee ID</label>
                   <div class="input-group custom-input-group">
                     <span class="input-group-text">
                       <i class="fa-solid fa-id-badge text-info"></i>
@@ -500,8 +563,8 @@
                     <input
                       type="text"
                       class="form-control custom-form-control font-monospace"
+                      readonly
                       [ngModel]="adminEmployeeId()"
-                      (ngModelChange)="adminEmployeeId.set($event)"
                     />
                   </div>
                 </div>
@@ -517,6 +580,7 @@
                     <input
                       type="email"
                       class="form-control custom-form-control font-monospace"
+                      [disabled]="!canUpdateAdminProfile() || isLoadingAdminProfile()"
                       [ngModel]="adminEmail()"
                       (ngModelChange)="adminEmail.set($event)"
                     />
@@ -532,6 +596,7 @@
                     <input
                       type="tel"
                       class="form-control custom-form-control"
+                      [disabled]="!canUpdateAdminProfile() || isLoadingAdminProfile()"
                       [ngModel]="adminPhone()"
                       (ngModelChange)="adminPhone.set($event)"
                     />
@@ -547,8 +612,8 @@
                     <input
                       type="text"
                       class="form-control custom-form-control"
+                      readonly
                       [ngModel]="adminDepartment()"
-                      (ngModelChange)="adminDepartment.set($event)"
                     />
                   </div>
                 </div>
@@ -562,8 +627,8 @@
                     <input
                       type="text"
                       class="form-control custom-form-control"
+                      readonly
                       [ngModel]="adminJobTitle()"
-                      (ngModelChange)="adminJobTitle.set($event)"
                     />
                   </div>
                 </div>
@@ -577,8 +642,8 @@
                     <input
                       type="text"
                       class="form-control custom-form-control"
+                      readonly
                       [ngModel]="adminOfficeLocation()"
-                      (ngModelChange)="adminOfficeLocation.set($event)"
                     />
                   </div>
                 </div>
@@ -589,15 +654,12 @@
                     <span class="input-group-text">
                       <i class="fa-solid fa-user-clock text-indigo"></i>
                     </span>
-                    <select
-                      class="form-select custom-form-select"
+                    <input
+                      type="text"
+                      class="form-control custom-form-control"
+                      readonly
                       [ngModel]="adminEmploymentType()"
-                      (ngModelChange)="adminEmploymentType.set($event)"
-                    >
-                      <option value="Full-Time (Permanent)">Full-Time (Permanent)</option>
-                      <option value="Part-Time">Part-Time</option>
-                      <option value="Contractor">Contractor</option>
-                    </select>
+                    />
                   </div>
                 </div>
               </div>
@@ -612,10 +674,20 @@
               </span>
               <button
                 type="button"
-                class="btn btn-sm btn-pastel-orange px-3.5 py-2 rounded-3 shadow-xs font-semibold"
-                (click)="handleDemoSave('Admin Profile')"
+                class="btn btn-sm btn-pastel-orange px-3.5 py-2 rounded-3 shadow-xs font-semibold d-inline-flex align-items-center gap-1.5"
+                [disabled]="!canUpdateAdminProfile() || isSavingAdminProfile() || isLoadingAdminProfile()"
+                (click)="handleSaveAdminProfile()"
               >
-                <i class="fa-solid fa-floppy-disk me-1.5"></i> Update Profile
+                @if (isSavingAdminProfile()) {
+                  <span
+                    class="spinner-border spinner-border-sm"
+                    role="status"
+                    aria-hidden="true"
+                  ></span>
+                } @else {
+                  <i class="fa-solid fa-floppy-disk"></i>
+                }
+                Update Profile
               </button>
             </div>
           </div>
@@ -630,76 +702,105 @@
       <div class="row g-4 mb-4">
         <!-- Security Policies (col-lg-6) -->
         <div class="col-lg-6">
-          <div class="erp-card p-4 shadow-sm h-100">
-            <div class="d-flex align-items-center justify-content-between mb-4 border-bottom pb-3">
-              <h5 class="fw-bold text-dark mb-0">
-                <i class="fa-solid fa-shield-halved text-success me-2"></i>Security Policies
-              </h5>
-              <span class="badge badge-soft badge-green">ISO 27001</span>
+          <div class="erp-card p-4 shadow-sm h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex align-items-center justify-content-between mb-4 border-bottom pb-3">
+                <h5 class="fw-bold text-dark mb-0">
+                  <i class="fa-solid fa-shield-halved text-success me-2"></i>Security Policies
+                </h5>
+                <span class="badge badge-soft badge-green">ISO 27001</span>
+              </div>
+
+              <div class="d-flex flex-column gap-3">
+                <!-- 2FA -->
+                <div class="setting-item-row d-flex align-items-center justify-content-between">
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="timeline-icon-box timeline-icon-green">
+                      <i class="fa-solid fa-key"></i>
+                    </div>
+                    <div>
+                      <div class="fw-bold text-dark style-sm">Multi-Factor Auth (2FA)</div>
+                      <div class="text-muted extra-small">Require 2FA for all admins</div>
+                    </div>
+                  </div>
+                  <div class="form-check form-switch m-0">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      role="switch"
+                      [disabled]="!canUpdate() || isLoadingSettings()"
+                      [ngModel]="require2FA()"
+                      (ngModelChange)="require2FA.set($event)"
+                    />
+                  </div>
+                </div>
+
+                <!-- Session Timeout -->
+                <div class="setting-item-row d-flex align-items-center justify-content-between">
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="timeline-icon-box timeline-icon-blue">
+                      <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                    <div>
+                      <div class="fw-bold text-dark style-sm">Session Timeout</div>
+                      <div class="text-muted extra-small">Auto logout on inactivity</div>
+                    </div>
+                  </div>
+                  <div style="width: 130px">
+                    <select
+                      class="form-select form-select-sm"
+                      [disabled]="!canUpdate() || isLoadingSettings()"
+                      [ngModel]="sessionTimeout()"
+                      (ngModelChange)="sessionTimeout.set($event)"
+                    >
+                      <option value="15 mins">15 mins</option>
+                      <option value="30 mins">30 mins</option>
+                      <option value="1 hour">1 hour</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Password Policy -->
+                <div class="setting-item-row d-flex align-items-center justify-content-between">
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="timeline-icon-box timeline-icon-purple">
+                      <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <div>
+                      <div class="fw-bold text-dark style-sm">Password Policy</div>
+                      <div class="text-muted extra-small">Min 8 chars, mixed case</div>
+                    </div>
+                  </div>
+                  <span class="badge badge-soft badge-purple">
+                    <i class="fa-solid fa-lock me-1"></i>Strong
+                  </span>
+                </div>
+              </div>
             </div>
 
-            <div class="d-flex flex-column gap-3">
-              <!-- 2FA -->
-              <div class="setting-item-row d-flex align-items-center justify-content-between">
-                <div class="d-flex align-items-center gap-3">
-                  <div class="timeline-icon-box timeline-icon-green">
-                    <i class="fa-solid fa-key"></i>
-                  </div>
-                  <div>
-                    <div class="fw-bold text-dark style-sm">Multi-Factor Auth (2FA)</div>
-                    <div class="text-muted extra-small">Require 2FA for all admins</div>
-                  </div>
-                </div>
-                <div class="form-check form-switch m-0">
-                  <input
-                    class="form-check-input"
-                    type="checkbox"
-                    role="switch"
-                    [ngModel]="require2FA()"
-                    (ngModelChange)="require2FA.set($event)"
-                  />
-                </div>
-              </div>
-
-              <!-- Session Timeout -->
-              <div class="setting-item-row d-flex align-items-center justify-content-between">
-                <div class="d-flex align-items-center gap-3">
-                  <div class="timeline-icon-box timeline-icon-blue">
-                    <i class="fa-solid fa-hourglass-half"></i>
-                  </div>
-                  <div>
-                    <div class="fw-bold text-dark style-sm">Session Timeout</div>
-                    <div class="text-muted extra-small">Auto logout on inactivity</div>
-                  </div>
-                </div>
-                <div style="width: 130px">
-                  <select
-                    class="form-select form-select-sm"
-                    [ngModel]="sessionTimeout()"
-                    (ngModelChange)="sessionTimeout.set($event)"
-                  >
-                    <option value="15 mins">15 mins</option>
-                    <option value="30 mins">30 mins</option>
-                    <option value="1 hour">1 hour</option>
-                  </select>
-                </div>
-              </div>
-
-              <!-- Password Policy -->
-              <div class="setting-item-row d-flex align-items-center justify-content-between">
-                <div class="d-flex align-items-center gap-3">
-                  <div class="timeline-icon-box timeline-icon-purple">
-                    <i class="fa-solid fa-lock"></i>
-                  </div>
-                  <div>
-                    <div class="fw-bold text-dark style-sm">Password Policy</div>
-                    <div class="text-muted extra-small">Min 8 chars, mixed case</div>
-                  </div>
-                </div>
-                <span class="badge badge-soft badge-purple">
-                  <i class="fa-solid fa-lock me-1"></i>Strong
-                </span>
-              </div>
+            <div
+              class="pt-3 border-top mt-4 d-flex align-items-center justify-content-between text-muted extra-small"
+            >
+              <span>
+                <i class="fa-solid fa-shield-check text-success me-1"></i> Organization-wide access policy
+              </span>
+              <button
+                type="button"
+                class="btn btn-sm btn-pastel-indigo px-3.5 py-2 rounded-3 shadow-xs font-semibold d-inline-flex align-items-center gap-1.5"
+                [disabled]="!canUpdate() || isSavingSecurity() || isLoadingSettings()"
+                (click)="handleSaveSecurity()"
+              >
+                @if (isSavingSecurity()) {
+                  <span
+                    class="spinner-border spinner-border-sm"
+                    role="status"
+                    aria-hidden="true"
+                  ></span>
+                } @else {
+                  <i class="fa-solid fa-floppy-disk"></i>
+                }
+                Save Security Policies
+              </button>
             </div>
           </div>
         </div>
@@ -852,9 +953,15 @@
           <button
             type="button"
             class="btn btn-sm btn-pastel-indigo text-nowrap flex-shrink-0 d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-3 shadow-xs font-semibold align-self-start align-self-md-center"
-            (click)="handleDemoSave('Notification Channels')"
+            [disabled]="!canUpdate() || isSavingNotifications() || isLoadingSettings()"
+            (click)="handleSaveNotifications()"
           >
-            <i class="fa-solid fa-sliders"></i> Quick Preferences
+            @if (isSavingNotifications()) {
+              <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+            } @else {
+              <i class="fa-solid fa-floppy-disk"></i>
+            }
+            Save Preferences
           </button>
         </div>
 
@@ -886,6 +993,7 @@
                     class="form-check-input"
                     type="checkbox"
                     role="switch"
+                    [disabled]="!canUpdate() || isLoadingSettings()"
                     [ngModel]="emailNotifications()"
                     (ngModelChange)="emailNotifications.set($event)"
                   />
@@ -919,6 +1027,7 @@
                     class="form-check-input"
                     type="checkbox"
                     role="switch"
+                    [disabled]="!canUpdate() || isLoadingSettings()"
                     [ngModel]="pushNotifications()"
                     (ngModelChange)="pushNotifications.set($event)"
                   />
@@ -954,6 +1063,7 @@
                     class="form-check-input"
                     type="checkbox"
                     role="switch"
+                    [disabled]="!canUpdate() || isLoadingSettings()"
                     [ngModel]="smsBroadcasts()"
                     (ngModelChange)="smsBroadcasts.set($event)"
                   />
@@ -965,26 +1075,48 @@
       </div>
 
       <!-- Section 1: Notification Templates (col-lg-8) + Notification History (col-lg-4) -->
-      <div class="row g-4 mb-4">
-        <div class="col-lg-8">
-          <app-notification-template />
-        </div>
+      @if (
+        authService.hasAnyPermission([
+          allPermissions.notificationTemplate.view,
+          allPermissions.notificationHistory.view,
+        ])
+      ) {
+        <div class="row g-4 mb-4">
+          @if (authService.hasPermission(allPermissions.notificationTemplate.view)) {
+            <div class="col-lg-8">
+              <app-notification-template />
+            </div>
+          }
 
-        <div class="col-lg-4">
-          <app-notification-history />
+          @if (authService.hasPermission(allPermissions.notificationHistory.view)) {
+            <div class="col-lg-4">
+              <app-notification-history />
+            </div>
+          }
         </div>
-      </div>
+      }
 
       <!-- Section 2: Email Templates (col-lg-8) + Email History (col-lg-4) -->
-      <div class="row g-4">
-        <div class="col-lg-8">
-          <app-mail-template />
-        </div>
+      @if (
+        authService.hasAnyPermission([
+          allPermissions.mailTemplate.view,
+          allPermissions.mailHistory.view,
+        ])
+      ) {
+        <div class="row g-4">
+          @if (authService.hasPermission(allPermissions.mailTemplate.view)) {
+            <div class="col-lg-8">
+              <app-mail-template />
+            </div>
+          }
 
-        <div class="col-lg-4">
-          <app-mail-history />
+          @if (authService.hasPermission(allPermissions.mailHistory.view)) {
+            <div class="col-lg-4">
+              <app-mail-history />
+            </div>
+          }
         </div>
-      </div>
+      }
     </div>
   }
 
@@ -994,66 +1126,172 @@
       <!-- Row 1: System Health & Recent Config Changes -->
       <div class="row g-4 mb-4">
         <div class="col-lg-6">
-          <div class="erp-card p-4 shadow-sm h-100">
-            <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3">
-              <h5 class="fw-bold text-dark mb-0">
-                <i class="fa-solid fa-heart-pulse text-danger me-2"></i>System Health
-              </h5>
-              <span class="badge badge-soft badge-green">
-                <span class="live-pulse-dot me-1"></span> All Operational
-              </span>
+          <div class="erp-card p-4 shadow-sm h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3">
+                <h5 class="fw-bold text-dark mb-0">
+                  <i class="fa-solid fa-heart-pulse text-danger me-2"></i>System Health
+                </h5>
+                <div class="d-flex align-items-center gap-2">
+                  @if (systemHealth(); as health) {
+                    <span
+                      class="badge badge-soft d-inline-flex align-items-center gap-1.5"
+                      [class]="getHealthBadgeClass(health.overallStatus)"
+                    >
+                      <span
+                        class="live-pulse-dot d-inline-block"
+                        [class]="getPulseDotClass(health.overallStatus)"
+                      ></span>
+                      {{ getOverallStatusLabel(health.overallStatus) }}
+                    </span>
+                  }
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-pastel-slate px-2 py-1 rounded-3 extra-small"
+                    title="Refresh System Health"
+                    [disabled]="isLoadingHealth()"
+                    (click)="loadSystemHealth()"
+                  >
+                    <i class="fa-solid fa-arrows-rotate" [class.fa-spin]="isLoadingHealth()"></i>
+                  </button>
+                </div>
+              </div>
+
+              @if (isLoadingHealth() && !systemHealth()) {
+                <div class="py-4 text-center text-muted extra-small">
+                  <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                  Checking system health...
+                </div>
+              } @else if (systemHealth(); as health) {
+                <div class="d-flex flex-column gap-2 extra-small">
+                  <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
+                    <span class="text-dark fw-semibold">
+                      <i
+                        class="fa-solid fa-database me-2"
+                        [class]="getHealthIconClass(health.databaseStatus)"
+                      ></i>
+                      Database Connection
+                    </span>
+                    <span class="badge badge-soft" [class]="getHealthBadgeClass(health.databaseStatus)">
+                      {{ health.databaseStatus }}
+                    </span>
+                  </div>
+                  <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
+                    <span class="text-dark fw-semibold">
+                      <i
+                        class="fa-solid fa-bolt me-2"
+                        [class]="getHealthIconClass(health.redisStatus)"
+                      ></i>
+                      Redis Cache
+                    </span>
+                    <span class="badge badge-soft" [class]="getHealthBadgeClass(health.redisStatus)">
+                      {{ health.redisStatus }}
+                    </span>
+                  </div>
+                  <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
+                    <span class="text-dark fw-semibold">
+                      <i
+                        class="fa-solid fa-paper-plane me-2"
+                        [class]="getHealthIconClass(health.smtpStatus)"
+                      ></i>
+                      Email Gateway (SMTP)
+                    </span>
+                    <span class="badge badge-soft" [class]="getHealthBadgeClass(health.smtpStatus)">
+                      {{ health.smtpStatus }}
+                    </span>
+                  </div>
+                  <div class="d-flex align-items-center justify-content-between py-2">
+                    <span class="text-dark fw-semibold">
+                      <i
+                        class="fa-solid fa-hard-drive me-2"
+                        [class]="getHealthIconClass(health.fileStorageStatus)"
+                      ></i>
+                      File Storage
+                    </span>
+                    <span
+                      class="badge badge-soft"
+                      [class]="getHealthBadgeClass(health.fileStorageStatus)"
+                    >
+                      {{ health.fileStorageStatus }}
+                    </span>
+                  </div>
+                </div>
+              }
             </div>
 
-            <div class="d-flex flex-column gap-2 extra-small">
-              <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
-                <span class="text-dark fw-semibold">
-                  <i class="fa-solid fa-database text-success me-2"></i>Database Connection
-                </span>
-                <span class="badge badge-soft badge-green">Healthy</span>
+            @if (systemHealth(); as health) {
+              <div class="pt-3 border-top mt-3 text-muted extra-small d-flex align-items-center gap-1.5">
+                <i class="fa-regular fa-clock text-primary"></i>
+                Last checked: {{ health.checkedAt | date: 'medium' }}
               </div>
-              <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
-                <span class="text-dark fw-semibold">
-                  <i class="fa-solid fa-cloud-arrow-up text-success me-2"></i>Backup Service
-                </span>
-                <span class="text-muted">Last run 2 hours ago</span>
-              </div>
-              <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
-                <span class="text-dark fw-semibold">
-                  <i class="fa-solid fa-paper-plane text-success me-2"></i>Email Gateway (SMTP)
-                </span>
-                <span class="badge badge-soft badge-green">Healthy</span>
-              </div>
-              <div class="d-flex align-items-center justify-content-between py-2">
-                <span class="text-dark fw-semibold">
-                  <i class="fa-solid fa-hard-drive text-success me-2"></i>File Storage
-                </span>
-                <span class="badge badge-soft badge-green">Healthy</span>
-              </div>
-            </div>
+            }
           </div>
         </div>
 
         <div class="col-lg-6">
           <div class="erp-card p-4 shadow-sm h-100">
-            <h5 class="fw-bold text-dark mb-3 border-bottom pb-3">
-              <i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>Recent Config Changes
-            </h5>
-            <div class="d-flex flex-column gap-3 extra-small">
-              @for (item of recentConfigChanges; track item.title) {
-                <div class="d-flex align-items-center gap-3">
-                  <img
-                    [src]="item.avatar"
-                    [alt]="item.title"
-                    class="rounded-circle"
-                    style="width: 32px; height: 32px; object-fit: cover"
-                  />
-                  <div>
-                    <div class="fw-bold text-dark">{{ item.title }}</div>
-                    <div class="text-muted">{{ item.meta }}</div>
-                  </div>
-                </div>
-              }
+            <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3">
+              <h5 class="fw-bold text-dark mb-0">
+                <i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>Recent Config Changes
+              </h5>
+              <button
+                type="button"
+                class="btn btn-sm btn-pastel-slate px-2 py-1 rounded-3 extra-small"
+                title="Refresh Recent Changes"
+                [disabled]="isLoadingChanges()"
+                (click)="loadRecentChanges()"
+              >
+                <i class="fa-solid fa-arrows-rotate" [class.fa-spin]="isLoadingChanges()"></i>
+              </button>
             </div>
+
+            @if (isLoadingChanges() && recentChanges().length === 0) {
+              <div class="py-4 text-center text-muted extra-small">
+                <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                Loading recent changes...
+              </div>
+            } @else if (recentChanges().length === 0) {
+              <div class="py-4 text-center text-muted extra-small">
+                <i class="fa-regular fa-folder-open fs-5 d-block mb-2 opacity-50"></i>
+                No configuration changes recorded yet.
+              </div>
+            } @else {
+              <div class="recent-changes-list d-flex flex-column gap-3 extra-small">
+                @for (item of recentChanges(); track item.id) {
+                  <div class="d-flex align-items-center justify-content-between gap-3">
+                    <div class="d-flex align-items-center gap-3 min-w-0">
+                      <img
+                        [src]="item.updatedByAvatar || '/images/avatar-male.jpg'"
+                        [alt]="item.updatedByName || 'User'"
+                        class="rounded-circle flex-shrink-0 border"
+                        style="width: 32px; height: 32px; object-fit: cover"
+                      />
+                      <div class="min-w-0">
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                          <span class="fw-bold text-dark text-truncate">
+                            {{ item.systemSettingName || item.settingKey }}
+                          </span>
+                          @if (item.settingGroup) {
+                            <span class="badge badge-soft badge-slate">{{ item.settingGroup }}</span>
+                          }
+                        </div>
+                        <div class="text-muted text-truncate" [title]="item.updatedAt | date: 'medium'">
+                          {{ item.updatedByName || 'System' }} &bull;
+                          {{ formatRelativeTime(item.updatedAt) }}
+                        </div>
+                      </div>
+                    </div>
+                    <span
+                      class="badge badge-soft badge-indigo flex-shrink-0 text-truncate"
+                      style="max-width: 150px"
+                      [title]="formatChangeValue(item.settingValue)"
+                    >
+                      {{ formatChangeValue(item.settingValue) }}
+                    </span>
+                  </div>
+                }
+              </div>
+            }
           </div>
         </div>
       </div>
@@ -1123,9 +1361,19 @@
                     <button
                       type="button"
                       class="btn btn-sm btn-pastel-red d-inline-flex align-items-center gap-2 px-3.5 py-2 rounded-3 shadow-xs font-semibold"
-                      (click)="handleDangerAction('deactivate')"
+                      [disabled]="!canUpdate() || isDeactivatingPortal() || !selfServicePortal()"
+                      (click)="handleDeactivatePortal()"
                     >
-                      <i class="fa-solid fa-power-off"></i> Deactivate Portal
+                      @if (isDeactivatingPortal()) {
+                        <span
+                          class="spinner-border spinner-border-sm"
+                          role="status"
+                          aria-hidden="true"
+                        ></span>
+                      } @else {
+                        <i class="fa-solid fa-power-off"></i>
+                      }
+                      Deactivate Portal
                     </button>
                   </div>
                 </div>
@@ -1143,9 +1391,19 @@
                     <button
                       type="button"
                       class="btn btn-sm btn-pastel-red d-inline-flex align-items-center gap-2 px-3.5 py-2 rounded-3 shadow-xs font-semibold"
-                      (click)="handleDangerAction('reset')"
+                      [disabled]="!canUpdate() || isResetting()"
+                      (click)="handleResetDefaults()"
                     >
-                      <i class="fa-solid fa-trash-can"></i> Reset System
+                      @if (isResetting()) {
+                        <span
+                          class="spinner-border spinner-border-sm"
+                          role="status"
+                          aria-hidden="true"
+                        ></span>
+                      } @else {
+                        <i class="fa-solid fa-trash-can"></i>
+                      }
+                      Reset System
                     </button>
                   </div>
                 </div>

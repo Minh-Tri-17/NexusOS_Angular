@@ -26,5 +26,9 @@ export const PERMISSIONS = {
   notificationHistory: createCrudPermissions('NotificationHistory'),
   mailTemplate: createCrudPermissions('MailTemplate'),
   mailHistory: createCrudPermissions('MailHistory'),
+  systemSetting: {
+    view: 'SystemSetting.View',
+    update: 'SystemSetting.Update',
+  },
 } as const;
 

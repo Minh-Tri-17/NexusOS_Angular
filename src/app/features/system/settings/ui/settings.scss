@@ -1,4 +1,5 @@
-.template-scroll-grid {
+.template-scroll-grid,
+.recent-changes-list {
   max-height: 460px;
   overflow-y: auto;
   padding-right: 4px;
@@ -19,6 +20,32 @@
       background: var(--scrollbar-thumb-hover, #94a3b8);
     }
   }
+}
+
+.recent-changes-list {
+  max-height: 300px;
+}
+
+.org-logo-box {
+  width: 50px;
+  height: 50px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.org-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.live-pulse-dot.pulse-warning {
+  background-color: #f59e0b;
+}
+
+.live-pulse-dot.pulse-danger {
+  background-color: #ef4444;
 }
 
 .danger-zone-card {
