@@ -21,13 +21,14 @@
       <div class="brand-top">
         <div class="brand-header animate-item delay-1">
           <img
-            src="/images/logo.png"
-            alt="Nexus Logo"
+            [src]="brandingService.brandLogoUrl()"
+            [alt]="brandingService.brandName()"
             class="brand-logo-img"
+            (error)="brandingService.handleLogoError($event)"
           />
           <div>
             <div class="d-flex align-items-center flex-wrap gap-2">
-              <h1 class="brand-title m-0 fs-4">Nexus</h1>
+              <h1 class="brand-title m-0 fs-4">{{ brandingService.brandName() }}</h1>
               <span class="brand-badge-pill animate-item delay-2">
                 <i class="fa-solid fa-cube"></i> {{ 'common.enterprisePortal' | translate }} v2.4.0
               </span>

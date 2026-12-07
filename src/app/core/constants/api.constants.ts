@@ -181,6 +181,7 @@ export const API_CONSTANTS = {
   },
   systemSetting: {
     getAllSettings: 'SystemSetting/GetAllSettings',
+    getBranding: 'SystemSetting/GetBranding',
     saveBatch: 'SystemSetting/SaveBatch',
     resetDefaults: 'SystemSetting/ResetDefaults',
     getSystemHealth: 'SystemSetting/GetSystemHealth',

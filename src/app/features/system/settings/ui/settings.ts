@@ -5,6 +5,7 @@ import { PERMISSIONS } from '../../../../core/constants/permission.constant';
 import { FILE_SUB_FOLDERS, FILE_UPLOAD_RULES } from '../../../../core/models/file.model';
 import { AuthService } from '../../../../core/services/auth.service';
 import { BaseService } from '../../../../core/services/base.service';
+import { BrandingService } from '../../../../core/services/branding.service';
 import { FileApiService } from '../../../../core/services/file-api.service';
 import { DialogService } from '../../../../shared/components/dialog/dialog.service';
 import { showToast } from '../../../../shared/components/toast/toast.util';
@@ -48,6 +49,7 @@ export class Settings {
   private readonly employeeFacade = inject(EmployeeFacade);
   private readonly fileApi = inject(FileApiService);
   private readonly baseService = inject(BaseService);
+  private readonly brandingService = inject(BrandingService);
   private readonly dialogService = inject(DialogService);
   protected readonly authService = inject(AuthService);
   protected readonly allPermissions = PERMISSIONS;
@@ -464,7 +466,14 @@ export class Settings {
     this.isSavingOrg.set(true);
     try {
       const res = await this.facade.saveBatch(items);
-      if (res?.isSuccess && this.hasLoadedStatus) void this.loadRecentChanges();
+      if (res?.isSuccess) {
+        this.brandingService.updateBranding({
+          orgName: trimmedOrgName,
+          orgLogoUrl: this.orgLogoUrl(),
+          industrySector: this.industrySector().trim(),
+        });
+        if (this.hasLoadedStatus) void this.loadRecentChanges();
+      }
     } catch {
     } finally {
       this.isSavingOrg.set(false);
@@ -520,6 +529,7 @@ export class Settings {
         this.fileApi.delete(previousLogoUrl).catch(() => {});
 
       this.orgLogoUrl.set(uploadedLogoUrl);
+      this.brandingService.updateBranding({ orgLogoUrl: uploadedLogoUrl });
       if (this.hasLoadedStatus) void this.loadRecentChanges();
     } catch {
       if (uploadedLogoUrl) this.fileApi.delete(uploadedLogoUrl).catch(() => {});
@@ -551,6 +561,7 @@ export class Settings {
         this.fileApi.delete(previousLogoUrl).catch(() => {});
 
       this.orgLogoUrl.set('');
+      this.brandingService.updateBranding({ orgLogoUrl: '' });
       if (this.hasLoadedStatus) void this.loadRecentChanges();
     } catch {
     } finally {
@@ -645,6 +656,7 @@ export class Settings {
       const res = await this.facade.resetDefaults();
       if (res?.isSuccess) {
         await this.loadSettings();
+        void this.brandingService.loadBranding(true);
         if (this.hasLoadedStatus) void this.loadRecentChanges();
       }
     } catch {

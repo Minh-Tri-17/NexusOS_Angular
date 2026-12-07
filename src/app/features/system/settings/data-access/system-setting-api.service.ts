@@ -3,6 +3,7 @@ import { API_CONSTANTS } from '../../../../core/constants/api.constants';
 import { Result } from '../../../../core/models/common.model';
 import { BaseApiService } from '../../../../core/services/base-api.service';
 import {
+  SystemBrandingModel,
   SystemHealthModel,
   SystemSettingBatchItemModel,
   SystemSettingChangeLogModel,
@@ -20,6 +21,10 @@ export class SystemSettingApiService extends BaseApiService {
       API_CONSTANTS.systemSetting.getAllSettings,
       group ? { group } : undefined,
     );
+  }
+
+  getBranding(): Promise<Result<SystemBrandingModel>> {
+    return this.getHttp<Result<SystemBrandingModel>>(API_CONSTANTS.systemSetting.getBranding);
   }
 
   saveBatch(items: SystemSettingBatchItemModel[]): Promise<Result<boolean>> {

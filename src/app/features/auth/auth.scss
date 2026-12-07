@@ -90,8 +90,11 @@ app-auth {
 }
 
 .brand-logo-img {
+  width: 42px;
   height: 42px;
-  width: auto;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
 .brand-badge-pill {

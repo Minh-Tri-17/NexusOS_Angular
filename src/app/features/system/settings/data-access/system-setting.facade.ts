@@ -14,6 +14,10 @@ export class SystemSettingFacade {
     return this.api.getAllSettings(group);
   }
 
+  getBranding() {
+    return this.api.getBranding();
+  }
+
   saveBatch(items: SystemSettingBatchItemModel[]) {
     return this.api.saveBatch(items);
   }

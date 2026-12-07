@@ -1,6 +1,7 @@
 import { Component, inject, ViewEncapsulation } from '@angular/core';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
+import { BrandingService } from '../../core/services/branding.service';
 import { ThemeService } from '../../core/services/theme.service';
 import { Languages } from '../../shared/components/languages/languages';
 import { LoginForm } from './ui/login-form/login-form';
@@ -14,6 +15,7 @@ import { LoginForm } from './ui/login-form/login-form';
 })
 export class Auth {
   protected readonly themeService = inject(ThemeService);
+  protected readonly brandingService = inject(BrandingService);
 
   //#region //@ METHODS
 

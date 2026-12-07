@@ -6,6 +6,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { filter } from 'rxjs';
 import { PERMISSIONS } from '../../../core/constants/permission.constant';
 import { AuthService } from '../../../core/services/auth.service';
+import { BrandingService } from '../../../core/services/branding.service';
 import { ThemeService } from '../../../core/services/theme.service';
 
 @Component({
@@ -20,6 +21,7 @@ export class Sidebar {
   private readonly destroyRef = inject(DestroyRef);
   protected readonly themeService = inject(ThemeService);
   protected readonly authService = inject(AuthService);
+  protected readonly brandingService = inject(BrandingService);
   protected readonly permissions = PERMISSIONS;
 
   readonly openSubmenu = signal<string | null>(null);

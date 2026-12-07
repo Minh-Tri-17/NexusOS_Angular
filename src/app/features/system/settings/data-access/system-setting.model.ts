@@ -50,3 +50,9 @@ export interface SystemSettingChangeLogModel {
   updatedByName?: string | null;
   updatedByAvatar?: string | null;
 }
+
+export interface SystemBrandingModel {
+  orgName: string;
+  orgLogoUrl: string;
+  industrySector: string;
+}
