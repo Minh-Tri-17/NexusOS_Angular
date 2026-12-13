@@ -67,10 +67,7 @@
           "options": {
             "port": 2027,
             "host": "0.0.0.0",
-            "proxyConfig": "proxy.conf.json",
-            "allowedHosts": [
-              ".trycloudflare.com"
-            ]
+            "proxyConfig": "proxy.conf.json"
           },
           "configurations": {
             "production": {
