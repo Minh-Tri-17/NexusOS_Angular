@@ -756,5 +756,9 @@ export class Candidate {
     this.fileApi.download(fileUrl).catch(() => {});
   }
 
+  handleViewAttachment(fileUrl: string) {
+    this.fileApi.openInNewTab(fileUrl).catch(() => {});
+  }
+
   //#endregion
 }

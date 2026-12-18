@@ -71,6 +71,27 @@ export class FileApiService extends BaseApiService {
     URL.revokeObjectURL(objectUrl);
   }
 
+  async openInNewTab(fileUrl: string): Promise<void> {
+    if (!fileUrl) return;
+
+    const blob = await this.getBlobHttp(API_CONSTANTS.file.download, { fileUrl });
+    const objectUrl = URL.createObjectURL(blob);
+    const openedWindow = window.open(objectUrl, '_blank', 'noopener,noreferrer');
+
+    if (!openedWindow) {
+      const link = document.createElement('a');
+      link.href = objectUrl;
+      link.download = this.extractFileName(fileUrl) || 'download';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(objectUrl);
+      return;
+    }
+
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
+  }
+
   extractFileName(fileUrl: string | null | undefined): string {
     if (!fileUrl) return '';
     const cleanPath = fileUrl.split('?')[0].replace(/\\/g, '/');

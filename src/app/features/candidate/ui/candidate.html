@@ -652,15 +652,14 @@
 
                 <td class="text-nowrap">
                   @if (candidate.fileAttach) {
-                    <a
-                      class="badge-soft badge-blue text-decoration-none"
-                      [href]="candidate.fileAttach"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <button
+                      type="button"
+                      class="badge-soft badge-blue border-0 text-decoration-none"
+                      (click)="handleViewAttachment(candidate.fileAttach)"
                     >
                       <i class="fa-solid fa-paperclip me-1"></i>
                       {{ 'candidate.viewAttachment' | translate }}
-                    </a>
+                    </button>
                   } @else {
                     <span class="text-muted opacity-50">—</span>
                   }

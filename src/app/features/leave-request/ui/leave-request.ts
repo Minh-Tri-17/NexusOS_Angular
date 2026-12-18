@@ -9,6 +9,7 @@ import { PERMISSIONS } from '../../../core/constants/permission.constant';
 import { PagingRequest } from '../../../core/models/paging.model';
 import { AuthService } from '../../../core/services/auth.service';
 import { BaseService } from '../../../core/services/base.service';
+import { FileApiService } from '../../../core/services/file-api.service';
 import { DialogService } from '../../../shared/components/dialog/dialog.service';
 import { Export } from '../../../shared/components/export/export';
 import { Import } from '../../../shared/components/import/import';
@@ -99,6 +100,7 @@ export class LeaveRequest {
   private readonly injector = inject(Injector);
   private readonly dialogService = inject(DialogService);
   private readonly baseService = inject(BaseService);
+  private readonly fileApi = inject(FileApiService);
   protected readonly authService = inject(AuthService);
   protected readonly permissions = PERMISSIONS.leaveRequest;
 
@@ -679,6 +681,10 @@ export class LeaveRequest {
         ],
       }),
     });
+  }
+
+  handleViewAttachment(fileUrl: string) {
+    this.fileApi.openInNewTab(fileUrl).catch(() => {});
   }
 
   //#endregion
