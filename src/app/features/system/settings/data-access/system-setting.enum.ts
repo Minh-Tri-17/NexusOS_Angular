@@ -46,7 +46,7 @@ export enum SystemHealthStatus {
   Healthy = 'Healthy',
   Degraded = 'Degraded',
   Unhealthy = 'Unhealthy',
-  NotConfigured = 'Not Configured',
+  NotConfigured = 'NotConfigured',
 }
 
 export interface SystemHealthStatusConfig extends EnumOptionConfig {
