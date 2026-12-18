@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 import { PERMISSIONS } from '../../../../core/constants/permission.constant';
 import { FILE_SUB_FOLDERS, FILE_UPLOAD_RULES } from '../../../../core/models/file.model';
 import { AuthService } from '../../../../core/services/auth.service';
@@ -36,6 +37,7 @@ export type SettingsTab = 'general' | 'security' | 'notifications' | 'status';
   imports: [
     FormsModule,
     DatePipe,
+    TranslatePipe,
     NotificationTemplate,
     NotificationHistory,
     MailTemplate,
@@ -179,6 +181,10 @@ export class Settings {
 
   getPulseDotClass(status?: string | null): string {
     return this.getHealthConfig(status).pulseClass;
+  }
+
+  getHealthStatusLabel(status?: string | null): string {
+    return this.getHealthConfig(status).label;
   }
 
   getOverallStatusLabel(status?: string | null): string {

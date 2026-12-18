@@ -57,38 +57,38 @@ export interface SystemHealthStatusConfig extends EnumOptionConfig {
 
 export const SYSTEM_HEALTH_STATUS_CONFIG: Record<string, SystemHealthStatusConfig> = {
   [SystemHealthStatus.Healthy]: {
-    label: 'Healthy',
+    label: 'systemHealth.healthy',
     cssClass: 'badge-green',
     iconColorClass: 'text-success',
     pulseClass: '',
-    overallLabel: 'All Operational',
+    overallLabel: 'systemHealth.allOperational',
   },
   [SystemHealthStatus.Degraded]: {
-    label: 'Degraded',
+    label: 'systemHealth.degraded',
     cssClass: 'badge-amber',
     iconColorClass: 'text-warning',
     pulseClass: 'pulse-warning',
-    overallLabel: 'Degraded',
+    overallLabel: 'systemHealth.degraded',
   },
   [SystemHealthStatus.NotConfigured]: {
-    label: 'Not Configured',
+    label: 'systemHealth.notConfigured',
     cssClass: 'badge-amber',
     iconColorClass: 'text-warning',
     pulseClass: 'pulse-warning',
-    overallLabel: 'Not Configured',
+    overallLabel: 'systemHealth.notConfigured',
   },
   [SystemHealthStatus.Unhealthy]: {
-    label: 'Unhealthy',
+    label: 'systemHealth.unhealthy',
     cssClass: 'badge-red',
     iconColorClass: 'text-danger',
     pulseClass: 'pulse-danger',
-    overallLabel: 'Unhealthy',
+    overallLabel: 'systemHealth.unhealthy',
   },
   default: {
-    label: 'Unknown',
+    label: 'systemHealth.unknown',
     cssClass: 'badge-amber',
     iconColorClass: 'text-warning',
     pulseClass: 'pulse-warning',
-    overallLabel: 'Checking...',
+    overallLabel: 'systemHealth.checking',
   },
 };

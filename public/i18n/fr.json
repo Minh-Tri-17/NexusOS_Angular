@@ -513,5 +513,14 @@
     "stageSubtextOffer": "Offre envoyée",
     "stageSubtextHired": "Embauché",
     "stageSubtextRejected": "Non retenu"
+  },
+  "systemHealth": {
+    "healthy": "Opérationnel",
+    "degraded": "Dégradé",
+    "unhealthy": "Défaillant",
+    "notConfigured": "Non configuré",
+    "unknown": "Inconnu",
+    "allOperational": "Tout est opérationnel",
+    "checking": "Vérification..."
   }
 }

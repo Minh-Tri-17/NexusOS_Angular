@@ -513,5 +513,14 @@
     "stageSubtextOffer": "Đã gửi Offer",
     "stageSubtextHired": "Đã nhận việc",
     "stageSubtextRejected": "Không phù hợp"
+  },
+  "systemHealth": {
+    "healthy": "Hoạt động tốt",
+    "degraded": "Suy giảm",
+    "unhealthy": "Lỗi",
+    "notConfigured": "Chưa cấu hình",
+    "unknown": "Không xác định",
+    "allOperational": "Hoạt động bình thường",
+    "checking": "Đang kiểm tra..."
   }
 }

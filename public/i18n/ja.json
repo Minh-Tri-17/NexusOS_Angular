@@ -513,5 +513,14 @@
     "stageSubtextOffer": "オファー送付済",
     "stageSubtextHired": "入社決定",
     "stageSubtextRejected": "見送り"
+  },
+  "systemHealth": {
+    "healthy": "正常",
+    "degraded": "低下",
+    "unhealthy": "異常",
+    "notConfigured": "未設定",
+    "unknown": "不明",
+    "allOperational": "すべて正常稼働中",
+    "checking": "確認中..."
   }
 }

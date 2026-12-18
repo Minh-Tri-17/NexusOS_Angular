@@ -513,5 +513,14 @@
     "stageSubtextOffer": "已发送录用通知",
     "stageSubtextHired": "已入职",
     "stageSubtextRejected": "未录用"
+  },
+  "systemHealth": {
+    "healthy": "正常",
+    "degraded": "降级",
+    "unhealthy": "异常",
+    "notConfigured": "未配置",
+    "unknown": "未知",
+    "allOperational": "全部正常运行",
+    "checking": "检查中..."
   }
 }
