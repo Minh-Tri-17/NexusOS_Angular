@@ -1,5 +1,5 @@
 @if (showHeader()) {
-  <div class="mb-4">
+  <div [class.mb-4]="showCards()" [class.mb-3]="!showCards()">
     <h2 class="h3 fw-bold text-dark mb-1">
       <ng-content select="[title-header]"></ng-content>
     </h2>
@@ -9,22 +9,23 @@
   </div>
 }
 
-<div class="row row-cols-1 row-cols-sm-2 row-cols-md-2 row-cols-xl-4 g-3 mb-4">
+@if (showCards()) {
+<div class="row row-cols-2 row-cols-xl-4 g-2 g-md-3 mb-4">
   <!-- Card 1: Total Countries -->
   <div class="col">
     <div class="metric-card-pastel card-pastel-purple">
-      <div class="flex-grow-1 min-w-0 me-2 d-flex flex-column justify-content-between">
-        <span class="metric-pastel-title d-block mb-1">TOTAL COUNTRIES</span>
-        <h3 class="metric-pastel-val mb-1">120</h3>
-        <div class="metric-pastel-sub text-truncate">
-          <i class="fa-solid fa-layer-group me-1 text-primary"></i>Data synchronization
-        </div>
-      </div>
-      <div class="d-flex flex-column justify-content-between align-items-end flex-shrink-0">
+      <div class="metric-pastel-top">
+        <span class="metric-pastel-title">TOTAL COUNTRIES</span>
         <span class="metric-tag-pill">100% Global</span>
-        <div class="metric-pastel-icon-floating">
+      </div>
+      <div class="metric-pastel-mid">
+        <h3 class="metric-pastel-val">120</h3>
+        <div class="metric-pastel-icon-floating" aria-hidden="true">
           <i class="fa-solid fa-earth-americas"></i>
         </div>
+      </div>
+      <div class="metric-pastel-sub">
+        <i class="fa-solid fa-layer-group me-1 text-primary" aria-hidden="true"></i>Data synchronization
       </div>
     </div>
   </div>
@@ -32,18 +33,18 @@
   <!-- Card 2: Active Countries -->
   <div class="col">
     <div class="metric-card-pastel card-pastel-amber">
-      <div class="flex-grow-1 min-w-0 me-2 d-flex flex-column justify-content-between">
-        <span class="metric-pastel-title d-block mb-1">ACTIVE</span>
-        <h3 class="metric-pastel-val mb-1">103</h3>
-        <div class="metric-pastel-sub text-truncate">
-          <i class="fa-solid fa-shield-halved me-1 text-success"></i>Operational compliance
-        </div>
-      </div>
-      <div class="d-flex flex-column justify-content-between align-items-end flex-shrink-0">
+      <div class="metric-pastel-top">
+        <span class="metric-pastel-title">ACTIVE</span>
         <span class="metric-tag-pill">85.8% Active</span>
-        <div class="metric-pastel-icon-floating">
+      </div>
+      <div class="metric-pastel-mid">
+        <h3 class="metric-pastel-val">103</h3>
+        <div class="metric-pastel-icon-floating" aria-hidden="true">
           <i class="fa-solid fa-circle-check"></i>
         </div>
+      </div>
+      <div class="metric-pastel-sub">
+        <i class="fa-solid fa-shield-halved me-1 text-success" aria-hidden="true"></i>Operational compliance
       </div>
     </div>
   </div>
@@ -51,18 +52,18 @@
   <!-- Card 3: High Priority -->
   <div class="col">
     <div class="metric-card-pastel card-pastel-indigo">
-      <div class="flex-grow-1 min-w-0 me-2 d-flex flex-column justify-content-between">
-        <span class="metric-pastel-title d-block mb-1">HIGH PRIORITY</span>
-        <h3 class="metric-pastel-val mb-1">60</h3>
-        <div class="metric-pastel-sub text-truncate">
-          <i class="fa-solid fa-fire me-1 text-danger"></i>Expansion priority
-        </div>
-      </div>
-      <div class="d-flex flex-column justify-content-between align-items-end flex-shrink-0">
+      <div class="metric-pastel-top">
+        <span class="metric-pastel-title">HIGH PRIORITY</span>
         <span class="metric-tag-pill">40.0% Priority</span>
-        <div class="metric-pastel-icon-floating">
+      </div>
+      <div class="metric-pastel-mid">
+        <h3 class="metric-pastel-val">60</h3>
+        <div class="metric-pastel-icon-floating" aria-hidden="true">
           <i class="fa-solid fa-star"></i>
         </div>
+      </div>
+      <div class="metric-pastel-sub">
+        <i class="fa-solid fa-fire me-1 text-danger" aria-hidden="true"></i>Expansion priority
       </div>
     </div>
   </div>
@@ -70,19 +71,20 @@
   <!-- Card 4: Regions & Continents -->
   <div class="col">
     <div class="metric-card-pastel card-pastel-mint">
-      <div class="flex-grow-1 min-w-0 me-2 d-flex flex-column justify-content-between">
-        <span class="metric-pastel-title d-block mb-1">REGIONS & CONTINENTS</span>
-        <h3 class="metric-pastel-val mb-1">4</h3>
-        <div class="metric-pastel-sub text-truncate">
-          <i class="fa-solid fa-compass me-1 text-warning"></i>Geographic distribution
-        </div>
-      </div>
-      <div class="d-flex flex-column justify-content-between align-items-end flex-shrink-0">
+      <div class="metric-pastel-top">
+        <span class="metric-pastel-title">REGIONS &amp; CONTINENTS</span>
         <span class="metric-tag-pill">4 Regions</span>
-        <div class="metric-pastel-icon-floating">
+      </div>
+      <div class="metric-pastel-mid">
+        <h3 class="metric-pastel-val">4</h3>
+        <div class="metric-pastel-icon-floating" aria-hidden="true">
           <i class="fa-solid fa-map-location-dot"></i>
         </div>
+      </div>
+      <div class="metric-pastel-sub">
+        <i class="fa-solid fa-compass me-1 text-warning" aria-hidden="true"></i>Geographic distribution
       </div>
     </div>
   </div>
 </div>
+}

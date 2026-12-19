@@ -7,7 +7,7 @@
   </ng-container>
 </app-summary>
 
-<div class="erp-card p-4 shadow-sm rounded-4">
+<div class="erp-card shadow-sm rounded-4">
   <app-toolbar
     [(searchText)]="searchText"
     (clearFilters)="handleClearFilter()"
@@ -260,7 +260,57 @@
   </app-toolbar>
 
   @if (isKanbanView()) {
-    <div class="pipeline-board-container">
+    <!-- Pipeline Stage Quick-Jump & Horizontal Scroll Controls -->
+    <div class="pipeline-nav-bar" role="region" aria-label="Pipeline stage navigation">
+      <div class="pipeline-stage-pills">
+        @for (col of pipelineColumns(); track col.stage) {
+          <button
+            type="button"
+            class="stage-jump-pill"
+            [class.active]="activeJumpStage() === col.config.key"
+            (click)="scrollToStage(col.config.key)"
+          >
+            <span class="column-dot" [class]="col.config.dotClass" aria-hidden="true"></span>
+            <span class="stage-jump-label">{{ col.config.label | translate }}</span>
+            <span class="stage-jump-count" [class]="col.config.cssClass">{{ col.totalCount }}</span>
+          </button>
+        }
+      </div>
+
+      <div class="pipeline-scroll-controls">
+        <button
+          type="button"
+          class="pipeline-scroll-btn"
+          aria-label="Scroll pipeline left"
+          title="Scroll left"
+          [disabled]="!canScrollLeft()"
+          (click)="scrollBoardBy(-320)"
+        >
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button
+          type="button"
+          class="pipeline-scroll-btn"
+          aria-label="Scroll pipeline right"
+          title="Scroll right"
+          [disabled]="!canScrollRight()"
+          (click)="scrollBoardBy(320)"
+        >
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div
+      class="pipeline-board-shell"
+      [class.has-scroll-left]="canScrollLeft()"
+      [class.has-scroll-right]="canScrollRight()"
+    >
+      <div
+        #kanbanBoard
+        class="pipeline-board-container"
+        (scroll)="updateBoardScrollState()"
+      >
       @for (col of pipelineColumns(); track col.stage) {
         <div
           class="pipeline-column"
@@ -352,7 +402,7 @@
                     </div>
                   </div>
 
-                  <div class="d-flex align-items-center gap-2.5 mb-2">
+                  <div class="d-flex align-items-center gap-2 mb-2">
                     <img
                       [src]="
                         candidate.photo ||
@@ -360,8 +410,12 @@
                           ? '/images/avatar-male.jpg'
                           : '/images/avatar-female.jpg')
                       "
-                      [alt]="candidate.candidateName"
+                      [alt]="candidate.candidateName || 'Candidate avatar'"
+                      width="40"
+                      height="40"
+                      loading="lazy"
                       class="candidate-avatar"
+                      (error)="handleAvatarError($event, candidate.gender)"
                     />
                     <div class="min-w-0">
                       <h4
@@ -408,19 +462,22 @@
             }
           </div>
 
-          <div class="column-footer">
-            <button
-              type="button"
-              class="btn-more-candidates"
-              [class]="col.config.textClass"
-              (click)="openStageCandidatesModal(stageCandidatesModalTpl, col.stage)"
-            >
-              <i class="fa-solid fa-plus me-1"></i>
-              <span>+ {{ col.moreCount }} {{ 'candidate.moreCandidates' | translate }}</span>
-            </button>
-          </div>
+          @if (col.moreCount > 0) {
+            <div class="column-footer">
+              <button
+                type="button"
+                class="btn-more-candidates"
+                [class]="col.config.textClass"
+                (click)="openStageCandidatesModal(stageCandidatesModalTpl, col.stage)"
+              >
+                <i class="fa-solid fa-plus me-1" aria-hidden="true"></i>
+                <span>{{ col.moreCount }} {{ 'candidate.moreCandidates' | translate }}</span>
+              </button>
+            </div>
+          }
         </div>
       }
+      </div>
     </div>
   } @else {
     <div id="recListView">
@@ -491,7 +548,7 @@
                     </div>
                     @if (filterIsDelete()) {
                       <span
-                        class="badge bg-danger-subtle text-danger border border-danger-subtle fs-xs rounded-pill px-2 py-0.5 mt-1"
+                        class="badge bg-danger-subtle text-danger border border-danger-subtle fs-xs rounded-pill px-2 py-1 mt-1"
                       >
                         <i class="fa-solid fa-trash-can me-1"></i>
                         {{ 'common.softDeleted' | translate }}

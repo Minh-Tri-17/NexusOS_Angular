@@ -7,7 +7,7 @@
   </ng-container>
 </app-summary>
 
-<div class="erp-card p-4 shadow-sm rounded-4">
+<div class="erp-card shadow-sm rounded-4">
   <app-toolbar
     [(searchText)]="searchText"
     (clearFilters)="handleClearFilter()"
@@ -169,7 +169,7 @@
                 </div>
                 @if (filterIsDelete()) {
                   <span
-                    class="badge bg-danger-subtle text-danger border border-danger-subtle fs-xs rounded-pill px-2 py-0.5 mt-1"
+                    class="badge bg-danger-subtle text-danger border border-danger-subtle fs-xs rounded-pill px-2 py-1 mt-1"
                   >
                     <i class="fa-solid fa-trash-can me-1"></i>
                     {{ 'common.softDeleted' | translate }}

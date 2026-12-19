@@ -6,9 +6,9 @@ import { showToast } from '../../shared/components/toast/toast.util';
 import { Result } from '../models/common.model';
 
 export const responseInterceptor: HttpInterceptorFn = (req, next) => {
-  const translateService = inject(TranslateService);
-
   if (req.url.includes('/i18n/') || req.url.endsWith('.json')) return next(req);
+
+  const translateService = inject(TranslateService);
 
   return next(req).pipe(
     tap((event) => {

@@ -1,10 +1,11 @@
+<a class="skip-to-content" href="#main-content">Skip to main content</a>
 <div class="app-wrapper">
   <app-sidebar></app-sidebar>
 
-  <main class="app-main">
+  <main class="app-main" id="main-content" tabindex="-1">
     <app-header></app-header>
 
-    <div class="page-container p-4">
+    <div class="page-container">
       <router-outlet></router-outlet>
     </div>
   </main>

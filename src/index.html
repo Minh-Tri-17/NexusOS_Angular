@@ -5,21 +5,42 @@
     <title>NexusOS - Angular</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="NexusOS Enterprise HR, Operations & Management Platform"
+    />
+    <meta name="theme-color" content="#f5f7fc" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
 
     <script>
       (function () {
         const savedTheme = localStorage.getItem('nexusOS-theme');
-        if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', savedTheme);
+        if (savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+          document.documentElement.style.colorScheme = 'dark';
+          const themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeMeta) themeMeta.setAttribute('content', '#121214');
+        } else {
+          document.documentElement.style.colorScheme = 'light';
+        }
 
         const savedCollapsed = localStorage.getItem('nexusOS-collapsed');
         if (savedCollapsed === 'true' && window.innerWidth >= 992)
           document.documentElement.classList.add('sidebar-collapsed');
         else if (window.innerWidth >= 992)
           document.documentElement.classList.remove('sidebar-collapsed');
+        const isLocalHost =
+          location.hostname === 'localhost' ||
+          location.hostname === '127.0.0.1' ||
+          location.hostname === '[::1]';
+        if (!isLocalHost) {
+          const insightsScript = document.createElement('script');
+          insightsScript.defer = true;
+          insightsScript.src = '/_vercel/insights/script.js';
+          document.head.appendChild(insightsScript);
+        }
       })();
     </script>
-    <script defer src="/_vercel/insights/script.js"></script>
   </head>
   <body>
     <app-root></app-root>

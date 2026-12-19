@@ -1,13 +1,17 @@
 import { DatePipe } from '@angular/common';
 import {
+  afterRenderEffect,
   Component,
   computed,
   effect,
+  ElementRef,
+  HostListener,
   inject,
   Injector,
   linkedSignal,
   signal,
   TemplateRef,
+  viewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -159,6 +163,11 @@ export class Candidate {
   readonly draggedCandidateId = signal<string | null>(null);
   readonly dragOverStage = signal<string | null>(null);
 
+  readonly kanbanBoardRef = viewChild<ElementRef<HTMLDivElement>>('kanbanBoard');
+  readonly canScrollLeft = signal(false);
+  readonly canScrollRight = signal(false);
+  readonly activeJumpStage = signal<string | null>(null);
+
   readonly detailCandidate = signal<CandidateModel | null>(null);
   readonly activeStageModalStage = signal<CandidateStage>(CandidateStage.Applied);
   readonly stageModalSearchText = signal('');
@@ -247,6 +256,11 @@ export class Candidate {
     this.loadComboboxData();
     effect(() => {
       this.loadListData();
+    });
+    afterRenderEffect(() => {
+      this.pipelineColumns();
+      this.isKanbanView();
+      this.updateBoardScrollState();
     });
   }
 
@@ -758,6 +772,48 @@ export class Candidate {
 
   handleViewAttachment(fileUrl: string) {
     this.fileApi.openInNewTab(fileUrl).catch(() => {});
+  }
+
+  handleAvatarError(event: Event, gender?: string | number | null) {
+    const img = event.target as HTMLImageElement | null;
+    if (!img || img.dataset['fallbackApplied']) return;
+    img.dataset['fallbackApplied'] = 'true';
+    img.src =
+      gender === Gender.Male ? '/images/avatar-male.jpg' : '/images/avatar-female.jpg';
+  }
+
+  @HostListener('window:resize')
+  handleWindowResize() {
+    this.updateBoardScrollState();
+  }
+
+  updateBoardScrollState() {
+    const board = this.kanbanBoardRef()?.nativeElement;
+    if (!board) {
+      this.canScrollLeft.set(false);
+      this.canScrollRight.set(false);
+      return;
+    }
+
+    const maxScrollLeft = board.scrollWidth - board.clientWidth;
+    this.canScrollLeft.set(board.scrollLeft > 8);
+    this.canScrollRight.set(maxScrollLeft - board.scrollLeft > 8);
+  }
+
+  scrollBoardBy(delta: number) {
+    const board = this.kanbanBoardRef()?.nativeElement;
+    if (!board) return;
+    board.scrollBy({ left: delta, behavior: 'smooth' });
+  }
+
+  scrollToStage(stageKey: string) {
+    const board = this.kanbanBoardRef()?.nativeElement;
+    if (!board) return;
+    const colEl = board.querySelector<HTMLElement>(`[data-stage="${stageKey}"]`);
+    if (!colEl) return;
+
+    this.activeJumpStage.set(stageKey);
+    colEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
   }
 
   //#endregion

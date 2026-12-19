@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, signal, ViewEncapsulation } from '@angular/core';
+import { Component, DestroyRef, HostListener, inject, signal, ViewEncapsulation } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { NgbCollapse } from '@ng-bootstrap/ng-bootstrap';
@@ -51,7 +51,15 @@ export class Sidebar {
       //* subscribe() đăng ký nhận giá trị từ Observable, thực hiện hành động khi có giá trị mới
       .subscribe((event) => {
         this.checkAndOpenSubmenu(event.urlAfterRedirects || event.url);
+        this.themeService.closeMobileSidebar();
       });
+  }
+
+  @HostListener('document:keydown.escape')
+  handleEscapeKey() {
+    if (this.themeService.isMobileOpen()) {
+      this.themeService.closeMobileSidebar();
+    }
   }
 
   toggleSubmenu(menu: string) {

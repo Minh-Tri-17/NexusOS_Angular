@@ -1,18 +1,23 @@
 <header class="app-topbar" [class.topbar-scrolled]="isScrolled()">
   <div class="d-flex align-items-center gap-3">
     <button
+      type="button"
       class="btn btn-sm btn-light"
       id="sidebarToggleBtn"
       title="Toggle Sidebar"
+      aria-label="Toggle Sidebar"
       (click)="handleToggleCollapsed()"
     >
-      <i class="fa-solid fa-bars"></i>
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
     </button>
     <div class="topbar-search-box d-none d-sm-block position-relative">
-      <i class="fa-solid fa-magnifying-glass"></i>
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
       <input
         #topbarSearchInput
-        type="text"
+        id="topbarSearchInput"
+        name="topbarSearch"
+        type="search"
+        [attr.aria-label]="'header.searchPlaceholder' | translate"
         placeholder="{{ 'header.searchPlaceholder' | translate }}"
         [value]="topbarSearchText()"
         (input)="topbarSearchText.set(topbarSearchInput.value)"
@@ -21,9 +26,10 @@
         <button
           type="button"
           class="btn btn-link position-absolute top-50 end-0 translate-middle-y py-0 px-3 text-muted"
+          aria-label="Clear search"
           (click)="handleClearTopbarSearch(topbarSearchInput)"
         >
-          <i class="fa-solid fa-xmark"></i>
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
       }
     </div>
@@ -34,12 +40,14 @@
       <app-languages></app-languages>
 
       <button
+        type="button"
         class="btn-icon-action"
         id="themeToggleBtn"
-        title="Switch to Dark Mode"
+        [title]="themeService.isDark() ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
+        [attr.aria-label]="themeService.isDark() ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
         (click)="handleToggleTheme()"
       >
-        <i class="fa-regular" [class]="themeService.isDark() ? 'fa-sun' : 'fa-moon'"></i>
+        <i class="fa-regular" [class]="themeService.isDark() ? 'fa-sun' : 'fa-moon'" aria-hidden="true"></i>
       </button>
 
       <div
@@ -50,15 +58,21 @@
         (openChange)="handleDropdownOpenChange($event)"
       >
         <button
+          type="button"
           class="btn-icon-action"
           id="notifBellBtn"
           ngbDropdownToggle
           aria-expanded="false"
+          [attr.aria-label]="
+            dropdownUnreadCount() > 0
+              ? 'Notifications, ' + dropdownUnreadCount() + ' unread'
+              : 'Notifications'
+          "
           title="Notifications"
         >
-          <i class="fa-regular fa-bell"></i>
+          <i class="fa-regular fa-bell" aria-hidden="true"></i>
           @if (dropdownUnreadCount() > 0) {
-            <span class="badge-dot">{{
+            <span class="badge-dot" aria-hidden="true">{{
               dropdownUnreadCount() > 99 ? '99+' : dropdownUnreadCount()
             }}</span>
           }
@@ -118,7 +132,9 @@
                         <span class="unread-dot"></span>
                       }
                     </div>
-                    <div class="notif-item-desc">{{ item.notificationBody || '—' }}</div>
+                    <div class="notif-item-desc">
+                      {{ formatNotificationPreview(item.notificationBody) }}
+                    </div>
                     <div class="notif-time">
                       <i class="fa-regular fa-clock me-1"></i
                       >{{ item.createdAt ? (item.createdAt | date: 'dd/MM/yyyy HH:mm') : '—' }}
@@ -145,20 +161,25 @@
     </div>
 
     <div class="dropdown" ngbDropdown>
-      <div class="user-profile-menu dropdown-toggle" ngbDropdownToggle aria-expanded="false">
+      <button
+        type="button"
+        class="user-profile-menu dropdown-toggle"
+        ngbDropdownToggle
+        aria-expanded="false"
+      >
         <div class="avatar-wrapper">
-          <img [src]="avatarUrl()" [alt]="displayName()" class="user-avatar-img" />
+          <img [src]="avatarUrl()" [alt]="displayName()" width="40" height="40" class="user-avatar-img" />
           <span class="avatar-status-online" title="Online"></span>
         </div>
-        <div class="user-info-text d-none d-md-block">
+        <div class="user-info-text d-none d-md-block text-start">
           <p class="user-name">{{ displayName() }}</p>
           <p class="user-role">{{ displayRole() }}</p>
         </div>
-        <i class="fa-solid fa-chevron-down dropdown-chevron ms-1 text-muted"></i>
-      </div>
+        <i class="fa-solid fa-chevron-down dropdown-chevron ms-1 text-muted" aria-hidden="true"></i>
+      </button>
       <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu" ngbDropdownMenu>
         <li class="dropdown-header-info">
-          <img [src]="avatarUrl()" [alt]="displayName()" class="header-avatar" />
+          <img [src]="avatarUrl()" [alt]="displayName()" width="38" height="38" class="header-avatar" />
           <div class="header-details">
             <div class="header-name">{{ displayName() }}</div>
             <div class="header-email">{{ currentUser()?.username || '' }}</div>
@@ -167,24 +188,28 @@
         <li><hr class="dropdown-divider" /></li>
         <li>
           <a class="dropdown-item" [routerLink]="['/settings']">
-            <span class="dropdown-icon-box"><i class="fa-regular fa-user"></i></span>
+            <span class="dropdown-icon-box"><i class="fa-regular fa-user" aria-hidden="true"></i></span>
             <span class="flex-grow-1">{{ 'header.profile' | translate }}</span>
           </a>
         </li>
         <li>
           <a class="dropdown-item" [routerLink]="['/settings']">
-            <span class="dropdown-icon-box"><i class="fa-solid fa-sliders"></i></span>
+            <span class="dropdown-icon-box"><i class="fa-solid fa-sliders" aria-hidden="true"></i></span>
             <span class="flex-grow-1">{{ 'header.preferences' | translate }}</span>
           </a>
         </li>
         <li><hr class="dropdown-divider" /></li>
         <li>
-          <a class="dropdown-item dropdown-item-danger text-danger" (click)="handleLogout()">
+          <button
+            type="button"
+            class="dropdown-item dropdown-item-danger text-danger"
+            (click)="handleLogout()"
+          >
             <span class="dropdown-icon-box danger"
-              ><i class="fa-solid fa-right-from-bracket"></i
+              ><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i
             ></span>
-            <span class="flex-grow-1">{{ 'header.logOut' | translate }}</span>
-          </a>
+            <span class="flex-grow-1 text-start">{{ 'header.logOut' | translate }}</span>
+          </button>
         </li>
       </ul>
     </div>
@@ -266,8 +291,11 @@
             ></i>
             <input
               #notifModalSearchEl
-              type="text"
-              placeholder="Tìm kiếm thông báo..."
+              id="notifModalSearchEl"
+              name="notifModalSearch"
+              type="search"
+              aria-label="Tìm kiếm thông báo"
+              placeholder="Tìm kiếm thông báo…"
               [value]="searchText()"
               (input)="handleInputChange(notifModalSearchEl.value)"
               (keyup.enter)="handleSearch(notifModalSearchEl.value)"
@@ -276,9 +304,10 @@
               <button
                 type="button"
                 class="btn btn-link position-absolute top-50 end-0 translate-middle-y py-0 px-2 text-muted"
+                aria-label="Clear notification search"
                 (click)="handleClearSearch(notifModalSearchEl)"
               >
-                <i class="fa-solid fa-xmark"></i>
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
               </button>
             }
           </div>
@@ -289,10 +318,10 @@
         class="d-flex align-items-center justify-content-between pt-3 pb-2 border-top border-light-subtle"
       >
         <div class="text-muted fs-xs d-inline-flex align-items-center gap-2 flex-wrap">
-          <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5">
+          <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1">
             <i class="fa-solid fa-circle-dot me-1 fs-xs"></i>{{ modalUnreadCount() }} chưa đọc
           </span>
-          <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-0.5">
+          <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-1">
             <i class="fa-solid fa-check me-1 fs-xs"></i>{{ modalReadCount() }} đã đọc
           </span>
         </div>
@@ -348,7 +377,7 @@
                     }}</span>
                     @if (!item.isRead) {
                       <span
-                        class="badge bg-indigo text-white fs-xs px-2 py-0.5 rounded-pill flex-shrink-0"
+                        class="badge bg-indigo text-white fs-xs px-2 py-1 rounded-pill flex-shrink-0"
                         >New</span
                       >
                     }
@@ -381,7 +410,7 @@
                   </div>
                 </div>
                 <p class="text-secondary fs-xs mb-0 leading-relaxed text-truncate">
-                  {{ item.notificationBody || '—' }}
+                  {{ formatNotificationPreview(item.notificationBody) }}
                 </p>
               </div>
             </div>

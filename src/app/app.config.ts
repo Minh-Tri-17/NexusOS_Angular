@@ -1,7 +1,7 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
 
-import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common/http';
+import { HttpBackend, HttpClient, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideTranslateService, TranslateLoader, TranslationObject } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { routes } from './app.routes';
@@ -10,7 +10,11 @@ import { responseInterceptor } from './core/interceptors/response-interceptor';
 import { requestInterceptor } from './core/interceptors/request-interceptor';
 
 export class AppTranslationLoader implements TranslateLoader {
-  constructor(private readonly http: HttpClient) {}
+  private readonly http: HttpClient;
+
+  constructor(httpBackend: HttpBackend) {
+    this.http = new HttpClient(httpBackend);
+  }
 
   getTranslation(lang: string): Observable<TranslationObject> {
     return this.http.get<TranslationObject>(`./i18n/${lang}.json`);
@@ -27,7 +31,7 @@ export const appConfig: ApplicationConfig = {
       loader: {
         provide: TranslateLoader,
         useClass: AppTranslationLoader,
-        deps: [HttpClient],
+        deps: [HttpBackend],
       },
     }),
   ],

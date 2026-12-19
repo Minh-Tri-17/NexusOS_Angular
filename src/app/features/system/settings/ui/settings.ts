@@ -138,6 +138,9 @@ export class Settings {
   readonly currentPassword = signal('');
   readonly newPassword = signal('');
   readonly confirmPassword = signal('');
+  readonly showCurrentPassword = signal(false);
+  readonly showNewPassword = signal(false);
+  readonly showConfirmPassword = signal(false);
 
   // Tab 3: Notifications
   readonly emailNotifications = signal(false);

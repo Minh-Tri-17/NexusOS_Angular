@@ -1,17 +1,20 @@
 <div
-  class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3 pb-3 filter-toolbar-border"
+  class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-3 filter-toolbar-border"
 >
-  <div class="d-flex flex-wrap align-items-center gap-2">
-    <div class="position-relative" style="min-width: 240px">
+  <div class="d-flex flex-wrap align-items-center gap-2 flex-grow-1 flex-lg-grow-0">
+    <div class="position-relative flex-grow-1 flex-sm-grow-0" style="min-width: 200px">
       <i
         class="fa-solid fa-magnifying-glass position-absolute top-50 start-0 translate-middle-y ms-3 filter-search-icon"
         (click)="handleSearch(searchInput.value)"
       ></i>
       <input
         #searchInput
-        type="text"
+        id="toolbarSearchInput"
+        name="toolbarSearch"
+        type="search"
         class="form-control form-control-sm ps-5 pe-4 rounded-3 filter-input"
-        placeholder=" {{ 'common.searchNameCode' | translate }}"
+        [attr.aria-label]="'common.searchNameCode' | translate"
+        [placeholder]="'common.searchNameCode' | translate"
         [value]="searchText()"
         (input)="handleInputChange(searchInput.value)"
         (keyup.enter)="handleSearch(searchInput.value)"
@@ -20,9 +23,10 @@
         <button
           type="button"
           class="btn btn-link position-absolute top-50 end-0 translate-middle-y py-0 px-2 text-muted"
+          aria-label="Clear search"
           (click)="handleClear(searchInput)"
         >
-          <i class="fa-solid fa-xmark"></i>
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
       }
     </div>
@@ -68,20 +72,28 @@
 
   @if (filterIsDelete()) {
     <span class="filter-chip chip-is-delete">
-      <i class="fa-solid fa-trash-arrow-up chip-icon text-danger"></i>
+      <i class="fa-solid fa-trash-arrow-up chip-icon text-danger" aria-hidden="true"></i>
       {{ 'common.filter' | translate }}:
       <strong class="text-danger">{{ 'common.showDeleted' | translate }}</strong>
-      <i class="fa-solid fa-xmark chip-remove-btn" (click)="filterIsDelete.set(false)"></i>
+      <button
+        type="button"
+        class="btn btn-link p-0 border-0 chip-remove-btn"
+        aria-label="Remove show deleted filter"
+        (click)="filterIsDelete.set(false)"
+      >
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
     </span>
   }
 
   <ng-content select="[active-filters]"></ng-content>
 
   <button
+    type="button"
     class="btn btn-link text-muted p-0 border-0 btn-clear-all-chips ms-auto"
     (click)="handleClearFilters()"
   >
-    <i class="fa-solid fa-trash-can me-1"></i> {{ 'common.clearAll' | translate }}
+    <i class="fa-solid fa-trash-can me-1" aria-hidden="true"></i> {{ 'common.clearAll' | translate }}
   </button>
 </div>
 

@@ -97,7 +97,7 @@
               <i class="fa-solid fa-gears"></i>
             </div>
             <div>
-              <h5 class="fw-bold text-dark mb-0">System Control Center</h5>
+              <h3 class="h5 fw-bold text-dark mb-0">System Control Center</h3>
               <p class="text-muted small mb-0">
                 Manage system-wide settings and critical operations
               </p>
@@ -105,7 +105,7 @@
           </div>
           <button
             type="button"
-            class="btn btn-sm btn-pastel-indigo text-nowrap flex-shrink-0 px-3.5 py-1.5 rounded-3 shadow-xs font-semibold d-inline-flex align-items-center gap-1.5 align-self-start align-self-md-center"
+            class="btn btn-sm btn-pastel-indigo text-nowrap flex-shrink-0 px-3 py-1 rounded-3 shadow-xs font-semibold d-inline-flex align-items-center gap-2 align-self-start align-self-md-center"
             [disabled]="!canUpdate() || isSavingGeneral() || isLoadingSettings()"
             (click)="handleSaveGeneral()"
           >
@@ -123,17 +123,20 @@
           <!-- Maintenance Mode -->
           <div class="col-sm-6 col-xl-3">
             <div class="toggle-card-item d-flex align-items-center justify-content-between gap-2">
-              <div class="d-flex align-items-center gap-3 min-w-0">
+              <div class="d-flex align-items-center gap-2 min-w-0">
                 <div class="timeline-icon-box timeline-icon-orange flex-shrink-0">
-                  <i class="fa-solid fa-wrench"></i>
+                  <i class="fa-solid fa-wrench" aria-hidden="true"></i>
                 </div>
-                <div class="min-w-0">
+                <label for="switchMaintenanceMode" class="min-w-0 cursor-pointer mb-0">
                   <div class="fw-bold text-dark style-sm text-truncate">Maintenance Mode</div>
                   <div class="text-muted extra-small text-truncate">Disable user access</div>
-                </div>
+                </label>
               </div>
               <div class="form-check form-switch m-0 flex-shrink-0">
                 <input
+                  id="switchMaintenanceMode"
+                  name="maintenanceMode"
+                  aria-label="Maintenance Mode"
                   class="form-check-input"
                   type="checkbox"
                   role="switch"
@@ -148,17 +151,20 @@
           <!-- Self-Service Portal -->
           <div class="col-sm-6 col-xl-3">
             <div class="toggle-card-item d-flex align-items-center justify-content-between gap-2">
-              <div class="d-flex align-items-center gap-3 min-w-0">
+              <div class="d-flex align-items-center gap-2 min-w-0">
                 <div class="timeline-icon-box timeline-icon-green flex-shrink-0">
-                  <i class="fa-solid fa-user-check"></i>
+                  <i class="fa-solid fa-user-check" aria-hidden="true"></i>
                 </div>
-                <div class="min-w-0">
+                <label for="switchSelfServicePortal" class="min-w-0 cursor-pointer mb-0">
                   <div class="fw-bold text-dark style-sm text-truncate">Self-Service Portal</div>
                   <div class="text-muted extra-small text-truncate">Allow employee access</div>
-                </div>
+                </label>
               </div>
               <div class="form-check form-switch m-0 flex-shrink-0">
                 <input
+                  id="switchSelfServicePortal"
+                  name="selfServicePortal"
+                  aria-label="Self-Service Portal"
                   class="form-check-input"
                   type="checkbox"
                   role="switch"
@@ -173,17 +179,20 @@
           <!-- Payroll Lock -->
           <div class="col-sm-6 col-xl-3">
             <div class="toggle-card-item d-flex align-items-center justify-content-between gap-2">
-              <div class="d-flex align-items-center gap-3 min-w-0">
+              <div class="d-flex align-items-center gap-2 min-w-0">
                 <div class="timeline-icon-box timeline-icon-purple flex-shrink-0">
-                  <i class="fa-solid fa-lock"></i>
+                  <i class="fa-solid fa-lock" aria-hidden="true"></i>
                 </div>
-                <div class="min-w-0">
+                <label for="switchPayrollLock" class="min-w-0 cursor-pointer mb-0">
                   <div class="fw-bold text-dark style-sm text-truncate">Payroll Lock</div>
                   <div class="text-muted extra-small text-truncate">Prevent payroll edits</div>
-                </div>
+                </label>
               </div>
               <div class="form-check form-switch m-0 flex-shrink-0">
                 <input
+                  id="switchPayrollLock"
+                  name="payrollLock"
+                  aria-label="Payroll Lock"
                   class="form-check-input"
                   type="checkbox"
                   role="switch"
@@ -198,17 +207,20 @@
           <!-- Auto Backups -->
           <div class="col-sm-6 col-xl-3">
             <div class="toggle-card-item d-flex align-items-center justify-content-between gap-2">
-              <div class="d-flex align-items-center gap-3 min-w-0">
+              <div class="d-flex align-items-center gap-2 min-w-0">
                 <div class="timeline-icon-box timeline-icon-blue flex-shrink-0">
-                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                  <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
                 </div>
-                <div class="min-w-0">
+                <label for="switchAutoBackups" class="min-w-0 cursor-pointer mb-0">
                   <div class="fw-bold text-dark style-sm text-truncate">Auto Backups</div>
                   <div class="text-muted extra-small text-truncate">Auto daily snapshots</div>
-                </div>
+                </label>
               </div>
               <div class="form-check form-switch m-0 flex-shrink-0">
                 <input
+                  id="switchAutoBackups"
+                  name="autoBackups"
+                  aria-label="Auto Backups"
                   class="form-check-input"
                   type="checkbox"
                   role="switch"
@@ -225,19 +237,21 @@
         <div class="p-3 rounded-3 border bg-white shadow-xs">
           <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
             <div class="d-flex align-items-center gap-2">
-              <i class="fa-solid fa-sliders text-primary"></i>
-              <h6 class="fw-bold text-dark mb-0 style-sm">System Display Options</h6>
+              <i class="fa-solid fa-sliders text-primary" aria-hidden="true"></i>
+              <h4 class="h6 fw-bold text-dark mb-0 style-sm">System Display Options</h4>
             </div>
           </div>
 
           <div class="row g-3">
             <div class="col-md-6">
-              <label class="form-label custom-form-label">Date Display Format</label>
+              <label for="selectDateFormat" class="form-label custom-form-label">Date Display Format</label>
               <div class="input-group custom-input-group">
                 <span class="input-group-text">
-                  <i class="fa-regular fa-calendar-days text-primary"></i>
+                  <i class="fa-regular fa-calendar-days text-primary" aria-hidden="true"></i>
                 </span>
                 <select
+                  id="selectDateFormat"
+                  name="dateFormat"
                   class="form-select custom-form-select"
                   [disabled]="!canUpdate() || isLoadingSettings()"
                   [ngModel]="dateFormat()"
@@ -250,12 +264,14 @@
               </div>
             </div>
             <div class="col-md-6">
-              <label class="form-label custom-form-label">Standard Work Week</label>
+              <label for="selectWorkWeek" class="form-label custom-form-label">Standard Work Week</label>
               <div class="input-group custom-input-group">
                 <span class="input-group-text">
-                  <i class="fa-solid fa-business-time text-indigo"></i>
+                  <i class="fa-solid fa-business-time text-indigo" aria-hidden="true"></i>
                 </span>
                 <select
+                  id="selectWorkWeek"
+                  name="workWeek"
                   class="form-select custom-form-select"
                   [disabled]="!canUpdate() || isLoadingSettings()"
                   [ngModel]="workWeek()"
@@ -278,22 +294,19 @@
       </div>
 
       <div class="row g-4">
-        <!-- Organization Profile Card (Left col-lg-7) -->
-        <div class="col-lg-7">
-          <div class="erp-card p-4 shadow-sm h-100 d-flex flex-column justify-content-between">
+        <!-- Organization Profile Card (Left col-lg-6) -->
+        <div class="col-lg-6">
+          <div class="erp-card shadow-sm h-100 d-flex flex-column justify-content-between">
             <div>
-              <div class="d-flex align-items-center justify-content-between mb-4 border-bottom pb-3">
+              <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4 border-bottom pb-3">
                 <div class="d-flex align-items-center gap-3">
                   <div class="timeline-icon-box timeline-icon-blue">
-                    <i class="fa-solid fa-building"></i>
+                    <i class="fa-solid fa-building" aria-hidden="true"></i>
                   </div>
                   <div>
-                    <h5 class="fw-bold text-dark mb-0">Organization Profile</h5>
+                    <h3 class="h5 fw-bold text-dark mb-0">Organization Profile</h3>
                   </div>
                 </div>
-                <span class="badge-soft badge-blue">
-                  <i class="fa-solid fa-building me-1"></i> Organization Profile
-                </span>
               </div>
 
               <!-- Company Branding & Logo Banner Box -->
@@ -327,7 +340,7 @@
                 <div class="d-flex align-items-center gap-2 ms-auto">
                   <button
                     type="button"
-                    class="btn btn-sm btn-pastel-indigo px-3 py-1.5 rounded-3 extra-small font-semibold d-inline-flex align-items-center gap-1.5"
+                    class="btn btn-sm btn-pastel-indigo px-3 py-1 rounded-3 extra-small font-semibold d-inline-flex align-items-center gap-2"
                     [disabled]="!canUpdate() || isUploadingLogo()"
                     (click)="triggerLogoUpload()"
                   >
@@ -344,12 +357,13 @@
                   </button>
                   <button
                     type="button"
-                    class="btn btn-sm btn-pastel-slate px-2.5 py-1.5 rounded-3 extra-small"
+                    class="btn btn-sm btn-pastel-slate px-2 py-1 rounded-3 extra-small"
                     title="Remove Logo"
+                    aria-label="Remove Logo"
                     [disabled]="!canUpdate() || isUploadingLogo() || !orgLogoUrl()"
                     (click)="handleRemoveLogo()"
                   >
-                    <i class="fa-solid fa-trash-can text-muted"></i>
+                    <i class="fa-solid fa-trash-can text-muted" aria-hidden="true"></i>
                   </button>
                 </div>
               </div>
@@ -357,14 +371,16 @@
               <!-- Organization Profile Form -->
               <div class="row g-3">
                 <div class="col-md-6">
-                  <label class="form-label custom-form-label">
+                  <label for="orgNameInput" class="form-label custom-form-label">
                     Organization Name <span class="text-danger fw-bold">*</span>
                   </label>
                   <div class="input-group custom-input-group">
                     <span class="input-group-text">
-                      <i class="fa-solid fa-building text-primary"></i>
+                      <i class="fa-solid fa-building text-primary" aria-hidden="true"></i>
                     </span>
                     <input
+                      id="orgNameInput"
+                      name="orgName"
                       type="text"
                       class="form-control custom-form-control"
                       [disabled]="!canUpdate() || isLoadingSettings()"
@@ -374,13 +390,15 @@
                   </div>
                 </div>
 
-                <div class="col-md-6">
-                  <label class="form-label custom-form-label">Industry Sector</label>
+                <div class="col-12">
+                  <label for="industrySectorInput" class="form-label custom-form-label">Industry Sector</label>
                   <div class="input-group custom-input-group">
                     <span class="input-group-text">
-                      <i class="fa-solid fa-industry text-purple"></i>
+                      <i class="fa-solid fa-industry text-purple" aria-hidden="true"></i>
                     </span>
                     <input
+                      id="industrySectorInput"
+                      name="industrySector"
                       type="text"
                       class="form-control custom-form-control"
                       [disabled]="!canUpdate() || isLoadingSettings()"
@@ -391,12 +409,14 @@
                 </div>
 
                 <div class="col-md-6">
-                  <label class="form-label custom-form-label">Company Size</label>
+                  <label for="companySizeSelect" class="form-label custom-form-label">Company Size</label>
                   <div class="input-group custom-input-group">
                     <span class="input-group-text">
-                      <i class="fa-solid fa-users text-indigo"></i>
+                      <i class="fa-solid fa-users text-indigo" aria-hidden="true"></i>
                     </span>
                     <select
+                      id="companySizeSelect"
+                      name="companySize"
                       class="form-select custom-form-select"
                       [disabled]="!canUpdate() || isLoadingSettings()"
                       [ngModel]="companySize()"
@@ -409,13 +429,15 @@
                   </div>
                 </div>
 
-                <div class="col-md-6">
-                  <label class="form-label custom-form-label">Timezone</label>
+                <div class="col-12">
+                  <label for="timezoneSelect" class="form-label custom-form-label">Timezone</label>
                   <div class="input-group custom-input-group">
                     <span class="input-group-text">
-                      <i class="fa-solid fa-globe text-amber"></i>
+                      <i class="fa-solid fa-globe text-amber" aria-hidden="true"></i>
                     </span>
                     <select
+                      id="timezoneSelect"
+                      name="timezone"
                       class="form-select custom-form-select"
                       [disabled]="!canUpdate() || isLoadingSettings()"
                       [ngModel]="timezone()"
@@ -434,13 +456,15 @@
                   </div>
                 </div>
 
-                <div class="col-md-6">
-                  <label class="form-label custom-form-label">Base Currency</label>
+                <div class="col-12">
+                  <label for="baseCurrencySelect" class="form-label custom-form-label">Base Currency</label>
                   <div class="input-group custom-input-group">
                     <span class="input-group-text">
-                      <i class="fa-solid fa-money-bill-wave text-success"></i>
+                      <i class="fa-solid fa-money-bill-wave text-success" aria-hidden="true"></i>
                     </span>
                     <select
+                      id="baseCurrencySelect"
+                      name="baseCurrency"
                       class="form-select custom-form-select"
                       [disabled]="!canUpdate() || isLoadingSettings()"
                       [ngModel]="baseCurrency()"
@@ -454,12 +478,14 @@
                 </div>
 
                 <div class="col-md-6">
-                  <label class="form-label custom-form-label">Default Language</label>
+                  <label for="defaultLanguageSelect" class="form-label custom-form-label">Default Language</label>
                   <div class="input-group custom-input-group">
                     <span class="input-group-text">
-                      <i class="fa-solid fa-language text-info"></i>
+                      <i class="fa-solid fa-language text-info" aria-hidden="true"></i>
                     </span>
                     <select
+                      id="defaultLanguageSelect"
+                      name="defaultLanguage"
                       class="form-select custom-form-select"
                       [disabled]="!canUpdate() || isLoadingSettings()"
                       [ngModel]="defaultLanguage()"
@@ -474,7 +500,7 @@
             </div>
 
             <div
-              class="pt-3 border-top mt-4 d-flex align-items-center justify-content-between text-muted extra-small"
+              class="pt-3 border-top mt-4 d-flex align-items-center justify-content-between flex-wrap gap-2 text-muted extra-small"
             >
               <span>
                 <i class="fa-solid fa-shield-halved text-success me-1"></i> HQ Reg ID:
@@ -482,7 +508,7 @@
               </span>
               <button
                 type="button"
-                class="btn btn-sm btn-pastel-orange px-3.5 py-2 rounded-3 shadow-xs font-semibold d-inline-flex align-items-center gap-1.5"
+                class="btn btn-sm btn-pastel-orange px-3 py-2 rounded-3 shadow-xs font-semibold d-inline-flex align-items-center gap-2"
                 [disabled]="!canUpdate() || isSavingOrg() || isLoadingSettings()"
                 (click)="handleSaveOrganization()"
               >
@@ -501,11 +527,11 @@
           </div>
         </div>
 
-        <!-- Admin Profile Card (Right col-lg-5) -->
-        <div class="col-lg-5">
-          <div class="erp-card p-4 shadow-sm h-100 d-flex flex-column justify-content-between">
+        <!-- Admin Profile Card (Right col-lg-6) -->
+        <div class="col-lg-6">
+          <div class="erp-card shadow-sm h-100 d-flex flex-column justify-content-between">
             <div>
-              <div class="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom">
+              <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4 pb-3 border-bottom">
                 <div class="d-flex align-items-center gap-3">
                   <div class="position-relative">
                     <img
@@ -535,16 +561,18 @@
                 </span>
               </div>
 
-              <div class="row g-2.5">
-                <div class="col-md-6 mb-2">
-                  <label class="form-label custom-form-label">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="adminFullNameInput" class="form-label custom-form-label">
                     Full Name <span class="text-danger fw-bold">*</span>
                   </label>
                   <div class="input-group custom-input-group">
                     <span class="input-group-text">
-                      <i class="fa-regular fa-user text-primary"></i>
+                      <i class="fa-regular fa-user text-primary" aria-hidden="true"></i>
                     </span>
                     <input
+                      id="adminFullNameInput"
+                      name="adminFullName"
                       type="text"
                       class="form-control custom-form-control"
                       [disabled]="!canUpdateAdminProfile() || isLoadingAdminProfile()"
@@ -554,13 +582,15 @@
                   </div>
                 </div>
 
-                <div class="col-md-6 mb-2">
-                  <label class="form-label custom-form-label">Employee ID</label>
+                <div class="col-md-6">
+                  <label for="adminEmployeeIdInput" class="form-label custom-form-label">Employee ID</label>
                   <div class="input-group custom-input-group">
                     <span class="input-group-text">
-                      <i class="fa-solid fa-id-badge text-info"></i>
+                      <i class="fa-solid fa-id-badge text-info" aria-hidden="true"></i>
                     </span>
                     <input
+                      id="adminEmployeeIdInput"
+                      name="adminEmployeeId"
                       type="text"
                       class="form-control custom-form-control font-monospace"
                       readonly
@@ -569,16 +599,19 @@
                   </div>
                 </div>
 
-                <div class="col-md-6 mb-2">
-                  <label class="form-label custom-form-label">
+                <div class="col-12">
+                  <label for="adminEmailInput" class="form-label custom-form-label">
                     Email Address <span class="text-danger fw-bold">*</span>
                   </label>
                   <div class="input-group custom-input-group">
                     <span class="input-group-text">
-                      <i class="fa-regular fa-envelope text-primary"></i>
+                      <i class="fa-regular fa-envelope text-primary" aria-hidden="true"></i>
                     </span>
                     <input
+                      id="adminEmailInput"
+                      name="adminEmail"
                       type="email"
+                      spellcheck="false"
                       class="form-control custom-form-control font-monospace"
                       [disabled]="!canUpdateAdminProfile() || isLoadingAdminProfile()"
                       [ngModel]="adminEmail()"
@@ -587,13 +620,15 @@
                   </div>
                 </div>
 
-                <div class="col-md-6 mb-2">
-                  <label class="form-label custom-form-label">Phone Number</label>
+                <div class="col-md-6">
+                  <label for="adminPhoneInput" class="form-label custom-form-label">Phone Number</label>
                   <div class="input-group custom-input-group">
                     <span class="input-group-text">
-                      <i class="fa-solid fa-phone text-success"></i>
+                      <i class="fa-solid fa-phone text-success" aria-hidden="true"></i>
                     </span>
                     <input
+                      id="adminPhoneInput"
+                      name="adminPhone"
                       type="tel"
                       class="form-control custom-form-control"
                       [disabled]="!canUpdateAdminProfile() || isLoadingAdminProfile()"
@@ -603,13 +638,15 @@
                   </div>
                 </div>
 
-                <div class="col-md-6 mb-2">
-                  <label class="form-label custom-form-label">Department</label>
+                <div class="col-md-6">
+                  <label for="adminDepartmentInput" class="form-label custom-form-label">Department</label>
                   <div class="input-group custom-input-group">
                     <span class="input-group-text">
-                      <i class="fa-solid fa-sitemap text-purple"></i>
+                      <i class="fa-solid fa-sitemap text-purple" aria-hidden="true"></i>
                     </span>
                     <input
+                      id="adminDepartmentInput"
+                      name="adminDepartment"
                       type="text"
                       class="form-control custom-form-control"
                       readonly
@@ -618,13 +655,15 @@
                   </div>
                 </div>
 
-                <div class="col-md-6 mb-2">
-                  <label class="form-label custom-form-label">Job Title</label>
+                <div class="col-md-6">
+                  <label for="adminJobTitleInput" class="form-label custom-form-label">Job Title</label>
                   <div class="input-group custom-input-group">
                     <span class="input-group-text">
-                      <i class="fa-solid fa-briefcase text-warning"></i>
+                      <i class="fa-solid fa-briefcase text-warning" aria-hidden="true"></i>
                     </span>
                     <input
+                      id="adminJobTitleInput"
+                      name="adminJobTitle"
                       type="text"
                       class="form-control custom-form-control"
                       readonly
@@ -633,13 +672,15 @@
                   </div>
                 </div>
 
-                <div class="col-md-6 mb-2">
-                  <label class="form-label custom-form-label">Office Location</label>
+                <div class="col-12">
+                  <label for="adminOfficeLocationInput" class="form-label custom-form-label">Office Location</label>
                   <div class="input-group custom-input-group">
                     <span class="input-group-text">
-                      <i class="fa-solid fa-location-dot text-danger"></i>
+                      <i class="fa-solid fa-location-dot text-danger" aria-hidden="true"></i>
                     </span>
                     <input
+                      id="adminOfficeLocationInput"
+                      name="adminOfficeLocation"
                       type="text"
                       class="form-control custom-form-control"
                       readonly
@@ -648,13 +689,15 @@
                   </div>
                 </div>
 
-                <div class="col-md-6 mb-2">
-                  <label class="form-label custom-form-label">Employment Type</label>
+                <div class="col-md-6">
+                  <label for="adminEmploymentTypeInput" class="form-label custom-form-label">Employment Type</label>
                   <div class="input-group custom-input-group">
                     <span class="input-group-text">
-                      <i class="fa-solid fa-user-clock text-indigo"></i>
+                      <i class="fa-solid fa-user-clock text-indigo" aria-hidden="true"></i>
                     </span>
                     <input
+                      id="adminEmploymentTypeInput"
+                      name="adminEmploymentType"
                       type="text"
                       class="form-control custom-form-control"
                       readonly
@@ -666,7 +709,7 @@
             </div>
 
             <div
-              class="pt-3 border-top mt-3 d-flex align-items-center justify-content-between text-muted extra-small"
+              class="pt-3 border-top mt-4 d-flex align-items-center justify-content-between flex-wrap gap-2 text-muted extra-small"
             >
               <span>
                 <i class="fa-solid fa-user-shield text-purple me-1"></i> Account Security:
@@ -674,7 +717,7 @@
               </span>
               <button
                 type="button"
-                class="btn btn-sm btn-pastel-orange px-3.5 py-2 rounded-3 shadow-xs font-semibold d-inline-flex align-items-center gap-1.5"
+                class="btn btn-sm btn-pastel-orange px-3 py-2 rounded-3 shadow-xs font-semibold d-inline-flex align-items-center gap-2"
                 [disabled]="!canUpdateAdminProfile() || isSavingAdminProfile() || isLoadingAdminProfile()"
                 (click)="handleSaveAdminProfile()"
               >
@@ -702,7 +745,7 @@
       <div class="row g-4 mb-4">
         <!-- Security Policies (col-lg-6) -->
         <div class="col-lg-6">
-          <div class="erp-card p-4 shadow-sm h-100 d-flex flex-column justify-content-between">
+          <div class="erp-card shadow-sm h-100 d-flex flex-column justify-content-between">
             <div>
               <div class="d-flex align-items-center justify-content-between mb-4 border-bottom pb-3">
                 <h5 class="fw-bold text-dark mb-0">
@@ -725,6 +768,9 @@
                   </div>
                   <div class="form-check form-switch m-0">
                     <input
+                      id="switchRequire2FA"
+                      name="require2FA"
+                      aria-label="Multi-Factor Auth (2FA)"
                       class="form-check-input"
                       type="checkbox"
                       role="switch"
@@ -739,7 +785,7 @@
                 <div class="setting-item-row d-flex align-items-center justify-content-between">
                   <div class="d-flex align-items-center gap-3">
                     <div class="timeline-icon-box timeline-icon-blue">
-                      <i class="fa-solid fa-hourglass-half"></i>
+                      <i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>
                     </div>
                     <div>
                       <div class="fw-bold text-dark style-sm">Session Timeout</div>
@@ -748,6 +794,9 @@
                   </div>
                   <div style="width: 130px">
                     <select
+                      id="selectSessionTimeout"
+                      name="sessionTimeout"
+                      aria-label="Session Timeout"
                       class="form-select form-select-sm"
                       [disabled]="!canUpdate() || isLoadingSettings()"
                       [ngModel]="sessionTimeout()"
@@ -779,14 +828,14 @@
             </div>
 
             <div
-              class="pt-3 border-top mt-4 d-flex align-items-center justify-content-between text-muted extra-small"
+              class="pt-3 border-top mt-4 d-flex align-items-center justify-content-between flex-wrap gap-2 text-muted extra-small"
             >
               <span>
                 <i class="fa-solid fa-shield-check text-success me-1"></i> Organization-wide access policy
               </span>
               <button
                 type="button"
-                class="btn btn-sm btn-pastel-indigo px-3.5 py-2 rounded-3 shadow-xs font-semibold d-inline-flex align-items-center gap-1.5"
+                class="btn btn-sm btn-pastel-indigo px-3 py-2 rounded-3 shadow-xs font-semibold d-inline-flex align-items-center gap-2"
                 [disabled]="!canUpdate() || isSavingSecurity() || isLoadingSettings()"
                 (click)="handleSaveSecurity()"
               >
@@ -807,7 +856,7 @@
 
         <!-- Password Change & Compliance (col-lg-6) -->
         <div class="col-lg-6">
-          <div class="erp-card p-4 shadow-sm h-100 d-flex flex-column justify-content-between">
+          <div class="erp-card shadow-sm h-100 d-flex flex-column justify-content-between">
             <div>
               <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3">
                 <h5 class="fw-bold text-dark mb-0 style-sm">
@@ -820,54 +869,87 @@
 
               <div class="row g-3">
                 <div class="col-12">
-                  <label class="form-label custom-form-label">
+                  <label for="currentPasswordInput" class="form-label custom-form-label">
                     Current Password <span class="text-danger fw-bold">*</span>
                   </label>
                   <div class="input-group custom-input-group">
                     <span class="input-group-text">
-                      <i class="fa-solid fa-lock text-muted"></i>
+                      <i class="fa-solid fa-lock text-muted" aria-hidden="true"></i>
                     </span>
                     <input
-                      type="password"
+                      id="currentPasswordInput"
+                      name="currentPassword"
+                      autocomplete="current-password"
+                      [type]="showCurrentPassword() ? 'text' : 'password'"
                       class="form-control custom-form-control"
                       placeholder="Enter current password"
                       [ngModel]="currentPassword()"
                       (ngModelChange)="currentPassword.set($event)"
                     />
+                    <button
+                      type="button"
+                      class="btn-pwd-toggle"
+                      [attr.aria-label]="showCurrentPassword() ? 'Hide current password' : 'Show current password'"
+                      (click)="showCurrentPassword.update((v) => !v)"
+                    >
+                      <i class="fa-regular" [class]="showCurrentPassword() ? 'fa-eye-slash' : 'fa-eye'" aria-hidden="true"></i>
+                    </button>
                   </div>
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label custom-form-label">
+                  <label for="newPasswordInput" class="form-label custom-form-label">
                     New Password <span class="text-danger fw-bold">*</span>
                   </label>
                   <div class="input-group custom-input-group">
                     <span class="input-group-text">
-                      <i class="fa-solid fa-key text-primary"></i>
+                      <i class="fa-solid fa-key text-primary" aria-hidden="true"></i>
                     </span>
                     <input
-                      type="password"
+                      id="newPasswordInput"
+                      name="newPassword"
+                      autocomplete="new-password"
+                      [type]="showNewPassword() ? 'text' : 'password'"
                       class="form-control custom-form-control"
                       placeholder="Enter new password"
                       [ngModel]="newPassword()"
                       (ngModelChange)="newPassword.set($event)"
                     />
+                    <button
+                      type="button"
+                      class="btn-pwd-toggle"
+                      [attr.aria-label]="showNewPassword() ? 'Hide new password' : 'Show new password'"
+                      (click)="showNewPassword.update((v) => !v)"
+                    >
+                      <i class="fa-regular" [class]="showNewPassword() ? 'fa-eye-slash' : 'fa-eye'" aria-hidden="true"></i>
+                    </button>
                   </div>
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label custom-form-label">
+                  <label for="confirmPasswordInput" class="form-label custom-form-label">
                     Confirm New Password <span class="text-danger fw-bold">*</span>
                   </label>
                   <div class="input-group custom-input-group">
                     <span class="input-group-text">
-                      <i class="fa-solid fa-shield-halved text-success"></i>
+                      <i class="fa-solid fa-shield-halved text-success" aria-hidden="true"></i>
                     </span>
                     <input
-                      type="password"
+                      id="confirmPasswordInput"
+                      name="confirmPassword"
+                      autocomplete="new-password"
+                      [type]="showConfirmPassword() ? 'text' : 'password'"
                       class="form-control custom-form-control"
                       placeholder="Re-enter new password"
                       [ngModel]="confirmPassword()"
                       (ngModelChange)="confirmPassword.set($event)"
                     />
+                    <button
+                      type="button"
+                      class="btn-pwd-toggle"
+                      [attr.aria-label]="showConfirmPassword() ? 'Hide confirm password' : 'Show confirm password'"
+                      (click)="showConfirmPassword.update((v) => !v)"
+                    >
+                      <i class="fa-regular" [class]="showConfirmPassword() ? 'fa-eye-slash' : 'fa-eye'" aria-hidden="true"></i>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -881,10 +963,10 @@
               </span>
               <button
                 type="button"
-                class="btn btn-sm btn-pastel-purple px-3.5 py-2 rounded-3 shadow-xs font-semibold"
+                class="btn btn-sm btn-pastel-purple px-3 py-2 rounded-3 shadow-xs font-semibold"
                 (click)="handleUpdatePassword()"
               >
-                <i class="fa-solid fa-key me-1.5"></i> Update Password
+                <i class="fa-solid fa-key me-1"></i> Update Password
               </button>
             </div>
           </div>
@@ -892,7 +974,7 @@
       </div>
 
       <!-- Active Administrator Sessions -->
-      <div class="erp-card p-4 shadow-sm">
+      <div class="erp-card shadow-sm">
         <h6 class="fw-bold text-dark mb-3">
           <i class="fa-solid fa-desktop text-primary me-2"></i>Active Administrator Sessions
         </h6>
@@ -952,7 +1034,7 @@
           </div>
           <button
             type="button"
-            class="btn btn-sm btn-pastel-indigo text-nowrap flex-shrink-0 d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-3 shadow-xs font-semibold align-self-start align-self-md-center"
+            class="btn btn-sm btn-pastel-indigo text-nowrap flex-shrink-0 d-inline-flex align-items-center gap-2 px-3 py-1 rounded-3 shadow-xs font-semibold align-self-start align-self-md-center"
             [disabled]="!canUpdate() || isSavingNotifications() || isLoadingSettings()"
             (click)="handleSaveNotifications()"
           >
@@ -1126,7 +1208,7 @@
       <!-- Row 1: System Health & Recent Config Changes -->
       <div class="row g-4 mb-4">
         <div class="col-lg-6">
-          <div class="erp-card p-4 shadow-sm h-100 d-flex flex-column justify-content-between">
+          <div class="erp-card shadow-sm h-100 d-flex flex-column justify-content-between">
             <div>
               <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3">
                 <h5 class="fw-bold text-dark mb-0">
@@ -1135,7 +1217,7 @@
                 <div class="d-flex align-items-center gap-2">
                   @if (systemHealth(); as health) {
                     <span
-                      class="badge badge-soft d-inline-flex align-items-center gap-1.5"
+                      class="badge badge-soft d-inline-flex align-items-center gap-2"
                       [class]="getHealthBadgeClass(health.overallStatus)"
                     >
                       <span
@@ -1220,7 +1302,7 @@
             </div>
 
             @if (systemHealth(); as health) {
-              <div class="pt-3 border-top mt-3 text-muted extra-small d-flex align-items-center gap-1.5">
+              <div class="pt-3 border-top mt-3 text-muted extra-small d-flex align-items-center gap-2">
                 <i class="fa-regular fa-clock text-primary"></i>
                 Last checked: {{ health.checkedAt | date: 'medium' }}
               </div>
@@ -1229,7 +1311,7 @@
         </div>
 
         <div class="col-lg-6">
-          <div class="erp-card p-4 shadow-sm h-100">
+          <div class="erp-card shadow-sm h-100">
             <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3">
               <h5 class="fw-bold text-dark mb-0">
                 <i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>Recent Config Changes
@@ -1282,8 +1364,7 @@
                       </div>
                     </div>
                     <span
-                      class="badge badge-soft badge-indigo flex-shrink-0 text-truncate"
-                      style="max-width: 150px"
+                      class="badge badge-soft badge-indigo change-value-pill flex-shrink-0"
                       [title]="formatChangeValue(item.settingValue)"
                     >
                       {{ formatChangeValue(item.settingValue) }}
@@ -1299,7 +1380,7 @@
       <!-- Row 2: Data & Backup -->
       <div class="row g-4 mb-4">
         <div class="col-12">
-          <div class="erp-card p-4 shadow-sm">
+          <div class="erp-card shadow-sm">
             <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3">
               <div>
                 <h5 class="fw-bold text-dark mb-0">
@@ -1339,7 +1420,7 @@
       <!-- Row 3: Danger Zone -->
       <div class="row g-4">
         <div class="col-12">
-          <div class="erp-card danger-zone-card p-4 shadow-sm">
+          <div class="erp-card danger-zone-card shadow-sm">
             <div class="d-flex align-items-center gap-2 text-danger fw-bold mb-2">
               <i class="fa-solid fa-triangle-exclamation fs-4"></i>
               <h5 class="fw-bold text-danger mb-0">Danger Zone</h5>
@@ -1360,7 +1441,7 @@
                   <div>
                     <button
                       type="button"
-                      class="btn btn-sm btn-pastel-red d-inline-flex align-items-center gap-2 px-3.5 py-2 rounded-3 shadow-xs font-semibold"
+                      class="btn btn-sm btn-pastel-red d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs font-semibold"
                       [disabled]="!canUpdate() || isDeactivatingPortal() || !selfServicePortal()"
                       (click)="handleDeactivatePortal()"
                     >
@@ -1390,7 +1471,7 @@
                   <div>
                     <button
                       type="button"
-                      class="btn btn-sm btn-pastel-red d-inline-flex align-items-center gap-2 px-3.5 py-2 rounded-3 shadow-xs font-semibold"
+                      class="btn btn-sm btn-pastel-red d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs font-semibold"
                       [disabled]="!canUpdate() || isResetting()"
                       (click)="handleResetDefaults()"
                     >

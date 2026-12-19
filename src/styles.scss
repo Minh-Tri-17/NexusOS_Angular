@@ -252,8 +252,8 @@
   --palette-cyan-100: #bae6fd;
   --palette-cyan-200: #7dd3fc;
   --palette-cyan-500: #06b6d4;
-  --palette-cyan-600: #0284c7;
-  --palette-cyan-700: #0369a1;
+  --palette-cyan-600: #0369a1;
+  --palette-cyan-700: #075985;
   /* Indigo */
   --palette-indigo-50: #e0e7ff;
   --palette-indigo-100: #c7d2fe;
@@ -266,8 +266,8 @@
   --palette-teal-100: #ccfbf1;
   --palette-teal-200: #b8eadf;
   --palette-teal-500: #14b8a6;
-  --palette-teal-600: #0d9488;
-  --palette-teal-700: #0f766e;
+  --palette-teal-600: #0f766e;
+  --palette-teal-700: #115e59;
   /* Slate / Neutral */
   --palette-slate-50: #f8fafc;
   --palette-slate-100: #f1f5f9;
@@ -408,7 +408,7 @@
   --soft-slate-bg: var(--palette-slate-100);
   --soft-slate-bg-hover: var(--palette-slate-200);
   --soft-slate-border: var(--palette-slate-200);
-  --soft-slate-text: var(--palette-slate-500);
+  --soft-slate-text: #475569;
   --soft-slate-grad: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
   --soft-slate-grad-hover: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
   /* ==========================================================================
@@ -641,7 +641,7 @@
   ========================================================================== */
   --color-text-dark-override: var(--text-main);
   --color-text-muted-override: var(--text-muted);
-  --page-header-subtitle-color: var(--text-muted);
+  --page-header-subtitle-color: #475569;
   --page-header-subtitle-strong: var(--text-main);
   --bg-primary-subtle-override: rgba(59, 130, 246, 0.08);
   --color-primary-subtle-override: var(--color-primary);
@@ -1299,7 +1299,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.5rem;
 }
 
 .page-header-title {
@@ -1921,9 +1921,13 @@ svg g.apextree-selected .apextree-sleek-card {
   align-items: center;
   gap: 0.5rem;
   flex-wrap: wrap;
-  padding-top: 0.6rem;
-  margin-top: 0.6rem;
+  padding-top: 0.75rem;
+  margin-top: 0;
   border-top: 1px dashed var(--border-color, #e2e8f0);
+
+  &:not(:has(.filter-chip)) {
+    display: none;
+  }
 }
 
 .filter-chip {
@@ -2858,9 +2862,7 @@ svg g.apextree-selected .apextree-sleek-card {
 }
 
 .custom-input-group .form-control,
-.custom-input-group .form-select,
-.custom-form-control,
-.custom-form-select {
+.custom-form-control {
   border: none !important;
   background: transparent !important;
   font-size: 0.875rem;
@@ -2873,6 +2875,25 @@ svg g.apextree-selected .apextree-sleek-card {
   &:focus {
     border: none !important;
     background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+}
+
+.custom-input-group .form-select,
+.custom-form-select {
+  border: none !important;
+  background-color: transparent !important;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-main, #0f172a);
+  padding: 0.6rem 2.25rem 0.6rem 0.2rem;
+  box-shadow: none !important;
+  outline: none !important;
+
+  &:focus {
+    border: none !important;
+    background-color: transparent !important;
     box-shadow: none !important;
     outline: none !important;
   }
@@ -2952,4 +2973,94 @@ svg g.apextree-selected .apextree-sleek-card {
   background-color: var(--border-color, #cbd5e1);
   margin: 0 0.4rem;
   vertical-align: middle;
+}
+
+/* ==========================================================================
+   WEB INTERFACE GUIDELINES — A11Y, FOCUS, DARK CONTROLS & RESPONSIVE POLISH
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  select,
+  .form-select {
+    color: var(--text-main, #f4f4f5);
+    --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+
+    option {
+      background-color: var(--bg-surface, #1e1e24);
+      color: var(--text-main, #f4f4f5);
+    }
+  }
+
+  .form-switch .form-check-input:not(:checked) {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.3);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%28255, 255, 255, 0.72%29'/%3e%3c/svg%3e");
+  }
+}
+
+.skip-to-content {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--palette-blue-600, #2563eb);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+  transition: top 0.15s ease;
+
+  &:focus-visible {
+    top: 0.75rem;
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+}
+
+:is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--palette-blue-500, #3b82f6);
+  outline-offset: 2px;
+}
+
+@media (max-width: 575.98px) {
+  .app-nav-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-item {
+      flex-shrink: 0;
+    }
+
+    .nav-link {
+      white-space: nowrap;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.82rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #notifBellBtn i,
+  .badge-dot,
+  .wave-hand-emoji,
+  .header-sparkle-icon,
+  .live-pulse-dot {
+    animation: none !important;
+  }
 }

@@ -6,23 +6,39 @@
   <app-languages></app-languages>
 
   <button
+    type="button"
     class="btn-icon-action"
     id="themeToggleBtn"
     title="Toggle Light/Dark Theme"
+    aria-label="Toggle Light/Dark Theme"
     (click)="handleToggleTheme()"
   >
-    <i class="fa-regular" [class]="themeService.isDark() ? 'fa-sun' : 'fa-moon'"></i>
+    <i class="fa-regular" [class]="themeService.isDark() ? 'fa-sun' : 'fa-moon'" aria-hidden="true"></i>
   </button>
 </div>
 
-<div class="auth-wrapper">
+<main class="auth-wrapper">
   <div class="auth-card">
+    <div class="auth-mobile-brand d-flex d-lg-none align-items-center justify-content-center gap-2 mb-3">
+      <img
+        [src]="brandingService.brandLogoUrl()"
+        [alt]="brandingService.brandName()"
+        width="36"
+        height="36"
+        class="brand-logo-img"
+        (error)="brandingService.handleLogoError($event)"
+      />
+      <h1 class="brand-title m-0 fs-4">{{ brandingService.brandName() }}</h1>
+    </div>
+
     <div class="auth-brand-side">
       <div class="brand-top">
         <div class="brand-header animate-item delay-1">
           <img
             [src]="brandingService.brandLogoUrl()"
             [alt]="brandingService.brandName()"
+            width="42"
+            height="42"
             class="brand-logo-img"
             (error)="brandingService.handleLogoError($event)"
           />
@@ -56,4 +72,4 @@
 
     <app-login-form></app-login-form>
   </div>
-</div>
+</main>

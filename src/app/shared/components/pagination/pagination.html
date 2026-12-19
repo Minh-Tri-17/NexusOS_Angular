@@ -11,6 +11,8 @@
     <div class="app-page-size-picker">
       <span> {{ 'common.rowsPerPage' | translate }}:</span>
       <select
+        id="paginationPageSize"
+        name="pageSize"
         class="app-size-select"
         aria-label="Rows per page"
         [value]="pageSize()"
@@ -34,50 +36,62 @@
     >
       <input
         #jumpInput
+        id="paginationJumpInput"
+        name="targetPage"
         type="number"
         class="app-jump-input"
         aria-label="Target page number"
         required
-        min="1"
-        [max]="pageCount()"
-        [value]="pageIndex()"
+        [min]="pageCount() > 0 ? 1 : 0"
+        [max]="pageCount() > 0 ? pageCount() : 1"
+        [value]="pageCount() > 0 ? pageIndex() : 0"
+        [disabled]="pageCount() <= 0"
       />
       <span class="app-jump-total"
         >/ <span>{{ pageCount() }}</span></span
       >
-      <button type="submit" class="app-jump-btn" title="Jump to page">
-        <i class="fa-solid fa-arrow-right"></i>
+      <button
+        type="submit"
+        class="app-jump-btn"
+        title="Jump to page"
+        aria-label="Jump to page"
+        [disabled]="pageCount() <= 0"
+      >
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
       </button>
     </form>
   </div>
 
   <div class="app-footer-right" role="navigation" aria-label="Pagination Navigation">
     <button
+      type="button"
       class="app-page-btn"
       title="First page"
       aria-label="First page"
-      [disabled]="pageIndex() <= 1"
+      [disabled]="pageIndex() <= 1 || pageCount() <= 0"
       (click)="handlePageIndexChange(1)"
     >
-      <i class="fa-solid fa-angles-left"></i>
+      <i class="fa-solid fa-angles-left" aria-hidden="true"></i>
     </button>
 
     <button
+      type="button"
       class="app-page-btn"
       title="Previous page"
       aria-label="Previous page"
-      [disabled]="pageIndex() <= 1"
+      [disabled]="pageIndex() <= 1 || pageCount() <= 0"
       (click)="handlePageIndexChange(pageIndex() - 1)"
     >
-      <i class="fa-solid fa-chevron-left"></i>
+      <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
     </button>
 
     <div class="d-flex align-items-center gap-1">
       @for (page of visiblePages(); track $index) {
         @if (page === '...') {
-          <span class="px-2 text-muted user-select-none">...</span>
+          <span class="px-2 text-muted user-select-none" aria-hidden="true">…</span>
         } @else {
           <button
+            type="button"
             class="app-page-btn"
             [class.active]="page === pageIndex()"
             [attr.data-page]="page"
@@ -91,23 +105,25 @@
     </div>
 
     <button
+      type="button"
       class="app-page-btn"
       title="Next page"
       aria-label="Next page"
       [disabled]="pageIndex() >= pageCount()"
       (click)="handlePageIndexChange(pageIndex() + 1)"
     >
-      <i class="fa-solid fa-chevron-right"></i>
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
     </button>
 
     <button
+      type="button"
       class="app-page-btn"
       title="Last page"
       aria-label="Last page"
       [disabled]="pageIndex() >= pageCount()"
       (click)="handlePageIndexChange(pageCount())"
     >
-      <i class="fa-solid fa-angles-right"></i>
+      <i class="fa-solid fa-angles-right" aria-hidden="true"></i>
     </button>
   </div>
 </div>

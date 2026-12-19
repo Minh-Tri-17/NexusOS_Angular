@@ -5,29 +5,31 @@
     type="button"
     ngbDropdownToggle
     aria-expanded="false"
+    aria-label="Select language"
     title="Language"
   >
-    <i class="fa-solid fa-language"></i>
+    <i class="fa-solid fa-language" aria-hidden="true"></i>
   </button>
 
   <ul class="dropdown-menu dropdown-menu-end lang-dropdown-menu" ngbDropdownMenu>
     <li>
-      <div class="dropdown-header"><i class="fa-solid fa-globe me-1"></i> Language</div>
+      <div class="dropdown-header"><i class="fa-solid fa-globe me-1" aria-hidden="true"></i> Language</div>
     </li>
     <li><hr class="dropdown-divider my-1" /></li>
     @for (lang of languages; track lang.code) {
       <li>
-        <a
+        <button
+          type="button"
           class="dropdown-item"
           [class.active]="currentLang().code == lang.code"
-          (click)="handleChangeLanguage(lang); $event.preventDefault()"
+          (click)="handleChangeLanguage(lang)"
         >
           <div class="d-flex align-items-center gap-2">
-            <img class="lang-flag" [alt]="lang.flag" [src]="lang.flag" />
+            <img class="lang-flag" width="20" height="14" alt="" [src]="lang.flag" />
             <span class="lang-name">{{ lang.label }}</span>
           </div>
-          <i class="fa-solid fa-check lang-check"></i>
-        </a>
+          <i class="fa-solid fa-check lang-check" aria-hidden="true"></i>
+        </button>
       </li>
     }
   </ul>

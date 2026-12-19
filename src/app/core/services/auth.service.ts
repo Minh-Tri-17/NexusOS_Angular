@@ -12,6 +12,7 @@ export class AuthService {
 
   private readonly TOKEN_KEY = 'auth_token';
   private readonly PERMISSIONS_KEY = 'user_permissions';
+  private readonly ROLE_NAME_KEY = 'user_role_name';
   readonly currentUser = signal<JwtUserPayload | null>(this.getUserFromToken());
   readonly userPermissions = signal<string[]>(this.getPermissionsFromStorage());
   readonly avatarUrl = computed(() => {
@@ -40,6 +41,15 @@ export class AuthService {
       return raw ? JSON.parse(raw) : [];
     } catch {
       return [];
+    }
+  }
+
+  private getRoleNameFromStorage(): string | null {
+    try {
+      const roleName = localStorage.getItem(this.ROLE_NAME_KEY);
+      return roleName && roleName.trim() ? roleName.trim() : null;
+    } catch {
+      return null;
     }
   }
 
@@ -104,7 +114,7 @@ export class AuthService {
         'User',
       roleId: roleIds[0] || null,
       roleIds: roleIds,
-      roleName: null,
+      roleName: this.getRoleNameFromStorage(),
       avatar,
       gender,
       exp: payload['exp'],
@@ -128,8 +138,15 @@ export class AuthService {
       if (res?.isSuccess && res.result) {
         const { roleName, permissions } = res.result;
 
+        const normalizedRoleName = roleName?.trim() || null;
+        if (normalizedRoleName) {
+          localStorage.setItem(this.ROLE_NAME_KEY, normalizedRoleName);
+        } else {
+          localStorage.removeItem(this.ROLE_NAME_KEY);
+        }
+
         this.currentUser.update((current) =>
-          current ? { ...current, roleName: roleName || null } : null,
+          current ? { ...current, roleName: normalizedRoleName } : null,
         );
 
         const permissionList = permissions || [];
@@ -142,6 +159,7 @@ export class AuthService {
     if (clearOnFail) {
       this.userPermissions.set([]);
       localStorage.removeItem(this.PERMISSIONS_KEY);
+      localStorage.removeItem(this.ROLE_NAME_KEY);
       return [];
     }
 
@@ -189,12 +207,19 @@ export class AuthService {
   }
 
   setRoleName(roleName: string) {
-    this.currentUser.update((user) => (user ? { ...user, roleName } : null));
+    const normalized = roleName?.trim() || '';
+    if (normalized) {
+      localStorage.setItem(this.ROLE_NAME_KEY, normalized);
+    } else {
+      localStorage.removeItem(this.ROLE_NAME_KEY);
+    }
+    this.currentUser.update((user) => (user ? { ...user, roleName: normalized || null } : null));
   }
 
   logout() {
     localStorage.removeItem(this.TOKEN_KEY);
     localStorage.removeItem(this.PERMISSIONS_KEY);
+    localStorage.removeItem(this.ROLE_NAME_KEY);
 
     this.currentUser.set(null);
     this.userPermissions.set([]);

@@ -7,7 +7,7 @@
   </ng-container>
 </app-summary>
 
-<div class="erp-card p-4 shadow-sm rounded-4">
+<div class="erp-card shadow-sm rounded-4">
   <app-toolbar
     [(searchText)]="searchText"
     (clearFilters)="handleClearFilter()"
@@ -156,10 +156,12 @@
 
     <ng-container filter-matrix>
       <div class="col-md-3">
-        <label class="form-label small fw-semibold text-muted">{{
+        <label for="empFilterDepartment" class="form-label small fw-semibold text-muted">{{
           'employee.departmentName' | translate
         }}</label>
         <select
+          id="empFilterDepartment"
+          name="filterDepartmentId"
           class="form-select form-select-sm rounded-3 filter-select w-100"
           [value]="filterDepartmentId()"
           (change)="filterDepartmentId.set($any($event.target).value || '')"
@@ -176,10 +178,12 @@
       </div>
 
       <div class="col-md-3">
-        <label class="form-label small fw-semibold text-muted">{{
+        <label for="empFilterJobTitle" class="form-label small fw-semibold text-muted">{{
           'employee.jobTitleName' | translate
         }}</label>
         <select
+          id="empFilterJobTitle"
+          name="filterJobTitleId"
           class="form-select form-select-sm rounded-3 filter-select w-100"
           [value]="filterJobTitleId()"
           (change)="filterJobTitleId.set($any($event.target).value || '')"
@@ -196,10 +200,12 @@
       </div>
 
       <div class="col-md-3">
-        <label class="form-label small fw-semibold text-muted">{{
+        <label for="empFilterStatus" class="form-label small fw-semibold text-muted">{{
           'employee.employmentStatus' | translate
         }}</label>
         <select
+          id="empFilterStatus"
+          name="filterEmploymentStatus"
           class="form-select form-select-sm rounded-3 filter-select w-100"
           [value]="filterEmploymentStatus()"
           (change)="filterEmploymentStatus.set($any($event.target).value || '')"
@@ -216,10 +222,12 @@
       </div>
 
       <div class="col-md-3">
-        <label class="form-label small fw-semibold text-muted">{{
+        <label for="empFilterGender" class="form-label small fw-semibold text-muted">{{
           'employee.gender' | translate
         }}</label>
         <select
+          id="empFilterGender"
+          name="filterGender"
           class="form-select form-select-sm rounded-3 filter-select w-100"
           [value]="filterGender()"
           (change)="filterGender.set($any($event.target).value || '')"
@@ -236,10 +244,12 @@
       </div>
 
       <div class="col-md-3">
-        <label class="form-label small fw-semibold text-muted">{{
+        <label for="empFilterEducation" class="form-label small fw-semibold text-muted">{{
           'employee.educationLevel' | translate
         }}</label>
         <select
+          id="empFilterEducation"
+          name="filterEducationLevel"
           class="form-select form-select-sm rounded-3 filter-select w-100"
           [value]="filterEducationLevel()"
           (change)="filterEducationLevel.set($any($event.target).value || '')"
@@ -314,9 +324,10 @@
                 type="button"
                 class="emp-card-view-btn"
                 [title]="'employee.viewProfile' | translate"
+                [attr.aria-label]="('employee.viewProfile' | translate) + ': ' + (employee.employeeName || '')"
                 (click)="openDetailModal(empDetailModalTpl, employee)"
               >
-                <i class="fa-regular fa-eye"></i>
+                <i class="fa-regular fa-eye" aria-hidden="true"></i>
               </button>
             </div>
           </div>
@@ -329,6 +340,11 @@
                     ? '/images/avatar-male.jpg'
                     : '/images/avatar-female.jpg')
                 "
+                [alt]="employee.employeeName || 'Employee Avatar'"
+                width="72"
+                height="72"
+                loading="lazy"
+                (error)="handleAvatarError($event, employee.gender)"
               />
             </div>
             <div class="emp-card-name-row">
@@ -440,9 +456,10 @@
                     type="button"
                     class="btn-action-eye"
                     [title]="'employee.viewProfile' | translate"
+                    [attr.aria-label]="('employee.viewProfile' | translate) + ': ' + (employee.employeeName || '')"
                     (click)="openDetailModal(empDetailModalTpl, employee)"
                   >
-                    <i class="fa-regular fa-eye"></i>
+                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
                   </button>
                 </td>
 
@@ -467,7 +484,7 @@
                     </div>
                     @if (filterIsDelete()) {
                       <span
-                        class="badge bg-danger-subtle text-danger border border-danger-subtle fs-xs rounded-pill px-2 py-0.5 mt-1"
+                        class="badge bg-danger-subtle text-danger border border-danger-subtle fs-xs rounded-pill px-2 py-1 mt-1"
                       >
                         <i class="fa-solid fa-trash-can me-1"></i>
                         {{ 'common.softDeleted' | translate }}
@@ -629,7 +646,9 @@
                       class="rounded-circle border"
                       width="32"
                       height="32"
+                      loading="lazy"
                       style="object-fit: cover"
+                      (error)="handleAvatarError($event, employee.gender)"
                     />
                   } @else {
                     <span class="text-muted opacity-50">—</span>
@@ -796,7 +815,8 @@
                   ? '/images/avatar-male.jpg'
                   : '/images/avatar-female.jpg')
               "
-              [alt]="item.employeeName"
+              [alt]="item.employeeName || 'Employee Avatar'"
+              (error)="handleAvatarError($event, item.gender)"
             />
           </div>
           <div>

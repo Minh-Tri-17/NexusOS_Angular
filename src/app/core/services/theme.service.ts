@@ -47,9 +47,21 @@ export class ThemeService {
         const theme = this.currentTheme();
         const root = this.document.documentElement;
 
-        if (theme === BASE_CONSTANTS.darkTheme)
+        if (theme === BASE_CONSTANTS.darkTheme) {
           root.setAttribute('data-theme', BASE_CONSTANTS.darkTheme);
-        else root.removeAttribute('data-theme');
+          root.style.colorScheme = 'dark';
+        } else {
+          root.removeAttribute('data-theme');
+          root.style.colorScheme = 'light';
+        }
+
+        const themeMeta = this.document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) {
+          themeMeta.setAttribute(
+            'content',
+            theme === BASE_CONSTANTS.darkTheme ? '#121214' : '#f5f7fc',
+          );
+        }
 
         localStorage.setItem(BASE_CONSTANTS.themeStorageKey, theme);
       }

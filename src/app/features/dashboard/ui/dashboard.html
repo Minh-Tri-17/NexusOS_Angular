@@ -1,20 +1,22 @@
 <div class="page-header-block">
   <div>
-    <div class="d-flex align-items-center flex-wrap gap-2 mb-1.5">
+    <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
       <span class="badge-soft badge-blue"><i class="fa-solid fa-mug-hot"></i> F&B Enterprise</span>
       <span class="badge-soft badge-green">
         <span class="live-pulse-dot"></span>
         <span>18 Stores Live</span>
       </span>
     </div>
-    <h2 class="page-header-title d-flex align-items-center gap-2">
-      <span>Coffee & Restaurant Chain Dashboard</span>
-      <span class="header-sparkle-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+    <h2 class="page-header-title">
+      <span>Coffee &amp; Restaurant Chain Dashboard</span>
+      <span class="header-sparkle-icon ms-2" aria-hidden="true"
+        ><i class="fa-solid fa-wand-magic-sparkles"></i
+      ></span>
     </h2>
     <p class="page-header-subtitle d-flex align-items-center gap-1 flex-wrap">
-      <span>Welcome back, <strong>Tristan</strong>!</span>
+      <span>Welcome back, <strong>{{ currentUserName() }}</strong>!</span>
       <span class="wave-hand-emoji">👋</span>
-      <span class="text-muted ms-1"
+      <span class="text-muted"
         >Here's your F&B chain revenue, staffing, & store performance overview.</span
       >
     </p>
@@ -39,13 +41,13 @@
         <div>
           <div class="d-flex align-items-center gap-2 mb-1">
             <span
-              class="badge badge-purple fw-semibold px-2.5 py-1 rounded-pill"
+              class="badge badge-purple fw-semibold px-2 py-1 rounded-pill"
               style="font-size: 0.75rem"
             >
               <i class="fa-solid fa-chart-column me-1"></i> Financial Growth
             </span>
             <span
-              class="badge badge-green fw-semibold px-2.5 py-1 rounded-pill"
+              class="badge badge-green fw-semibold px-2 py-1 rounded-pill"
               style="font-size: 0.75rem"
             >
               <i class="fa-solid fa-arrow-trend-up me-1"></i> +14.2% YoY
@@ -65,13 +67,13 @@
         <div>
           <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
             <span
-              class="badge badge-cyan fw-semibold px-2.5 py-1 rounded-pill"
+              class="badge badge-cyan fw-semibold px-2 py-1 rounded-pill"
               style="font-size: 0.75rem"
             >
               <i class="fa-solid fa-chart-pie me-1"></i> Workforce Breakdown
             </span>
             <span
-              class="badge badge-amber fw-semibold px-2.5 py-1 rounded-pill"
+              class="badge badge-amber fw-semibold px-2 py-1 rounded-pill"
               style="font-size: 0.75rem"
             >
               <i class="fa-solid fa-layer-group me-1"></i> 7 Functional Units
@@ -152,7 +154,7 @@
           <div>
             <div class="d-flex align-items-center gap-2 mb-1">
               <span
-                class="badge badge-rose fw-bold px-2.5 py-1 rounded-pill"
+                class="badge badge-rose fw-bold px-2 py-1 rounded-pill"
                 style="font-size: 0.75rem"
               >
                 <i class="fa-solid fa-clock-rotate-left me-1"></i>
@@ -234,12 +236,12 @@
 
       <div class="pt-3 border-top text-center mt-2">
         <a
-          href="javascript:void(0)"
+          [routerLink]="['/settings']"
           class="text-primary font-semibold text-decoration-none"
           style="font-size: 0.85rem"
         >
           View All Operations Logs
-          <i class="fa-solid fa-chevron-right ms-1" style="font-size: 0.75rem"></i>
+          <i class="fa-solid fa-chevron-right ms-1" style="font-size: 0.75rem" aria-hidden="true"></i>
         </a>
       </div>
     </div>
@@ -253,7 +255,7 @@
           <div>
             <div class="d-flex align-items-center gap-2 mb-1">
               <span
-                class="badge badge-orange fw-bold px-2.5 py-1 rounded-pill"
+                class="badge badge-orange fw-bold px-2 py-1 rounded-pill"
                 style="font-size: 0.75rem"
               >
                 <i class="fa-solid fa-clipboard-list me-1"></i> 6 Active Requests
@@ -372,12 +374,12 @@
 
       <div class="pt-3 border-top text-center mt-2">
         <a
-          href="javascript:void(0)"
+          [routerLink]="['/employee']"
           class="text-primary font-semibold text-decoration-none"
           style="font-size: 0.85rem"
         >
           View All Store Requests
-          <i class="fa-solid fa-chevron-right ms-1" style="font-size: 0.75rem"></i>
+          <i class="fa-solid fa-chevron-right ms-1" style="font-size: 0.75rem" aria-hidden="true"></i>
         </a>
       </div>
     </div>
@@ -392,13 +394,13 @@
         <div>
           <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
             <span
-              class="badge badge-indigo fw-semibold px-2.5 py-1 rounded-pill"
+              class="badge badge-indigo fw-semibold px-2 py-1 rounded-pill"
               style="font-size: 0.75rem"
             >
               <i class="fa-solid fa-sitemap me-1"></i> ApexTree Org Engine
             </span>
             <span
-              class="badge badge-teal fw-semibold px-2.5 py-1 rounded-pill"
+              class="badge badge-teal fw-semibold px-2 py-1 rounded-pill"
               style="font-size: 0.75rem"
             >
               <i class="fa-solid fa-users-viewfinder me-1"></i> 1,248 Active Personnel
@@ -426,13 +428,13 @@
         <div>
           <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
             <span
-              class="badge badge-indigo fw-semibold px-2.5 py-1 rounded-pill"
+              class="badge badge-indigo fw-semibold px-2 py-1 rounded-pill"
               style="font-size: 0.75rem"
             >
               <i class="fa-solid fa-earth-americas me-1"></i> ApexMaps Geo Engine
             </span>
             <span
-              class="badge badge-teal fw-semibold px-2.5 py-1 rounded-pill"
+              class="badge badge-teal fw-semibold px-2 py-1 rounded-pill"
               style="font-size: 0.75rem"
             >
               <i class="fa-solid fa-globe me-1"></i> Global Coverage
@@ -460,13 +462,13 @@
         <div>
           <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
             <span
-              class="badge badge-amber fw-bold px-2.5 py-1 rounded-pill"
+              class="badge badge-amber fw-bold px-2 py-1 rounded-pill"
               style="font-size: 0.75rem"
             >
               <i class="fa-solid fa-trophy me-1"></i> Performance Leaderboard
             </span>
             <span
-              class="badge badge-purple fw-bold px-2.5 py-1 rounded-pill"
+              class="badge badge-purple fw-bold px-2 py-1 rounded-pill"
               style="font-size: 0.75rem"
             >
               <i class="fa-solid fa-store me-1"></i> 18 Outlets Ranked
@@ -500,6 +502,9 @@
                   <img
                     src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=80&auto=format&fit=crop&q=80"
                     alt="Outlet 01"
+                    width="36"
+                    height="36"
+                    loading="lazy"
                     class="table-user-avatar"
                   />
                   <div>
@@ -533,6 +538,9 @@
                   <img
                     src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=80&auto=format&fit=crop&q=80"
                     alt="Outlet 04"
+                    width="36"
+                    height="36"
+                    loading="lazy"
                     class="table-user-avatar"
                   />
                   <div>
@@ -564,6 +572,9 @@
                   <img
                     src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=80&auto=format&fit=crop&q=80"
                     alt="Outlet 07"
+                    width="36"
+                    height="36"
+                    loading="lazy"
                     class="table-user-avatar"
                   />
                   <div>
@@ -595,6 +606,9 @@
                   <img
                     src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=80&auto=format&fit=crop&q=80"
                     alt="Outlet 02"
+                    width="36"
+                    height="36"
+                    loading="lazy"
                     class="table-user-avatar"
                   />
                   <div>
@@ -624,6 +638,9 @@
                   <img
                     src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=80&auto=format&fit=crop&q=80"
                     alt="Outlet 12"
+                    width="36"
+                    height="36"
+                    loading="lazy"
                     class="table-user-avatar"
                   />
                   <div>

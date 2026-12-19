@@ -6,7 +6,7 @@
       class="brand-logo-img"
       (error)="brandingService.handleLogoError($event)"
     />
-    <div class="min-w-0">
+    <div class="min-w-0 flex-grow-1">
       <h1 class="brand-title text-truncate" [title]="brandingService.brandName()">
         {{ brandingService.brandName() }}
       </h1>
@@ -17,6 +17,14 @@
         {{ brandingService.brandSubtitle() || ('common.brandSubtitle' | translate) }}
       </div>
     </div>
+    <button
+      type="button"
+      class="sidebar-mobile-close d-lg-none"
+      aria-label="Close navigation menu"
+      (click)="themeService.closeMobileSidebar()"
+    >
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
   </div>
 
   <nav class="sidebar-nav">

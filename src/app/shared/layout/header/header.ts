@@ -133,6 +133,15 @@ export class Header implements OnInit {
 
   //#region //@ HELPERS
 
+  formatNotificationPreview(raw?: string | null): string {
+    if (!raw) return '—';
+    return raw
+      .replace(/\\r\\n|\\n|\\r/g, ' ')
+      .replace(/\s+/g, ' ')
+      .replace(/(mã\s*otp|otp(?:\s*code)?)\s*([:：\-]?)\s*\d{4,8}/gi, '$1$2 ••••••')
+      .trim();
+  }
+
   private buildFilter(options?: {
     pageIndex?: number;
     pageSize?: number;

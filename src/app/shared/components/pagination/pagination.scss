@@ -256,7 +256,7 @@
   .app-footer-right {
     width: 100%;
     justify-content: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     max-width: 100%;
     overflow-x: auto;
     padding: 4px 0;
@@ -264,11 +264,12 @@
   }
 
   .app-page-btn {
-    min-width: 30px;
-    height: 32px;
+    min-width: 28px;
+    height: 30px;
     padding: 0 6px;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     border-radius: 8px;
+    flex-shrink: 0;
   }
 }
 

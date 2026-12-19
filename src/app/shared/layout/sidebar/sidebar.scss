@@ -528,13 +528,37 @@ app-sidebar {
   }
 }
 
+.sidebar-mobile-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-hover);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: auto;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+    background: var(--bg-sidebar-hover);
+    color: var(--text-main);
+  }
+}
+
 @media (max-width: 991.98px) {
   .app-sidebar {
     transform: translateX(-100%);
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+    box-shadow: none;
 
     &.show-sidebar {
       transform: translateX(0);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
     }
   }
 }

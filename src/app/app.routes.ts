@@ -8,6 +8,7 @@ import { MainLayout } from './shared/layout/main-layout/main-layout';
 export const routes: Routes = [
   {
     path: 'login',
+    title: 'Sign In | NexusOS',
     loadComponent: () => import('./features/auth/auth').then((m) => m.Auth),
     canActivate: [guestGuard],
   },
@@ -18,10 +19,12 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        loadComponent: () => import('./features/dashboard/ui/dashboard').then((m) => m.Dashboard),
+        redirectTo: 'dashboard',
+        pathMatch: 'full',
       },
       {
         path: 'dashboard',
+        title: 'Dashboard | NexusOS',
         loadComponent: () => import('./features/dashboard/ui/dashboard').then((m) => m.Dashboard),
       },
       {
@@ -76,24 +79,28 @@ export const routes: Routes = [
       },
       {
         path: 'employee',
+        title: 'Employees | NexusOS',
         canActivate: [permissionGuard],
         data: { permission: PERMISSIONS.employee.view },
         loadComponent: () => import('./features/employee/ui/employee').then((m) => m.Employee),
       },
       {
         path: 'candidate',
+        title: 'Recruitment | NexusOS',
         canActivate: [permissionGuard],
         data: { permission: PERMISSIONS.candidate.view },
         loadComponent: () => import('./features/candidate/ui/candidate').then((m) => m.Candidate),
       },
       {
         path: 'contract',
+        title: 'Contracts | NexusOS',
         canActivate: [permissionGuard],
         data: { permission: PERMISSIONS.contract.view },
         loadComponent: () => import('./features/contract/ui/contract').then((m) => m.Contract),
       },
       {
         path: 'leave-request',
+        title: 'Leave Requests | NexusOS',
         canActivate: [permissionGuard],
         data: { permission: PERMISSIONS.leaveRequest.view },
         loadComponent: () =>
@@ -101,18 +108,21 @@ export const routes: Routes = [
       },
       {
         path: 'role',
+        title: 'Roles & Permissions | NexusOS',
         canActivate: [permissionGuard],
         data: { permission: PERMISSIONS.role.view },
         loadComponent: () => import('./features/system/roles/ui/role').then((m) => m.Role),
       },
       {
         path: 'user',
+        title: 'Users | NexusOS',
         canActivate: [permissionGuard],
         data: { permission: PERMISSIONS.user.view },
         loadComponent: () => import('./features/system/users/ui/user').then((m) => m.User),
       },
       {
         path: 'settings',
+        title: 'Settings | NexusOS',
         canActivate: [permissionGuard],
         data: { permission: PERMISSIONS.systemSetting.view },
         loadComponent: () =>

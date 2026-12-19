@@ -60,6 +60,12 @@ app-auth {
     grid-template-columns: 1fr;
     max-width: 500px;
   }
+
+  .animate-item {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 .auth-brand-side {

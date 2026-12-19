@@ -3,6 +3,8 @@ import { inject, untracked } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 
 export const requestInterceptor: HttpInterceptorFn = (req, next) => {
+  if (req.url.includes('/i18n/') || req.url.endsWith('.json')) return next(req);
+
   const translateService = inject(TranslateService);
 
   //* untracked() đọc giá trị Signal mà không đăng ký theo dõi,

@@ -467,5 +467,13 @@ export class Employee {
     });
   }
 
+  handleAvatarError(event: Event, gender?: string | number | null) {
+    const img = event.target as HTMLImageElement | null;
+    if (!img || img.dataset['fallbackApplied']) return;
+    img.dataset['fallbackApplied'] = 'true';
+    img.src =
+      gender === Gender.Male ? '/images/avatar-male.jpg' : '/images/avatar-female.jpg';
+  }
+
   //#endregion
 }

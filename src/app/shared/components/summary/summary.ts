@@ -8,4 +8,5 @@ import { Component, input } from '@angular/core';
 })
 export class Summary {
   readonly showHeader = input(true);
+  readonly showCards = input(true);
 }

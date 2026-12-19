@@ -1,13 +1,19 @@
 import {
   AfterViewInit,
   Component,
+  computed,
   ElementRef,
+  inject,
   OnDestroy,
   ViewChild,
 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 import ApexCharts, { ApexOptions } from 'apexcharts';
 import ApexMaps from 'apexmaps';
 import ApexTree, { NestedNode, TreeOptions } from 'apextree';
+import { AuthService } from '../../../core/services/auth.service';
 import { Summary } from '../../../shared/components/summary/summary';
 
 interface OrgNodeData {
@@ -34,11 +40,21 @@ interface OrgTreeNode {
 
 @Component({
   selector: 'app-dashboard',
-  imports: [Summary],
+  imports: [Summary, RouterLink],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
 })
 export class Dashboard implements AfterViewInit, OnDestroy {
+  private readonly authService = inject(AuthService);
+  private readonly translateService = inject(TranslateService);
+  private readonly fallbackUserName = toSignal(this.translateService.stream('common.you'), {
+    initialValue: '',
+  });
+
+  readonly currentUserName = computed(() => {
+    const user = this.authService.currentUser();
+    return user?.fullName || user?.username || this.fallbackUserName();
+  });
   @ViewChild('chartMonthlyOverview') chartMonthlyOverviewRef!: ElementRef<HTMLDivElement>;
   @ViewChild('chartDepartmentCategories') chartDepartmentCategoriesRef!: ElementRef<HTMLDivElement>;
   @ViewChild('chartEmployeeOrgTree') chartEmployeeOrgTreeRef!: ElementRef<HTMLDivElement>;
@@ -450,7 +466,7 @@ export class Dashboard implements AfterViewInit, OnDestroy {
           `https://api.dicebear.com/9.x/initials/svg?seed=${encodeURIComponent(content.name)}`;
 
         return `
-          <div class="apextree-sleek-card" style="width: 256px; height: 76px; background-color: #ffffff; border: 1px solid #cbd5e1; border-left: 4px solid ${accent}; border-radius: 12px; padding: 8px 10px; display: flex; align-items: center; gap: 10px; box-sizing: border-box; font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; position: relative; overflow: hidden;">
+          <div class="apextree-sleek-card" style="width: 256px; height: 76px; background-color: #ffffff; border: 1px solid #cbd5e1; border-left: 4px solid ${accent}; border-radius: 12px; padding: 8px 10px; display: flex; align-items: center; gap: 10px; box-sizing: border-box; font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; overflow: hidden;">
             <div style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; overflow: hidden; border: 2px solid #ffffff; background-color: #f1f5f9;">
               <img src="${image}" alt="${content.name}" style="width: 100%; height: 100%; object-fit: cover; display: block;">
             </div>
