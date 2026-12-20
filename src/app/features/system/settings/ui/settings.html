@@ -298,13 +298,16 @@
         <div class="col-lg-6">
           <div class="erp-card shadow-sm h-100 d-flex flex-column justify-content-between">
             <div>
-              <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4 border-bottom pb-3">
+              <div
+                class="profile-card-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4 border-bottom pb-3"
+              >
                 <div class="d-flex align-items-center gap-3">
                   <div class="timeline-icon-box timeline-icon-blue">
                     <i class="fa-solid fa-building" aria-hidden="true"></i>
                   </div>
                   <div>
-                    <h3 class="h5 fw-bold text-dark mb-0">Organization Profile</h3>
+                    <h3 class="h6 fw-bold text-dark mb-0">Organization Profile</h3>
+                    <span class="text-muted extra-small">Company identity &amp; regional defaults</span>
                   </div>
                 </div>
               </div>
@@ -370,7 +373,7 @@
 
               <!-- Organization Profile Form -->
               <div class="row g-3">
-                <div class="col-md-6">
+                <div class="col-12">
                   <label for="orgNameInput" class="form-label custom-form-label">
                     Organization Name <span class="text-danger fw-bold">*</span>
                   </label>
@@ -390,7 +393,7 @@
                   </div>
                 </div>
 
-                <div class="col-12">
+                <div class="col-md-6">
                   <label for="industrySectorInput" class="form-label custom-form-label">Industry Sector</label>
                   <div class="input-group custom-input-group">
                     <span class="input-group-text">
@@ -456,7 +459,7 @@
                   </div>
                 </div>
 
-                <div class="col-12">
+                <div class="col-md-6">
                   <label for="baseCurrencySelect" class="form-label custom-form-label">Base Currency</label>
                   <div class="input-group custom-input-group">
                     <span class="input-group-text">
@@ -531,7 +534,9 @@
         <div class="col-lg-6">
           <div class="erp-card shadow-sm h-100 d-flex flex-column justify-content-between">
             <div>
-              <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4 pb-3 border-bottom">
+              <div
+                class="profile-card-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4 pb-3 border-bottom"
+              >
                 <div class="d-flex align-items-center gap-3">
                   <div class="position-relative">
                     <img
@@ -583,18 +588,19 @@
                 </div>
 
                 <div class="col-md-6">
-                  <label for="adminEmployeeIdInput" class="form-label custom-form-label">Employee ID</label>
+                  <label for="adminPhoneInput" class="form-label custom-form-label">Phone Number</label>
                   <div class="input-group custom-input-group">
                     <span class="input-group-text">
-                      <i class="fa-solid fa-id-badge text-info" aria-hidden="true"></i>
+                      <i class="fa-solid fa-phone text-success" aria-hidden="true"></i>
                     </span>
                     <input
-                      id="adminEmployeeIdInput"
-                      name="adminEmployeeId"
-                      type="text"
-                      class="form-control custom-form-control font-monospace"
-                      readonly
-                      [ngModel]="adminEmployeeId()"
+                      id="adminPhoneInput"
+                      name="adminPhone"
+                      type="tel"
+                      class="form-control custom-form-control"
+                      [disabled]="!canUpdateAdminProfile() || isLoadingAdminProfile()"
+                      [ngModel]="adminPhone()"
+                      (ngModelChange)="adminPhone.set($event)"
                     />
                   </div>
                 </div>
@@ -620,20 +626,42 @@
                   </div>
                 </div>
 
+                <div class="col-12">
+                  <div class="profile-section-divider">
+                    <span>Employment Details</span>
+                  </div>
+                </div>
+
                 <div class="col-md-6">
-                  <label for="adminPhoneInput" class="form-label custom-form-label">Phone Number</label>
+                  <label for="adminEmployeeIdInput" class="form-label custom-form-label">Employee ID</label>
                   <div class="input-group custom-input-group">
                     <span class="input-group-text">
-                      <i class="fa-solid fa-phone text-success" aria-hidden="true"></i>
+                      <i class="fa-solid fa-id-badge text-info" aria-hidden="true"></i>
                     </span>
                     <input
-                      id="adminPhoneInput"
-                      name="adminPhone"
-                      type="tel"
+                      id="adminEmployeeIdInput"
+                      name="adminEmployeeId"
+                      type="text"
+                      class="form-control custom-form-control font-monospace"
+                      readonly
+                      [ngModel]="adminEmployeeId()"
+                    />
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="adminEmploymentTypeInput" class="form-label custom-form-label">Employment Type</label>
+                  <div class="input-group custom-input-group">
+                    <span class="input-group-text">
+                      <i class="fa-solid fa-user-clock text-indigo" aria-hidden="true"></i>
+                    </span>
+                    <input
+                      id="adminEmploymentTypeInput"
+                      name="adminEmploymentType"
+                      type="text"
                       class="form-control custom-form-control"
-                      [disabled]="!canUpdateAdminProfile() || isLoadingAdminProfile()"
-                      [ngModel]="adminPhone()"
-                      (ngModelChange)="adminPhone.set($event)"
+                      readonly
+                      [ngModel]="adminEmploymentType()"
                     />
                   </div>
                 </div>
@@ -685,23 +713,6 @@
                       class="form-control custom-form-control"
                       readonly
                       [ngModel]="adminOfficeLocation()"
-                    />
-                  </div>
-                </div>
-
-                <div class="col-md-6">
-                  <label for="adminEmploymentTypeInput" class="form-label custom-form-label">Employment Type</label>
-                  <div class="input-group custom-input-group">
-                    <span class="input-group-text">
-                      <i class="fa-solid fa-user-clock text-indigo" aria-hidden="true"></i>
-                    </span>
-                    <input
-                      id="adminEmploymentTypeInput"
-                      name="adminEmploymentType"
-                      type="text"
-                      class="form-control custom-form-control"
-                      readonly
-                      [ngModel]="adminEmploymentType()"
                     />
                   </div>
                 </div>

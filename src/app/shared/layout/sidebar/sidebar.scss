@@ -29,9 +29,10 @@ app-sidebar {
 .sidebar-collapsed .sidebar-header,
 .app-wrapper.sidebar-collapsed .sidebar-header {
   padding: 0;
+  gap: 0;
   justify-content: center;
 
-  > div:last-child {
+  .sidebar-brand-info {
     display: none;
   }
 }
@@ -315,8 +316,8 @@ app-sidebar {
 
 .submenu-list {
   position: relative;
-  margin-left: 2.25rem;
-  padding-left: 1rem;
+  margin-left: calc(1rem + 9.5px);
+  padding-left: 0.875rem;
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
   border-left: 1px solid var(--border-color);
@@ -348,9 +349,9 @@ app-sidebar {
   &::before {
     content: '';
     position: absolute;
-    left: -1rem;
+    left: -0.875rem;
     top: 50%;
-    width: 0.75rem;
+    width: 0.625rem;
     height: 1px;
     background-color: var(--border-color);
     transform: translateY(-50%);

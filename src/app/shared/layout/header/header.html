@@ -61,6 +61,7 @@
           type="button"
           class="btn-icon-action"
           id="notifBellBtn"
+          [class.has-unread]="dropdownUnreadCount() > 0"
           ngbDropdownToggle
           aria-expanded="false"
           [attr.aria-label]="

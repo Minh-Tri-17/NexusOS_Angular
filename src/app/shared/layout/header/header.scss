@@ -56,7 +56,7 @@ app-header {
     background-color: var(--topbar-btn-bg);
     border: 1px solid var(--topbar-btn-border);
     border-radius: 99px;
-    padding: 0.625rem 1.25rem 0.625rem 2.75rem;
+    padding: 0.625rem 2.5rem 0.625rem 2.75rem;
     font-size: 0.875rem;
     width: 100%;
     color: var(--topbar-btn-color);
@@ -169,31 +169,83 @@ app-header {
     display: inline-block;
     color: inherit;
     transform-origin: top center;
-    animation: bellRing 3.5s infinite ease-in-out;
     transition:
       color 0.25s ease,
       transform 0.25s ease;
+  }
+
+  &.has-unread i {
+    animation: bellRing 3.5s infinite ease-in-out;
+  }
+
+  &:hover .badge-dot {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      0 4px 12px rgba(244, 63, 94, 0.55),
+      0 0 0 2px rgba(244, 63, 94, 0.16);
+  }
+
+  &[aria-expanded='true'] {
+    i,
+    .badge-dot,
+    .badge-dot::before,
+    .badge-dot::after {
+      animation: none;
+    }
+
+    .badge-dot::before,
+    .badge-dot::after {
+      opacity: 0;
+    }
   }
 }
 
 .badge-dot {
   position: absolute;
-  top: 2px;
-  right: 2px;
-  background: linear-gradient(135deg, #ef4444, #dc2626);
+  top: 1px;
+  left: 52%;
+  background: linear-gradient(150deg, #fb7185 0%, #ef4444 48%, #dc2626 100%);
   color: #ffffff;
-  font-size: 0.62rem;
+  font-size: 0.625rem;
   font-weight: 800;
-  min-width: 17px;
-  height: 17px;
-  padding: 0 3px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4.5px;
   border-radius: 999px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--badge-dot-border);
-  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.4);
-  animation: badgePulse 3s infinite ease-in-out;
+  border: 1.5px solid var(--badge-dot-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 2px 8px rgba(239, 68, 68, 0.45);
+  transform-origin: bottom center;
+  animation: badgeBellHop 3.5s infinite cubic-bezier(0.22, 1, 0.36, 1);
+  transition: box-shadow 0.25s ease;
+  will-change: transform;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -1.5px;
+    border-radius: 999px;
+    outline: 1.5px solid rgba(244, 63, 94, 0.85);
+    outline-offset: 0px;
+    opacity: 0;
+    pointer-events: none;
+    animation: badgeShockwave 3.5s infinite cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity;
+  }
+
+  &::after {
+    outline-color: rgba(251, 113, 133, 0.72);
+    animation-delay: 0.22s;
+  }
 }
 
 .user-profile-menu {
@@ -789,7 +841,7 @@ app-header {
 
     input {
       padding-left: 2.2rem !important;
-      padding-right: 0.5rem !important;
+      padding-right: 2rem !important;
       font-size: 0.78rem !important;
       text-overflow: ellipsis;
       height: 36px;

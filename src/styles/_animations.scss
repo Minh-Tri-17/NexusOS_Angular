@@ -6,13 +6,45 @@
    1. BADGE & STATUS ANIMATIONS
    -------------------------------------------------------------------------- */
 
-@keyframes badgePulse {
-  0%,
-  100% {
-    transform: scale(1);
+@keyframes badgeBellHop {
+  0% {
+    transform: translateY(0) scale(1, 1) rotate(0deg);
   }
-  50% {
-    transform: scale(1.12);
+  5% {
+    transform: translateY(1px) scale(1.1, 0.86) rotate(0deg);
+  }
+  12% {
+    transform: translateY(-4.5px) scale(0.92, 1.14) rotate(-8deg);
+  }
+  20% {
+    transform: translateY(-1px) scale(1.08, 0.92) rotate(6deg);
+  }
+  28% {
+    transform: translateY(-2.5px) scale(0.97, 1.05) rotate(-3deg);
+  }
+  36% {
+    transform: translateY(0.5px) scale(1.03, 0.97) rotate(1.5deg);
+  }
+  42%,
+  100% {
+    transform: translateY(0) scale(1, 1) rotate(0deg);
+  }
+}
+
+@keyframes badgeShockwave {
+  0%,
+  8% {
+    outline-offset: 0px;
+    opacity: 0;
+  }
+  13% {
+    outline-offset: 1px;
+    opacity: 0.85;
+  }
+  38%,
+  100% {
+    outline-offset: 7.5px;
+    opacity: 0;
   }
 }
 
@@ -257,13 +289,84 @@
   }
 }
 
-@keyframes imageLevitate {
+@keyframes topicFloat {
   0%,
   100% {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes topicShadowBreath {
+  0%,
+  100% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 0.44;
+  }
+  50% {
+    transform: scaleX(0.84) scaleY(0.8);
+    opacity: 0.22;
+  }
+}
+
+@keyframes topicAuraBreath {
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes topicBorderOrbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes topicGlassSheen {
+  0%,
+  72% {
+    transform: translateX(-145%) skewX(-18deg);
+    opacity: 0;
+  }
+  78% {
+    opacity: 1;
+  }
+  94% {
+    transform: translateX(165%) skewX(-18deg);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(175%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes topicNodeRipple {
+  0% {
+    transform: scale(0.75);
+    opacity: 0;
+  }
+  10% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(3.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(3.1);
+    opacity: 0;
   }
 }
 
