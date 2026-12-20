@@ -462,7 +462,7 @@ export class LeaveRequest {
         filterName: LeaveRequestFields.approvalStatus,
         filterValue: filterApproval,
         filterType: FilterType.string,
-        filterOperator: FilterOperator.like,
+        filterOperator: FilterOperator.equal,
       });
 
     if (this.filterMonthYear()) {

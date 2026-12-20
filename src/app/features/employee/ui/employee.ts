@@ -244,7 +244,7 @@ export class Employee {
         filterName: EmployeeFields.employmentStatus,
         filterValue: filterEmploymentStatus,
         filterType: FilterType.string,
-        filterOperator: FilterOperator.like,
+        filterOperator: FilterOperator.equal,
       });
 
     const filterGender = this.filterGender().trim();
@@ -253,7 +253,7 @@ export class Employee {
         filterName: EmployeeFields.gender,
         filterValue: filterGender,
         filterType: FilterType.string,
-        filterOperator: FilterOperator.like,
+        filterOperator: FilterOperator.equal,
       });
 
     const filterEducationLevel = this.filterEducationLevel().trim();
@@ -262,7 +262,7 @@ export class Employee {
         filterName: EmployeeFields.educationLevel,
         filterValue: filterEducationLevel,
         filterType: FilterType.string,
-        filterOperator: FilterOperator.like,
+        filterOperator: FilterOperator.equal,
       });
 
     return filter;

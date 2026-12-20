@@ -296,6 +296,7 @@ export class CandidateModal {
       storeId: formValue.storeId || null,
       gender: formValue.gender || null,
       stage: formValue.stage || CandidateStage.Applied,
+      appliedDate: formValue.appliedDate || null,
       expectedSalary:
         formValue.expectedSalary !== null && formValue.expectedSalary !== ''
           ? Number(formValue.expectedSalary)

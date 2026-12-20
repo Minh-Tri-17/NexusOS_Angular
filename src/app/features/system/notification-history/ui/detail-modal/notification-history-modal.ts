@@ -153,7 +153,7 @@ export class NotificationHistoryModal {
         filterName: NotificationHistoryFields.sentStatus,
         filterValue: filterStatus,
         filterType: FilterType.string,
-        filterOperator: FilterOperator.like,
+        filterOperator: FilterOperator.equal,
       });
     }
 

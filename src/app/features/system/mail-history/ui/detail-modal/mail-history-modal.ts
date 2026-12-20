@@ -144,7 +144,7 @@ export class MailHistoryModal {
         filterName: MailHistoryFields.sentStatus,
         filterValue: filterStatus,
         filterType: FilterType.string,
-        filterOperator: FilterOperator.like,
+        filterOperator: FilterOperator.equal,
       });
     }
 

@@ -240,6 +240,8 @@ export class LeaveRequestModal {
           : null,
       employeeId: formValue.employeeId || null,
       leaveTypeId: formValue.leaveTypeId || null,
+      startDate: formValue.startDate || null,
+      endDate: formValue.endDate || null,
     };
 
     let uploadedFileUrl: string | null = null;

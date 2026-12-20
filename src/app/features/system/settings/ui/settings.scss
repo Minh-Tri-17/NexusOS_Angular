@@ -41,7 +41,7 @@
   border: none;
   background: transparent;
   color: var(--text-muted, #64748b);
-  padding: 0 0.75rem;
+  padding: 0 0.55rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -51,6 +51,19 @@
 
   &:hover {
     color: var(--text-main, #0f172a);
+  }
+}
+
+.custom-input-group:has(.btn-pwd-toggle) {
+  .input-group-text {
+    padding-left: 0.65rem;
+    padding-right: 0.45rem;
+  }
+
+  .custom-form-control {
+    font-size: 0.84rem;
+    padding-left: 0.35rem;
+    padding-right: 0.25rem;
   }
 }
 

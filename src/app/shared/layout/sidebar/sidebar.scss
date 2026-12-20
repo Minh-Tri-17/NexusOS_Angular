@@ -11,8 +11,9 @@ app-sidebar {
   flex-direction: column;
   position: fixed;
   top: 0;
-  bottom: 0;
   left: 0;
+  height: 100vh;
+  height: 100dvh;
   z-index: 1040;
   transition:
     width 0.25s cubic-bezier(0.4, 0, 0.2, 1),
@@ -32,8 +33,9 @@ app-sidebar {
   gap: 0;
   justify-content: center;
 
-  .sidebar-brand-info {
-    display: none;
+  .sidebar-brand-info,
+  .sidebar-mobile-close {
+    display: none !important;
   }
 }
 
@@ -156,6 +158,7 @@ app-sidebar {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  flex-shrink: 0;
   border-bottom: 1px solid transparent;
 }
 
@@ -185,20 +188,22 @@ app-sidebar {
 }
 
 .sidebar-nav {
-  padding: 1.25rem 1rem;
-  flex: 1;
+  padding: 0.85rem 0.85rem 1.25rem;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
 
   .nav-link {
     display: flex;
     align-items: center;
     gap: 0.875rem;
-    padding: 0.75rem 1rem;
+    padding: 0.62rem 0.9rem;
     color: var(--text-muted);
     font-weight: 600;
-    font-size: 0.925rem;
+    font-size: 0.9rem;
     border-radius: var(--radius-md);
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.22rem;
     transition: all 0.2s ease;
     position: relative;
     overflow: hidden;
@@ -253,7 +258,7 @@ app-sidebar {
 /* Sidebar Collapsible Submenu & Tree Line (Image 2 style) */
 
 .nav-item-collapsible {
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.22rem;
 }
 
 .collapse-toggle .toggle-chevron {
@@ -318,18 +323,18 @@ app-sidebar {
   position: relative;
   margin-left: calc(1rem + 9.5px);
   padding-left: 0.875rem;
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
   border-left: 1px solid var(--border-color);
 }
 
 .submenu-header {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   text-transform: uppercase;
   font-weight: 700;
   color: var(--text-light);
   letter-spacing: 0.05em;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.3rem;
   padding-left: 0.5rem;
 }
 
@@ -337,7 +342,7 @@ app-sidebar {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.5rem 0.75rem;
+  padding: 0.38rem 0.75rem;
   color: var(--text-muted);
   font-weight: 500;
   font-size: 0.875rem;
@@ -396,8 +401,9 @@ app-sidebar {
 }
 
 .sidebar-footer-graphic {
-  padding: 1rem;
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
   position: relative;
+  flex-shrink: 0;
   background: var(--sidebar-footer-graphic-bg);
   border-top: 1px solid var(--sidebar-footer-graphic-border);
 }
@@ -509,10 +515,7 @@ app-sidebar {
 
 .sidebar-backdrop {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
   background: rgba(15, 23, 42, 0.45);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);

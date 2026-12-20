@@ -224,6 +224,9 @@ export class ContractModal {
           : null,
       employeeId: formValue.employeeId || null,
       contractTypeId: formValue.contractTypeId || null,
+      startDate: formValue.startDate || null,
+      endDate: formValue.endDate || null,
+      signedDate: formValue.signedDate || null,
     };
 
     try {

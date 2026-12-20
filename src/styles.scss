@@ -1746,6 +1746,134 @@ svg g.apextree-selected .apextree-sleek-card {
   transform: translateY(-2px) scale(1.02);
 }
 
+/* ApexTree & ApexMaps Dark Mode Theme Synchronization */
+[data-theme='dark'] {
+  .apextree-container-wrapper {
+    background: var(--bg-surface) !important;
+    border-color: var(--border-color) !important;
+
+    foreignObject > div {
+      background-color: transparent !important;
+      border-color: transparent !important;
+    }
+
+    .apextree-search {
+      background-color: #181b24 !important;
+      border-color: #2c3345 !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    #toolbar {
+      background-color: rgba(24, 27, 36, 0.94) !important;
+      border-color: #2c3345 !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+
+      button,
+      span,
+      svg {
+        color: #e2e8f0 !important;
+        stroke: #e2e8f0 !important;
+      }
+    }
+
+    .apextree-sleek-card {
+      background-color: #181b24 !important;
+      border-top-color: #2c3345 !important;
+      border-right-color: #2c3345 !important;
+      border-bottom-color: #2c3345 !important;
+      box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.45) !important;
+
+      h4 {
+        color: #f1f5f9 !important;
+      }
+
+      > div:first-child {
+        border-color: #2c3345 !important;
+        background-color: #252a38 !important;
+      }
+
+      > div:last-child > div:nth-child(2) {
+        color: #cbd5e1 !important;
+      }
+
+      > div:last-child > div:nth-child(3) {
+        color: #94a3b8 !important;
+      }
+    }
+
+    .apextree-search-input,
+    input[placeholder*='Search'] {
+      background-color: #181b24 !important;
+      color: #f1f5f9 !important;
+      border-color: #2c3345 !important;
+
+      &::placeholder {
+        color: #94a3b8 !important;
+      }
+    }
+
+    [class*='toolbar'] button,
+    .apextree-toolbar button,
+    [class*='apextree'] button {
+      background-color: #181b24 !important;
+      color: #e2e8f0 !important;
+      border-color: #2c3345 !important;
+
+      svg {
+        stroke: #e2e8f0 !important;
+        color: #e2e8f0 !important;
+      }
+
+      &:hover {
+        background-color: #252a38 !important;
+      }
+    }
+  }
+
+  #map {
+    .apexmaps-sphere {
+      fill: #131722 !important;
+    }
+
+    .apexmaps-feature[fill='#eeeeee'],
+    .apexmaps-feature[fill='#EEEEEE'] {
+      fill: #252b3b !important;
+      stroke: #131722 !important;
+    }
+
+    .apexmaps-label {
+      fill: #e2e8f0 !important;
+      stroke: #0f172a !important;
+    }
+
+    .apexmaps-zoom {
+      background: #181b24 !important;
+      border-color: #2c3345 !important;
+    }
+
+    .apexmaps-zoom-button {
+      color: #e2e8f0 !important;
+      border-color: #2c3345 !important;
+
+      &:hover {
+        background: #252a38 !important;
+      }
+    }
+
+    .apexmaps-legend,
+    .apexmaps-legend-title,
+    .apexmaps-legend-item {
+      color: #cbd5e1 !important;
+    }
+
+    .apexmaps-tooltip {
+      background: #181b24 !important;
+      color: #f1f5f9 !important;
+      border-color: #2c3345 !important;
+    }
+  }
+}
+
 /* ==========================================================================
    ApexGrid Dark Mode & Enterprise Layout Enhancements
    ========================================================================== */
@@ -3033,24 +3161,22 @@ svg g.apextree-selected .apextree-sleek-card {
 
 @media (max-width: 575.98px) {
   .app-nav-tabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.45rem 0.5rem;
+    overflow: visible;
 
     .nav-item {
-      flex-shrink: 0;
+      flex: 1 1 auto;
     }
 
     .nav-link {
+      width: 100%;
+      justify-content: center;
       white-space: nowrap;
-      padding: 0.65rem 0.9rem;
-      font-size: 0.82rem;
+      padding: 0.5rem 0.65rem;
+      font-size: 0.78rem;
+      border-radius: 10px;
     }
   }
 }

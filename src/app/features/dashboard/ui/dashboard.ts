@@ -472,11 +472,11 @@ export class Dashboard implements AfterViewInit, OnDestroy {
             </div>
             <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; overflow: hidden;">
               <div style="display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 2px;">
-                <h4 style="font-size: 13px; font-weight: 700; color: #0f172a !important; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; font-family: 'Plus Jakarta Sans', sans-serif;">${content.name}</h4>
+                <h4 style="font-size: 13px; font-weight: 700; color: var(--text-main, #0f172a); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; font-family: 'Plus Jakarta Sans', sans-serif;">${content.name}</h4>
                 ${badgeHtml}
               </div>
-              <div style="font-size: 11px; font-weight: 600; color: #334155 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; font-family: 'Plus Jakarta Sans', sans-serif;">${content.title || content.role || ''}</div>
-              <div style="font-size: 10px; font-weight: 500; color: #64748b !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; font-family: 'Plus Jakarta Sans', sans-serif;">${content.subtitle || content.department || ''}</div>
+              <div style="font-size: 11px; font-weight: 600; color: var(--text-muted, #334155); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; font-family: 'Plus Jakarta Sans', sans-serif;">${content.title || content.role || ''}</div>
+              <div style="font-size: 10px; font-weight: 500; color: var(--text-light, #64748b); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; font-family: 'Plus Jakarta Sans', sans-serif;">${content.subtitle || content.department || ''}</div>
             </div>
           </div>
         `;

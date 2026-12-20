@@ -341,7 +341,7 @@ export class Candidate {
         filterName: CandidateFields.stage,
         filterValue: filterStage,
         filterType: FilterType.string,
-        filterOperator: FilterOperator.like,
+        filterOperator: FilterOperator.equal,
       });
     }
 
@@ -350,7 +350,7 @@ export class Candidate {
         filterName: CandidateFields.gender,
         filterValue: filterGender,
         filterType: FilterType.string,
-        filterOperator: FilterOperator.like,
+        filterOperator: FilterOperator.equal,
       });
     }
 

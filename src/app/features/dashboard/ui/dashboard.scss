@@ -165,6 +165,34 @@
   margin: 0;
 }
 
+/* Store Service Requests Table — Prevent Right-Column Clipping on Desktop */
+
+.store-requests-table {
+  min-width: 600px;
+
+  th,
+  td {
+    padding: 0.7rem 0.45rem;
+    font-size: 0.8rem;
+  }
+
+  th {
+    font-size: 0.68rem;
+  }
+
+  td:nth-child(3) {
+    white-space: normal;
+    min-width: 130px;
+    line-height: 1.35;
+  }
+}
+
+@media (min-width: 1200px) {
+  .store-requests-table {
+    min-width: 0;
+  }
+}
+
 /* Waving Hand & Animated Header Elements */
 
 .wave-hand-emoji {

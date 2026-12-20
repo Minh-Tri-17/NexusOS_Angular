@@ -41,6 +41,25 @@
   }
 }
 
+@media (max-width: 575.98px) {
+  .schedule-nav-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .schedule-month-label {
+    min-width: 0;
+    font-size: 0.85rem;
+    padding-left: 0.25rem !important;
+    padding-right: 0.25rem !important;
+  }
+
+  .schedule-nav-bar > div:last-child,
+  .schedule-month-input {
+    width: 100%;
+  }
+}
+
 /* ==========================================================================
    SCHEDULE PLANNER GRID SCROLLABLE & STICKY 2D MATRIX STYLES
    ========================================================================== */
@@ -199,18 +218,23 @@
 
 .leave-planner-table th:not(.col-employee),
 .leave-planner-table td:not(.col-employee) {
-  min-width: 35px !important;
-  width: 35px !important;
+  min-width: 38px !important;
+  width: 38px !important;
   text-align: center;
+}
+
+.leave-planner-table th:not(.col-employee) {
+  padding: 0.55rem 0.1rem;
 }
 
 @media (min-width: 1400px) {
   .leave-planner-table {
-    min-width: 100% !important;
+    min-width: 1380px !important;
   }
 
   .leave-planner-table th:not(.col-employee),
   .leave-planner-table td:not(.col-employee) {
+    min-width: 38px !important;
     width: calc((100% - 220px) / 31) !important;
   }
 }
@@ -258,10 +282,12 @@
 }
 
 .date-day-name {
-  font-size: 0.725rem;
-  font-weight: 500;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--text-muted);
   text-transform: uppercase;
+  display: block;
 }
 
 .leave-employee-profile {

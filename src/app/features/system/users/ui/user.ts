@@ -142,7 +142,7 @@ export class User {
     const text = this.searchText().trim();
     if (text)
       filter.filters!.push({
-        filterName: `${UserFields.userCode},${UserFields.username},${UserFields.employeeName},${UserFields.email}`,
+        filterName: `${UserFields.userCode},${UserFields.username},${UserFields.email}`,
         filterValue: text,
         filterType: FilterType.string,
         filterOperator: FilterOperator.like,
@@ -152,14 +152,14 @@ export class User {
         filterName: UserFields.userStatus,
         filterValue: this.filterUserStatus(),
         filterType: FilterType.string,
-        filterOperator: FilterOperator.like,
+        filterOperator: FilterOperator.equal,
       });
     if (this.filterUserType())
       filter.filters!.push({
         filterName: UserFields.userType,
         filterValue: this.filterUserType(),
         filterType: FilterType.string,
-        filterOperator: FilterOperator.like,
+        filterOperator: FilterOperator.equal,
       });
     return filter;
   }

@@ -185,7 +185,7 @@ export class Contract {
         filterName: ContractFields.contractStatus,
         filterValue: filterStatus,
         filterType: FilterType.string,
-        filterOperator: FilterOperator.like,
+        filterOperator: FilterOperator.equal,
       });
 
     if (filterApproval)
@@ -193,7 +193,7 @@ export class Contract {
         filterName: ContractFields.approvalStatus,
         filterValue: filterApproval,
         filterType: FilterType.string,
-        filterOperator: FilterOperator.like,
+        filterOperator: FilterOperator.equal,
       });
 
     if (filterSalaryUnit)
@@ -201,7 +201,7 @@ export class Contract {
         filterName: ContractFields.salaryUnit,
         filterValue: filterSalaryUnit,
         filterType: FilterType.string,
-        filterOperator: FilterOperator.like,
+        filterOperator: FilterOperator.equal,
       });
 
     return filter;

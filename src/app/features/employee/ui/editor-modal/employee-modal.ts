@@ -357,6 +357,9 @@ export class EmployeeModal {
     payload.wardId = payload.wardId || null;
     payload.gender = payload.gender || null;
     payload.educationLevel = payload.educationLevel || null;
+    payload.dateOfBirth = payload.dateOfBirth || null;
+    payload.hireDate = payload.hireDate || null;
+    payload.terminationDate = payload.terminationDate || null;
 
     let uploadedPhotoUrl: string | null = null;
 
