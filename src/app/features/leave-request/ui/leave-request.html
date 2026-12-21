@@ -313,8 +313,13 @@
                       <td [attr.colspan]="cell.colspan">
                         <div
                           class="leave-pill-block"
+                          tabindex="0"
                           [class]="cell.pillClass"
                           [class.is-selected]="isSelected(cell.request.id)"
+                          [class.is-single-day]="cell.colspan === 1"
+                          [class.is-two-day]="cell.colspan === 2"
+                          [class.expand-left]="cell.expandLeft"
+                          [attr.data-short-code]="cell.shortCode ?? null"
                           [title]="
                             (cell.request.leaveRequestCode
                               ? '#' + cell.request.leaveRequestCode + ' - '

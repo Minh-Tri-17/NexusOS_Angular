@@ -325,10 +325,12 @@
   backdrop-filter: blur(4px);
   user-select: none;
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     transform: translateY(-2px) scale(1.01);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-    z-index: 20;
+    z-index: 19;
+    outline: none;
   }
 
   &.is-selected {
@@ -336,6 +338,11 @@
     outline-offset: 1px;
     box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
   }
+}
+
+.leave-planner-table td:has(> .leave-pill-block:hover),
+.leave-planner-table td:has(> .leave-pill-block:focus-visible) {
+  z-index: 19;
 }
 
 .leave-pill-title {
@@ -354,6 +361,91 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Compact 1-Day & 2-Day Pills — Hover-to-Expand */
+
+.leave-planner-table td:not([colspan]) > .leave-pill-block,
+.leave-planner-table td[colspan='1'] > .leave-pill-block,
+.leave-pill-block.is-single-day {
+  left: 3px;
+  right: 3px;
+  padding: 4px 2px;
+  align-items: center;
+  text-align: center;
+
+  &[data-short-code]::before {
+    content: attr(data-short-code);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+
+  &[data-short-code] .leave-pill-title,
+  .leave-pill-subtitle {
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+}
+
+.leave-planner-table td[colspan='2'] > .leave-pill-block,
+.leave-pill-block.is-two-day {
+  padding: 4px 6px;
+
+  .leave-pill-subtitle {
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+}
+
+.leave-planner-table td:not([colspan]) > .leave-pill-block,
+.leave-planner-table td[colspan='1'] > .leave-pill-block,
+.leave-pill-block.is-single-day,
+.leave-planner-table td[colspan='2'] > .leave-pill-block,
+.leave-pill-block.is-two-day {
+  &:hover,
+  &:focus-visible {
+    right: auto;
+    width: max-content;
+    min-width: 152px;
+    max-width: 240px;
+    padding: 6px 14px;
+    align-items: flex-start;
+    text-align: left;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+    z-index: 19;
+
+    &::before {
+      display: none;
+    }
+
+    .leave-pill-title {
+      opacity: 1;
+      max-height: 22px;
+    }
+
+    .leave-pill-subtitle {
+      opacity: 0.85;
+      max-height: 20px;
+    }
+  }
+}
+
+.leave-planner-table td:nth-last-child(-n + 4):not([colspan]) > .leave-pill-block,
+.leave-planner-table td:nth-last-child(-n + 4)[colspan='1'] > .leave-pill-block,
+.leave-planner-table td:nth-last-child(-n + 4)[colspan='2'] > .leave-pill-block,
+.leave-pill-block.expand-left {
+  &:hover,
+  &:focus-visible {
+    left: auto;
+    right: 3px;
+  }
 }
 
 /* Leave Types Themes */
@@ -455,5 +547,47 @@
     background: rgba(154, 52, 18, 0.35);
     color: #fdba74;
     border: 1px solid rgba(253, 186, 116, 0.3);
+  }
+
+  .leave-pill-annual.is-single-day:hover,
+  .leave-pill-annual.is-two-day:hover,
+  .leave-pill-annual.is-single-day:focus-visible,
+  .leave-pill-annual.is-two-day:focus-visible {
+    background: #172e54;
+  }
+
+  .leave-pill-sick.is-single-day:hover,
+  .leave-pill-sick.is-two-day:hover,
+  .leave-pill-sick.is-single-day:focus-visible,
+  .leave-pill-sick.is-two-day:focus-visible {
+    background: #133b25;
+  }
+
+  .leave-pill-personal.is-single-day:hover,
+  .leave-pill-personal.is-two-day:hover,
+  .leave-pill-personal.is-single-day:focus-visible,
+  .leave-pill-personal.is-two-day:focus-visible {
+    background: #351a54;
+  }
+
+  .leave-pill-maternity.is-single-day:hover,
+  .leave-pill-maternity.is-two-day:hover,
+  .leave-pill-maternity.is-single-day:focus-visible,
+  .leave-pill-maternity.is-two-day:focus-visible {
+    background: #4e152d;
+  }
+
+  .leave-pill-remote.is-single-day:hover,
+  .leave-pill-remote.is-two-day:hover,
+  .leave-pill-remote.is-single-day:focus-visible,
+  .leave-pill-remote.is-two-day:focus-visible {
+    background: #52240f;
+  }
+
+  .leave-pill-other.is-single-day:hover,
+  .leave-pill-other.is-two-day:hover,
+  .leave-pill-other.is-single-day:focus-visible,
+  .leave-pill-other.is-two-day:focus-visible {
+    background: #1e293b;
   }
 }

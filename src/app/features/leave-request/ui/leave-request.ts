@@ -49,6 +49,8 @@ interface ScheduleCell {
   isToday: boolean;
   request?: LeaveRequestModel;
   leaveTypeName?: string;
+  shortCode?: string;
+  expandLeft?: boolean;
   pillClass?: string;
   dateRangeLabel?: string;
 }
@@ -307,6 +309,8 @@ export class LeaveRequest {
             isToday: false,
             request: seg.req,
             leaveTypeName,
+            shortCode: span === 1 ? this.getLeaveShortCode(leaveTypeName) : undefined,
+            expandLeft: span <= 2 && day >= daysInMonth - 3,
             pillClass: this.getPillThemeClass(leaveTypeName),
             dateRangeLabel: this.formatDateRange(seg.rawStart, seg.rawEnd),
           });
@@ -352,6 +356,16 @@ export class LeaveRequest {
     const year = now.getFullYear();
     const month = String(now.getMonth() + 1).padStart(2, '0');
     return `${year}-${month}`;
+  }
+
+  private getLeaveShortCode(leaveTypeName: string): string {
+    const cleaned = leaveTypeName.trim();
+    if (!cleaned || cleaned === '—') return '1d';
+
+    const words = cleaned.split(/\s+/).filter(Boolean);
+    if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+
+    return cleaned.slice(0, 2).toUpperCase();
   }
 
   private toDateOnly(value: Date | string | null | undefined): Date | null {
