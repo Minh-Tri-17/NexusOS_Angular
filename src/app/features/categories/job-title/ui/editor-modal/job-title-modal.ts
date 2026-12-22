@@ -70,6 +70,8 @@ export class JobTitleModal {
   }
 
   async handleSave() {
+    if (this.isSaving()) return;
+
     if (this.jobTitleForm.invalid) {
       //* markAllAsTouched() đánh dấu tất cả các field đã được tương tác để hiển thị lỗi validation.
       this.jobTitleForm.markAllAsTouched();
@@ -98,4 +100,3 @@ export class JobTitleModal {
 
   //#endregion
 }
-

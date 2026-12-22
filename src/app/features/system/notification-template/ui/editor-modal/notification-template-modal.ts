@@ -82,6 +82,8 @@ export class NotificationTemplateModal {
   }
 
   async handleSave() {
+    if (this.isSaving()) return;
+
     if (this.templateForm.invalid) {
       this.templateForm.markAllAsTouched();
       return;

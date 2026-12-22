@@ -198,7 +198,16 @@
     "viewAllNotifications": "すべての通知を見る",
     "profile": "プロフィール",
     "preferences": "設定・環境設定",
-    "logOut": "ログアウト"
+    "logOut": "ログアウト",
+    "loading": "読み込み中...",
+    "loadingNotifications": "通知を読み込み中...",
+    "noNotifications": "通知はありません。",
+    "unreadTab": "未読",
+    "readTab": "既読",
+    "read": "既読",
+    "searchNotifications": "通知を検索...",
+    "deleteRead": "既読を削除",
+    "notificationsCount": "件の通知"
   },
   "country": {
     "title": "国管理",

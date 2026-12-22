@@ -193,6 +193,8 @@ export class ContractModal {
   }
 
   async handleSave() {
+    if (this.isSaving()) return;
+
     if (this.contractForm.invalid) {
       //* markAllAsTouched() đánh dấu tất cả các field đã được tương tác để hiển thị lỗi validation.
       this.contractForm.markAllAsTouched();
@@ -247,4 +249,3 @@ export class ContractModal {
 
   //#endregion
 }
-

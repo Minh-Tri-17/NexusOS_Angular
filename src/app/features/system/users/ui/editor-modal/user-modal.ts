@@ -200,6 +200,8 @@ export class UserModal {
   }
 
   async handleSave() {
+    if (this.isSaving()) return;
+
     if (this.userForm.invalid) {
       //* markAllAsTouched() đánh dấu tất cả các field đã được tương tác để hiển thị lỗi validation.
       this.userForm.markAllAsTouched();

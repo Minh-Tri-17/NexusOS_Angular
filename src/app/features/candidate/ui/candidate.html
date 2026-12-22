@@ -415,7 +415,7 @@
                       height="40"
                       loading="lazy"
                       class="candidate-avatar"
-                      (error)="handleAvatarError($event, candidate.gender)"
+                      (error)="baseService.handleAvatarError($event, candidate.gender)"
                     />
                     <div class="min-w-0">
                       <h4

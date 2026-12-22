@@ -316,6 +316,8 @@ export class RoleModal implements OnInit {
   }
 
   async handleSave() {
+    if (this.isSaving()) return;
+
     if (this.roleForm.invalid) {
       //* markAllAsTouched() đánh dấu tất cả các field đã được tương tác để hiển thị lỗi validation.
       this.roleForm.markAllAsTouched();

@@ -29,6 +29,7 @@ export const routes: Routes = [
       },
       {
         path: 'country',
+        title: 'Countries | NexusOS',
         canActivate: [permissionGuard],
         data: { permission: PERMISSIONS.country.view },
         loadComponent: () =>
@@ -36,6 +37,7 @@ export const routes: Routes = [
       },
       {
         path: 'province',
+        title: 'Provinces & Cities | NexusOS',
         canActivate: [permissionGuard],
         data: { permission: PERMISSIONS.province.view },
         loadComponent: () =>
@@ -43,12 +45,14 @@ export const routes: Routes = [
       },
       {
         path: 'ward',
+        title: 'Wards & Communes | NexusOS',
         canActivate: [permissionGuard],
         data: { permission: PERMISSIONS.ward.view },
         loadComponent: () => import('./features/categories/ward/ui/ward').then((m) => m.Ward),
       },
       {
         path: 'department',
+        title: 'Departments | NexusOS',
         canActivate: [permissionGuard],
         data: { permission: PERMISSIONS.department.view },
         loadComponent: () =>
@@ -56,6 +60,7 @@ export const routes: Routes = [
       },
       {
         path: 'job-title',
+        title: 'Job Titles | NexusOS',
         canActivate: [permissionGuard],
         data: { permission: PERMISSIONS.jobTitle.view },
         loadComponent: () =>
@@ -63,6 +68,7 @@ export const routes: Routes = [
       },
       {
         path: 'leave-type',
+        title: 'Leave Types | NexusOS',
         canActivate: [permissionGuard],
         data: { permission: PERMISSIONS.leaveType.view },
         loadComponent: () =>
@@ -70,6 +76,7 @@ export const routes: Routes = [
       },
       {
         path: 'contract-type',
+        title: 'Contract Types | NexusOS',
         canActivate: [permissionGuard],
         data: { permission: PERMISSIONS.contractType.view },
         loadComponent: () =>

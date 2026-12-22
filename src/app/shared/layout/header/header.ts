@@ -44,7 +44,7 @@ export class Header implements OnInit {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
   private readonly isBrowser = isPlatformBrowser(this.platformId);
-  private readonly baseService = inject(BaseService);
+  protected readonly baseService = inject(BaseService);
   private readonly notificationHistoryFacade = inject(NotificationHistoryFacade);
 
   protected readonly themeService = inject(ThemeService);

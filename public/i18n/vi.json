@@ -198,7 +198,16 @@
     "viewAllNotifications": "Xem tất cả thông báo",
     "profile": "Hồ sơ cá nhân",
     "preferences": "Tùy chọn",
-    "logOut": "Đăng xuất"
+    "logOut": "Đăng xuất",
+    "loading": "Đang tải...",
+    "loadingNotifications": "Đang tải thông báo...",
+    "noNotifications": "Không có thông báo nào.",
+    "unreadTab": "Chưa đọc",
+    "readTab": "Đã đọc",
+    "read": "đã đọc",
+    "searchNotifications": "Tìm kiếm thông báo...",
+    "deleteRead": "Xóa đã đọc",
+    "notificationsCount": "thông báo"
   },
   "country": {
     "title": "Quản lý quốc gia",

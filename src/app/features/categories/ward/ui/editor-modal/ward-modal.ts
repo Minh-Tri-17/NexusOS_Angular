@@ -123,6 +123,8 @@ export class WardModal {
   }
 
   async handleSave() {
+    if (this.isSaving()) return;
+
     if (this.wardForm.invalid) {
       //* markAllAsTouched() đánh dấu tất cả các field đã được tương tác để hiển thị lỗi validation.
       this.wardForm.markAllAsTouched();

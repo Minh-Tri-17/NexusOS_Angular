@@ -50,7 +50,7 @@ export class Settings {
   private readonly facade = inject(SystemSettingFacade);
   private readonly employeeFacade = inject(EmployeeFacade);
   private readonly fileApi = inject(FileApiService);
-  private readonly baseService = inject(BaseService);
+  protected readonly baseService = inject(BaseService);
   private readonly brandingService = inject(BrandingService);
   private readonly dialogService = inject(DialogService);
   protected readonly authService = inject(AuthService);
@@ -89,7 +89,9 @@ export class Settings {
   readonly activeTab = signal<SettingsTab>('general');
   readonly canUpdate = computed(() => this.authService.hasPermission(this.permissions.update));
   readonly canUpdateAdminProfile = computed(
-    () => Boolean(this.adminEmployee()) && this.authService.hasPermission(this.allPermissions.employee.update),
+    () =>
+      Boolean(this.adminEmployee()) &&
+      this.authService.hasPermission(this.allPermissions.employee.update),
   );
 
   readonly isLoadingSettings = signal(false);

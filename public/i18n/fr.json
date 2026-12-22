@@ -198,7 +198,16 @@
     "viewAllNotifications": "Voir toutes les notifications",
     "profile": "Profil",
     "preferences": "Préférences",
-    "logOut": "Déconnexion"
+    "logOut": "Déconnexion",
+    "loading": "Chargement...",
+    "loadingNotifications": "Chargement des notifications...",
+    "noNotifications": "Aucune notification.",
+    "unreadTab": "Non lues",
+    "readTab": "Lues",
+    "read": "lues",
+    "searchNotifications": "Rechercher des notifications...",
+    "deleteRead": "Supprimer les lues",
+    "notificationsCount": "notifications"
   },
   "country": {
     "title": "Gestion des pays",

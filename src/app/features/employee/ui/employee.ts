@@ -71,7 +71,7 @@ export class Employee {
   private readonly modal = inject(NgbModal);
   private readonly injector = inject(Injector);
   private readonly dialogService = inject(DialogService);
-  private readonly baseService = inject(BaseService);
+  protected readonly baseService = inject(BaseService);
   protected readonly authService = inject(AuthService);
   protected readonly permissions = PERMISSIONS.employee;
 
@@ -465,14 +465,6 @@ export class Employee {
         ],
       }),
     });
-  }
-
-  handleAvatarError(event: Event, gender?: string | number | null) {
-    const img = event.target as HTMLImageElement | null;
-    if (!img || img.dataset['fallbackApplied']) return;
-    img.dataset['fallbackApplied'] = 'true';
-    img.src =
-      gender === Gender.Male ? '/images/avatar-male.jpg' : '/images/avatar-female.jpg';
   }
 
   //#endregion

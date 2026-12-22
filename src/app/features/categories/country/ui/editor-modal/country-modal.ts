@@ -13,13 +13,7 @@ import { CountryModel } from '../../data-access/country.model';
 
 @Component({
   selector: 'app-country-modal',
-  imports: [
-    Modal,
-    ReactiveFormsModule,
-    TranslatePipe,
-    AutoTrimDirective,
-    UppercaseDirective,
-  ],
+  imports: [Modal, ReactiveFormsModule, TranslatePipe, AutoTrimDirective, UppercaseDirective],
   templateUrl: './country-modal.html',
   styleUrl: './country-modal.scss',
 })
@@ -88,6 +82,8 @@ export class CountryModal {
   }
 
   async handleSave() {
+    if (this.isSaving()) return;
+
     if (this.countryForm.invalid) {
       //* markAllAsTouched() đánh dấu tất cả các field đã được tương tác để hiển thị lỗi validation.
       this.countryForm.markAllAsTouched();

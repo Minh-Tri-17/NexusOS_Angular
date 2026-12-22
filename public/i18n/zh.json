@@ -198,7 +198,16 @@
     "viewAllNotifications": "查看全部通知",
     "profile": "个人资料",
     "preferences": "偏好设置",
-    "logOut": "退出登录"
+    "logOut": "退出登录",
+    "loading": "加载中...",
+    "loadingNotifications": "正在加载通知...",
+    "noNotifications": "暂无通知。",
+    "unreadTab": "未读",
+    "readTab": "已读",
+    "read": "已读",
+    "searchNotifications": "搜索通知...",
+    "deleteRead": "删除已读",
+    "notificationsCount": "条通知"
   },
   "country": {
     "title": "国家管理",

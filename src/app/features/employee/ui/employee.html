@@ -344,7 +344,7 @@
                 width="72"
                 height="72"
                 loading="lazy"
-                (error)="handleAvatarError($event, employee.gender)"
+                (error)="baseService.handleAvatarError($event, employee.gender)"
               />
             </div>
             <div class="emp-card-name-row">
@@ -648,7 +648,7 @@
                       height="32"
                       loading="lazy"
                       style="object-fit: cover"
-                      (error)="handleAvatarError($event, employee.gender)"
+                      (error)="baseService.handleAvatarError($event, employee.gender)"
                     />
                   } @else {
                     <span class="text-muted opacity-50">—</span>
@@ -816,7 +816,7 @@
                   : '/images/avatar-female.jpg')
               "
               [alt]="item.employeeName || 'Employee Avatar'"
-              (error)="handleAvatarError($event, item.gender)"
+              (error)="baseService.handleAvatarError($event, item.gender)"
             />
           </div>
           <div>

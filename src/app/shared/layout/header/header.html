@@ -100,7 +100,7 @@
             @if (isLoadingDropdown()) {
               <div class="d-flex align-items-center justify-content-center py-4 text-muted gap-2 small">
                 <span class="spinner-border spinner-border-sm text-primary" role="status"></span>
-                <span>Đang tải...</span>
+                <span>{{ 'header.loading' | translate }}</span>
               </div>
             } @else {
               @for (item of dropdownNotifications(); track item.id) {
@@ -143,7 +143,7 @@
                   </div>
                 </div>
               } @empty {
-                <div class="text-center py-4 text-muted small">Không có thông báo nào.</div>
+                <div class="text-center py-4 text-muted small">{{ 'header.noNotifications' | translate }}</div>
               }
             }
           </div>
@@ -169,7 +169,14 @@
         aria-expanded="false"
       >
         <div class="avatar-wrapper">
-          <img [src]="avatarUrl()" [alt]="displayName()" width="40" height="40" class="user-avatar-img" />
+          <img
+            [src]="avatarUrl()"
+            [alt]="displayName()"
+            width="40"
+            height="40"
+            class="user-avatar-img"
+            (error)="baseService.handleAvatarError($event, currentUser()?.gender)"
+          />
           <span class="avatar-status-online" title="Online"></span>
         </div>
         <div class="user-info-text d-none d-md-block text-start">
@@ -180,7 +187,14 @@
       </button>
       <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu" ngbDropdownMenu>
         <li class="dropdown-header-info">
-          <img [src]="avatarUrl()" [alt]="displayName()" width="38" height="38" class="header-avatar" />
+          <img
+            [src]="avatarUrl()"
+            [alt]="displayName()"
+            width="38"
+            height="38"
+            class="header-avatar"
+            (error)="baseService.handleAvatarError($event, currentUser()?.gender)"
+          />
           <div class="header-details">
             <div class="header-name">{{ displayName() }}</div>
             <div class="header-email">{{ currentUser()?.username || '' }}</div>
@@ -263,7 +277,7 @@
               [class.active]="filterTab() === 'all'"
               (click)="handleFilterTabChange('all')"
             >
-              Tất cả
+              {{ 'common.all' | translate }}
             </button>
             <button
               type="button"
@@ -271,7 +285,7 @@
               [class.active]="filterTab() === 'unread'"
               (click)="handleFilterTabChange('unread')"
             >
-              Chưa đọc
+              {{ 'header.unreadTab' | translate }}
             </button>
             <button
               type="button"
@@ -279,7 +293,7 @@
               [class.active]="filterTab() === 'read'"
               (click)="handleFilterTabChange('read')"
             >
-              Đã đọc
+              {{ 'header.readTab' | translate }}
             </button>
           </div>
         </div>
@@ -295,8 +309,8 @@
               id="notifModalSearchEl"
               name="notifModalSearch"
               type="search"
-              aria-label="Tìm kiếm thông báo"
-              placeholder="Tìm kiếm thông báo…"
+              [attr.aria-label]="'header.searchNotifications' | translate"
+              placeholder="{{ 'header.searchNotifications' | translate }}"
               [value]="searchText()"
               (input)="handleInputChange(notifModalSearchEl.value)"
               (keyup.enter)="handleSearch(notifModalSearchEl.value)"
@@ -320,10 +334,12 @@
       >
         <div class="text-muted fs-xs d-inline-flex align-items-center gap-2 flex-wrap">
           <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1">
-            <i class="fa-solid fa-circle-dot me-1 fs-xs"></i>{{ modalUnreadCount() }} chưa đọc
+            <i class="fa-solid fa-circle-dot me-1 fs-xs"></i>{{ modalUnreadCount() }}
+            {{ 'header.unread' | translate }}
           </span>
           <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-1">
-            <i class="fa-solid fa-check me-1 fs-xs"></i>{{ modalReadCount() }} đã đọc
+            <i class="fa-solid fa-check me-1 fs-xs"></i>{{ modalReadCount() }}
+            {{ 'header.read' | translate }}
           </span>
         </div>
         <div class="d-flex align-items-center gap-3">
@@ -333,7 +349,7 @@
             [disabled]="modalUnreadCount() === 0 || isLoading()"
             (click)="handleMarkAllAsRead()"
           >
-            <i class="fa-solid fa-check-double me-1"></i>Đánh dấu tất cả đã đọc
+            <i class="fa-solid fa-check-double me-1"></i>{{ 'header.markAllAsRead' | translate }}
           </button>
           <span class="text-muted opacity-40">|</span>
           <button
@@ -342,7 +358,7 @@
             [disabled]="modalReadCount() === 0 || isLoading()"
             (click)="handleDeleteReadNotifications()"
           >
-            <i class="fa-solid fa-trash-can me-1"></i>Xóa đã đọc
+            <i class="fa-solid fa-trash-can me-1"></i>{{ 'header.deleteRead' | translate }}
           </button>
         </div>
       </div>
@@ -351,7 +367,7 @@
         @if (isLoading()) {
           <div class="d-flex align-items-center justify-content-center py-5 text-muted gap-2 small">
             <span class="spinner-border spinner-border-sm text-primary" role="status"></span>
-            <span>Đang tải thông báo...</span>
+            <span>{{ 'header.loadingNotifications' | translate }}</span>
           </div>
         } @else {
           @for (item of notifications(); track item.id) {
@@ -416,7 +432,7 @@
               </div>
             </div>
           } @empty {
-            <div class="text-center py-5 text-muted small">Không có thông báo nào.</div>
+            <div class="text-center py-5 text-muted small">{{ 'header.noNotifications' | translate }}</div>
           }
         }
       </div>
@@ -424,10 +440,10 @@
       @if (pageCount() > 1) {
         <div class="d-flex align-items-center justify-content-between pt-3 mt-3 border-top">
           <span class="text-muted fs-xs">
-            Trang <strong>{{ pageIndex() }}</strong> / {{ pageCount() }} ({{
+            {{ 'common.page' | translate }} <strong>{{ pageIndex() }}</strong> / {{ pageCount() }} ({{
               totalRecord()
             }}
-            thông báo)
+            {{ 'header.notificationsCount' | translate }})
           </span>
           <div class="d-flex align-items-center gap-1">
             <button

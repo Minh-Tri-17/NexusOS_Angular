@@ -223,6 +223,8 @@ export class LeaveRequestModal {
   }
 
   async handleSave() {
+    if (this.isSaving()) return;
+
     if (this.leaveRequestForm.invalid) {
       //* markAllAsTouched() đánh dấu tất cả các field đã được tương tác để hiển thị lỗi validation.
       this.leaveRequestForm.markAllAsTouched();

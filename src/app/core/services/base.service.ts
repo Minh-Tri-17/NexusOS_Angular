@@ -55,10 +55,9 @@ export class BaseService {
     });
   }
 
-  resetFileInput(
-    input: HTMLInputElement | ElementRef<HTMLInputElement> | null | undefined,
-  ): void {
+  resetFileInput(input: HTMLInputElement | ElementRef<HTMLInputElement> | null | undefined): void {
     if (!input) return;
+    // instanceof: kiểm tra kiểu runtime; ElementRef: lớp Angular bọc thẻ DOM thật (.nativeElement)
     const element = input instanceof ElementRef ? input.nativeElement : input;
     element.value = '';
   }
@@ -69,6 +68,18 @@ export class BaseService {
   ): void {
     control?.setValue(null);
     this.resetFileInput(input);
+  }
+
+  handleAvatarError(event: Event, gender?: string | number | null): void {
+    const img = event.target as HTMLImageElement | null;
+    if (!img || img.dataset['fallbackApplied']) return;
+    img.dataset['fallbackApplied'] = 'true';
+
+    const isMale =
+      String(gender ?? '')
+        .trim()
+        .toLowerCase() === 'male';
+    img.src = isMale ? '/images/avatar-male.jpg' : '/images/avatar-female.jpg';
   }
 
   //#endregion

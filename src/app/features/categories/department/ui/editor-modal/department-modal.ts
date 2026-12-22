@@ -114,6 +114,8 @@ export class DepartmentModal {
   }
 
   async handleSave() {
+    if (this.isSaving()) return;
+
     if (this.departmentForm.invalid) {
       //* markAllAsTouched() đánh dấu tất cả các field đã được tương tác để hiển thị lỗi validation.
       this.departmentForm.markAllAsTouched();
@@ -145,4 +147,3 @@ export class DepartmentModal {
 
   //#endregion
 }
-

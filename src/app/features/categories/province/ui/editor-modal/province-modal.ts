@@ -123,6 +123,8 @@ export class ProvinceModal {
   }
 
   async handleSave() {
+    if (this.isSaving()) return;
+
     if (this.provinceForm.invalid) {
       //* markAllAsTouched() đánh dấu tất cả các field đã được tương tác để hiển thị lỗi validation.
       this.provinceForm.markAllAsTouched();

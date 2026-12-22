@@ -198,7 +198,16 @@
     "viewAllNotifications": "View all notifications",
     "profile": "Profile",
     "preferences": "Preferences",
-    "logOut": "Log out"
+    "logOut": "Log out",
+    "loading": "Loading...",
+    "loadingNotifications": "Loading notifications...",
+    "noNotifications": "No notifications found.",
+    "unreadTab": "Unread",
+    "readTab": "Read",
+    "read": "read",
+    "searchNotifications": "Search notifications...",
+    "deleteRead": "Delete read",
+    "notificationsCount": "notifications"
   },
   "country": {
     "title": "Country Management",
@@ -400,7 +409,7 @@
     "signedDate": "Signed Date",
     "signedBy": "Signed By",
     "draft": "Draft",
-    "canceled": "Canceled",
+    "canceled": "Cancelled",
     "active": "Active",
     "expired": "Expired",
     "terminated": "Terminated",

@@ -544,6 +544,7 @@
                       [alt]="adminFullName() || authService.currentUser()?.fullName || 'User'"
                       class="rounded-circle border border-2 border-white shadow-xs"
                       style="width: 48px; height: 48px; object-fit: cover"
+                      (error)="baseService.handleAvatarError($event, adminEmployee()?.gender || authService.currentUser()?.gender)"
                     />
                     <span
                       class="position-absolute bottom-0 end-0 bg-success border border-2 border-white rounded-circle p-1"
@@ -1358,6 +1359,7 @@
                         [alt]="item.updatedByName || 'User'"
                         class="rounded-circle flex-shrink-0 border"
                         style="width: 32px; height: 32px; object-fit: cover"
+                        (error)="baseService.handleAvatarError($event, 'male')"
                       />
                       <div class="min-w-0">
                         <div class="d-flex align-items-center gap-2 flex-wrap">

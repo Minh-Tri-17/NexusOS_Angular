@@ -259,7 +259,10 @@ export class CandidateModal {
   removePhoto(fileInput?: HTMLInputElement) {
     this.selectedPhotoFile.set(null);
     this.photoPreview.set('');
-    this.baseService.clearFileField(this.candidateForm.controls.photo, fileInput ?? this.photoInput());
+    this.baseService.clearFileField(
+      this.candidateForm.controls.photo,
+      fileInput ?? this.photoInput(),
+    );
   }
 
   handleFileSelect(event: Event) {
@@ -280,6 +283,8 @@ export class CandidateModal {
   }
 
   async handleSave() {
+    if (this.isSaving()) return;
+
     if (this.candidateForm.invalid) {
       //* markAllAsTouched() đánh dấu tất cả các field đã được tương tác để hiển thị lỗi validation.
       this.candidateForm.markAllAsTouched();

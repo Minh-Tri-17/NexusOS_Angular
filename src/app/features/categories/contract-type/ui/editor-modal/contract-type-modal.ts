@@ -12,13 +12,7 @@ import { ContractTypeModel } from '../../data-access/contract-type.model';
 
 @Component({
   selector: 'app-contract-type-modal',
-  imports: [
-    Modal,
-    ReactiveFormsModule,
-    TranslatePipe,
-    AutoTrimDirective,
-    UppercaseDirective,
-  ],
+  imports: [Modal, ReactiveFormsModule, TranslatePipe, AutoTrimDirective, UppercaseDirective],
   templateUrl: './contract-type-modal.html',
   styleUrl: './contract-type-modal.scss',
 })
@@ -76,6 +70,8 @@ export class ContractTypeModal {
   }
 
   async handleSave() {
+    if (this.isSaving()) return;
+
     if (this.contractTypeForm.invalid) {
       //* markAllAsTouched() đánh dấu tất cả các field đã được tương tác để hiển thị lỗi validation.
       this.contractTypeForm.markAllAsTouched();
@@ -104,4 +100,3 @@ export class ContractTypeModal {
 
   //#endregion
 }
-

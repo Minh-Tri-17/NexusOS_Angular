@@ -12,13 +12,7 @@ import { LeaveTypeModel } from '../../data-access/leave-type.model';
 
 @Component({
   selector: 'app-leave-type-modal',
-  imports: [
-    Modal,
-    ReactiveFormsModule,
-    TranslatePipe,
-    AutoTrimDirective,
-    UppercaseDirective,
-  ],
+  imports: [Modal, ReactiveFormsModule, TranslatePipe, AutoTrimDirective, UppercaseDirective],
   templateUrl: './leave-type-modal.html',
   styleUrl: './leave-type-modal.scss',
 })
@@ -76,6 +70,8 @@ export class LeaveTypeModal {
   }
 
   async handleSave() {
+    if (this.isSaving()) return;
+
     if (this.leaveTypeForm.invalid) {
       //* markAllAsTouched() đánh dấu tất cả các field đã được tương tác để hiển thị lỗi validation.
       this.leaveTypeForm.markAllAsTouched();
@@ -104,4 +100,3 @@ export class LeaveTypeModal {
 
   //#endregion
 }
-
