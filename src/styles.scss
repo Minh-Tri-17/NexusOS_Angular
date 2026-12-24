@@ -1089,9 +1089,15 @@
     filter: invert(1) grayscale(100%) brightness(200%);
   }
 
-  .modal-content .input-group-text {
+  .modal-content .input-group:not(.custom-input-group) > .input-group-text {
     background-color: var(--bg-hover) !important;
     border-color: var(--border-color) !important;
+    color: var(--text-muted) !important;
+  }
+
+  .modal-content .custom-input-group .input-group-text {
+    background-color: transparent !important;
+    border: none !important;
     color: var(--text-muted) !important;
   }
 
