@@ -591,3 +591,43 @@
     background: #1e293b;
   }
 }
+
+:host-context([data-palette='mono']) {
+  .leave-planner-table th.is-today {
+    background-color: #f4e5e2;
+    color: #4d201d;
+  }
+
+  .leave-planner-table td.is-today {
+    background-color: rgba(77, 32, 29, 0.05);
+  }
+
+  .leave-planner-table tbody tr:hover td:not(.col-employee) {
+    background-color: rgba(77, 32, 29, 0.025);
+  }
+
+  .leave-pill-block.is-selected {
+    outline-color: #4d201d;
+    box-shadow: 0 0 0 4px rgba(77, 32, 29, 0.16);
+  }
+}
+
+:host-context([data-theme='dark'][data-palette='mono']) {
+  .leave-planner-table th.is-today {
+    background-color: rgba(122, 54, 48, 0.32) !important;
+    color: #e5c7a7 !important;
+  }
+
+  .leave-planner-table td.is-today {
+    background-color: rgba(122, 54, 48, 0.14) !important;
+  }
+
+  .leave-planner-table tbody tr:hover td:not(.col-employee) {
+    background-color: rgba(212, 176, 138, 0.04);
+  }
+
+  .leave-pill-block.is-selected {
+    outline-color: #d4b08a;
+    box-shadow: 0 0 0 4px rgba(212, 176, 138, 0.22);
+  }
+}

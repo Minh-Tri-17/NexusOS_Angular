@@ -453,6 +453,11 @@ app-sidebar {
   background: linear-gradient(90deg, #6b2f2a 0%, #b88454 50%, #e5c7a7 100%) !important;
 }
 
+:host-context([data-palette='mono']) .sidebar-nav-link.active,
+:host-context([data-palette='mono']) .nav-link.active {
+  box-shadow: 0 4px 12px rgba(77, 32, 29, 0.14);
+}
+
 .status-indicator-pill {
   display: inline-flex;
   align-items: center;

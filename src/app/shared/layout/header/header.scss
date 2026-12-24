@@ -1007,3 +1007,157 @@ app-header {
     }
   }
 }
+
+/* Mono Mode (Atelier Espresso) — Notification & Header Overrides */
+[data-palette='mono'] {
+  .topbar-search-box:focus-within {
+    border-color: #4d201d;
+    box-shadow: 0 4px 16px rgba(77, 32, 29, 0.12);
+  }
+
+  .topbar-search-box:focus-within > i {
+    color: #4d201d;
+  }
+
+  .notif-title i,
+  .notif-action-btn,
+  .notif-show-more {
+    color: #4d201d;
+  }
+
+  .notif-count-badge {
+    background: rgba(77, 32, 29, 0.1);
+    color: #4d201d;
+  }
+
+  .notif-action-btn:hover:not(:disabled),
+  .notif-show-more:hover {
+    background: rgba(77, 32, 29, 0.1);
+    color: #381513;
+  }
+
+  .notif-item.unread {
+    background-color: rgba(77, 32, 29, 0.05);
+
+    &:hover {
+      background-color: rgba(77, 32, 29, 0.08);
+    }
+  }
+
+  .unread-dot {
+    background: #4d201d;
+    box-shadow: 0 0 0 2px rgba(77, 32, 29, 0.22);
+  }
+
+  .notif-modal-search-box input:focus {
+    border-color: #4d201d;
+    box-shadow: 0 0 0 3px rgba(77, 32, 29, 0.15);
+  }
+
+  .notif-filter-btn {
+    &:hover:not(.active) {
+      background: rgba(77, 32, 29, 0.08);
+      color: #4d201d;
+    }
+
+    &.active {
+      background: #4d201d;
+      border-color: #4d201d;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(77, 32, 29, 0.26);
+    }
+  }
+
+  .notif-modal-list::-webkit-scrollbar-thumb {
+    background: rgba(77, 32, 29, 0.3);
+  }
+
+  .notif-modal-item {
+    &:hover {
+      border-color: rgba(77, 32, 29, 0.35);
+    }
+
+    &.unread {
+      border-left: 3.5px solid #4d201d;
+      background: rgba(77, 32, 29, 0.03);
+    }
+
+    .badge.bg-indigo {
+      background-color: #4d201d !important;
+      color: #ffffff !important;
+    }
+  }
+
+  .notif-item-action-icon:hover {
+    background: rgba(77, 32, 29, 0.12);
+    color: #4d201d;
+  }
+}
+
+[data-theme='dark'][data-palette='mono'] {
+  .notif-count-badge {
+    background: rgba(212, 176, 138, 0.16);
+    color: #e5c7a7;
+  }
+
+  .notif-title i,
+  .notif-action-btn,
+  .notif-show-more {
+    color: #e5c7a7;
+  }
+
+  .notif-action-btn:hover:not(:disabled),
+  .notif-show-more:hover {
+    background: rgba(212, 176, 138, 0.16);
+  }
+
+  .notif-item.unread {
+    background-color: rgba(122, 54, 48, 0.18) !important;
+    border-left: 3px solid #d4b08a !important;
+  }
+
+  .notif-filter-btn {
+    &:hover:not(.active) {
+      border-color: rgba(212, 176, 138, 0.32);
+      color: #e5c7a7;
+    }
+
+    &.active {
+      background: #6b2f2a;
+      border-color: #d4b08a;
+      color: #f5ede4;
+    }
+  }
+
+  .notif-modal-search-box input:focus {
+    border-color: #d4b08a;
+    box-shadow: 0 0 0 3px rgba(212, 176, 138, 0.24);
+  }
+
+  .notif-modal-item {
+    &:hover {
+      border-color: rgba(212, 176, 138, 0.4);
+    }
+
+    &.unread {
+      background: rgba(122, 54, 48, 0.18) !important;
+      border-color: rgba(212, 176, 138, 0.32) !important;
+      border-left: 3.5px solid #d4b08a !important;
+    }
+
+    .badge.bg-indigo {
+      background-color: #6b2f2a !important;
+      color: #f5ede4 !important;
+    }
+  }
+
+  .notif-item-action-icon {
+    background: rgba(38, 35, 32, 0.9);
+    color: #a89f96;
+
+    &:hover {
+      background: rgba(212, 176, 138, 0.18);
+      color: #e5c7a7;
+    }
+  }
+}

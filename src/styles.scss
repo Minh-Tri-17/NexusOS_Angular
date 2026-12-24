@@ -1164,7 +1164,8 @@
   }
 
   .view-toggle-btn.active {
-    background: #3b82f6;
+    background: var(--submenu-node-active-bg, #3b82f6);
+    color: #ffffff;
   }
 
   .match-high {
@@ -3716,10 +3717,25 @@ html.theme-switching *::after {
   --erp-card-bg: #1b1917;
   --erp-card-border: #2f2b27;
   --erp-card-shadow: 0 4px 20px rgba(0, 0, 0, 0.44);
+  --topbar-scrolled-border: var(--border-color);
   --topbar-btn-hover-color: var(--accent-hover);
+  --btn-icon-action-color: #d1c6bc;
   --theme-toggle-color: #dfb47e;
+  --dropdown-item-color: #d6cfc7;
+  --dropdown-icon-box-color: #c9c1b8;
+  --dropdown-header-name-color: var(--text-main);
+  --dropdown-header-email-color: var(--text-muted);
   --dropdown-icon-box-hover-bg: rgba(212, 176, 138, 0.20);
   --dropdown-icon-box-hover-color: var(--accent-hover);
+  --color-text-dark-override: var(--text-main);
+  --color-text-muted-override: var(--text-muted);
+  --page-header-subtitle-color: var(--text-muted);
+  --submenu-rail-bg: var(--border-color);
+  --submenu-node-bg: var(--bg-app);
+  --submenu-node-border: var(--border-color);
+  --submenu-node-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --submenu-node-color: var(--text-muted);
+  --submenu-node-hover-bg: var(--bg-hover);
   --submenu-node-active-bg: #6b2f2a;
   --submenu-node-active-border: var(--accent);
   --submenu-node-hover-border: var(--accent);
@@ -3994,12 +4010,17 @@ html.theme-switching *::after {
 
   .notif-action-btn,
   .notif-item-action-icon:hover {
-    color: #4d201d !important;
+    color: var(--accent, #4d201d) !important;
   }
 
   .notif-modal-search-box input:focus {
     border-color: #4d201d !important;
     box-shadow: 0 0 0 3px rgba(77, 32, 29, 0.15) !important;
+  }
+
+  .view-toggle-btn.active {
+    background: var(--primary-600) !important;
+    color: #ffffff !important;
   }
 
   /* Global Checkbox / Radio / Switch & Export Radio Card Mono Light Overrides */
@@ -4046,6 +4067,47 @@ html.theme-switching *::after {
       background-color: #4d201d !important;
     }
   }
+
+  /* Remaining Global Chrome / Focus / Tab / Tree / Icon Mono Light Overrides */
+  #themeToggleBtn i.fa-moon {
+    color: #6e332e !important;
+  }
+
+  .apextree-sleek-card.selected,
+  .apextree-sleek-card.active,
+  svg g.selected .apextree-sleek-card,
+  svg g[data-selected='true'] .apextree-sleek-card,
+  svg g.apextree-selected .apextree-sleek-card {
+    box-shadow:
+      0 0 0 3px rgba(77, 32, 29, 0.28),
+      0 10px 25px -5px rgba(77, 32, 29, 0.22) !important;
+  }
+
+  .modal-search-input:focus {
+    box-shadow:
+      0 0 0 4px rgba(77, 32, 29, 0.16),
+      0 2px 8px rgba(31, 23, 21, 0.08) !important;
+  }
+
+  .app-nav-tabs .nav-link {
+    &:hover {
+      background: rgba(77, 32, 29, 0.05) !important;
+    }
+
+    &.active {
+      background: linear-gradient(180deg, rgba(77, 32, 29, 0.04) 0%, rgba(77, 32, 29, 0.1) 100%) !important;
+      box-shadow: 0 4px 12px rgba(77, 32, 29, 0.08) !important;
+    }
+  }
+
+  .custom-input-group:focus-within {
+    border-color: #4d201d !important;
+    box-shadow: 0 0 0 3px rgba(77, 32, 29, 0.15) !important;
+  }
+
+  .custom-form-hint i {
+    color: #4d201d !important;
+  }
 }
 
 [data-theme='dark'][data-palette='mono'] {
@@ -4067,6 +4129,11 @@ html.theme-switching *::after {
     border-color: rgba(212, 176, 138, 0.3) !important;
   }
 
+  .notif-action-btn,
+  .notif-item-action-icon:hover {
+    color: #e5c7a7 !important;
+  }
+
   .notif-filter-btn.active {
     background-color: #6b2f2a !important;
     border-color: #d4b08a !important;
@@ -4081,6 +4148,58 @@ html.theme-switching *::after {
   .notif-modal-search-box input:focus {
     border-color: #d4b08a !important;
     box-shadow: 0 0 0 3px rgba(212, 176, 138, 0.24) !important;
+  }
+
+  /* Remaining Global Chrome / Focus / Tab / Tree / Icon Mono Dark Overrides */
+  --shadow-focus: 0 0 0 4px rgba(212, 176, 138, 0.24);
+  --submenu-node-hover-shadow: 0 4px 14px rgba(212, 176, 138, 0.24);
+  --submenu-node-active-shadow: 0 4px 14px rgba(107, 47, 42, 0.45);
+
+  .apextree-sleek-card.selected,
+  .apextree-sleek-card.active,
+  svg g.selected .apextree-sleek-card,
+  svg g[data-selected='true'] .apextree-sleek-card,
+  svg g.apextree-selected .apextree-sleek-card {
+    box-shadow:
+      0 0 0 3px rgba(212, 176, 138, 0.34),
+      0 10px 25px -5px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  .modal-search-input:focus {
+    box-shadow:
+      0 0 0 4px rgba(212, 176, 138, 0.22),
+      0 2px 8px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  .app-nav-tabs .nav-link {
+    &:hover {
+      background: rgba(212, 176, 138, 0.08) !important;
+    }
+
+    &.active {
+      background: linear-gradient(180deg, rgba(212, 176, 138, 0.06) 0%, rgba(122, 54, 48, 0.22) 100%) !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+
+      &::after {
+        background: linear-gradient(90deg, #b88454 0%, #e5c7a7 100%) !important;
+        box-shadow: 0 -2px 8px rgba(212, 176, 138, 0.32) !important;
+      }
+    }
+  }
+
+  .custom-input-group:focus-within {
+    border-color: #d4b08a !important;
+    box-shadow: 0 0 0 3px rgba(212, 176, 138, 0.2) !important;
+  }
+
+  .custom-form-hint i,
+  .filter-chip i.chip-icon {
+    color: #d4b08a !important;
+  }
+
+  .view-toggle-btn.active {
+    background: var(--submenu-node-active-bg, #6b2f2a) !important;
+    color: #ffffff !important;
   }
 
   /* Global Checkbox / Radio / Switch & Export Radio Card Mono Dark Overrides */
