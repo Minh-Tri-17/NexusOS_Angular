@@ -11,20 +11,6 @@ app-auth {
   overflow-x: hidden;
 }
 
-.auth-bg-gradient {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-  background:
-    radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.14), transparent 50%),
-    radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.13), transparent 50%);
-  pointer-events: none;
-  z-index: 0;
-}
-
 .auth-topbar {
   position: fixed;
   top: 1.25rem;
@@ -495,44 +481,6 @@ app-auth .brand-subtitle {
   animation: topicShadowBreath 6.5s ease-in-out 0.9s infinite;
 }
 
-.auth-glow-orb {
-  position: fixed;
-  border-radius: 50%;
-  filter: blur(110px);
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.55;
-  will-change: transform;
-}
-
-.auth-glow-orb-1 {
-  top: -120px;
-  left: -120px;
-  width: 520px;
-  height: 520px;
-  background: radial-gradient(
-    circle,
-    rgba(59, 130, 246, 0.36) 0%,
-    rgba(99, 102, 241, 0.16) 45%,
-    rgba(99, 102, 241, 0) 72%
-  );
-  animation: orbFloat1 18s ease-in-out infinite;
-}
-
-.auth-glow-orb-2 {
-  bottom: -140px;
-  right: -100px;
-  width: 560px;
-  height: 560px;
-  background: radial-gradient(
-    circle,
-    rgba(168, 85, 247, 0.34) 0%,
-    rgba(139, 92, 246, 0.15) 45%,
-    rgba(168, 85, 247, 0) 72%
-  );
-  animation: orbFloat2 22s ease-in-out infinite;
-}
-
 .animate-item {
   animation: authItemUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -548,8 +496,6 @@ app-auth .brand-subtitle {
   .topic-levitate,
   .topic-aura,
   .topic-floor-shadow,
-  .auth-glow-orb-1,
-  .auth-glow-orb-2,
   .animate-item {
     animation: none !important;
     transform: none !important;
@@ -622,33 +568,6 @@ app-auth .brand-subtitle {
 
   .brand-footer {
     border-top-color: rgba(255, 255, 255, 0.07);
-  }
-
-  .auth-bg-gradient {
-    background:
-      radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.12), transparent 50%),
-      radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.1), transparent 50%);
-  }
-
-  .auth-glow-orb {
-    filter: blur(120px);
-    opacity: 0.28;
-  }
-
-  .auth-glow-orb-1 {
-    top: -120px;
-    left: -120px;
-    width: 480px;
-    height: 480px;
-    background: radial-gradient(circle, rgba(79, 70, 229, 0.18) 0%, rgba(99, 102, 241, 0) 70%);
-  }
-
-  .auth-glow-orb-2 {
-    bottom: -150px;
-    right: -100px;
-    width: 520px;
-    height: 520px;
-    background: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, rgba(56, 189, 248, 0) 70%);
   }
 
   .topic-aura {

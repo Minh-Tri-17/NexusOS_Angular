@@ -423,6 +423,10 @@ export class Header implements OnInit {
     this.themeService.toggleTheme();
   }
 
+  handleTogglePalette() {
+    this.themeService.togglePalette();
+  }
+
   handleToggleCollapsed() {
     this.themeService.toggleCollapsed();
   }

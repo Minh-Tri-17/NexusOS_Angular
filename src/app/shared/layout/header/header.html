@@ -42,9 +42,20 @@
       <button
         type="button"
         class="btn-icon-action"
+        id="paletteToggleBtn"
+        title="Toggle Multi-Color/Monochrome Mode"
+        aria-label="Toggle Multi-Color/Monochrome Mode"
+        (click)="handleTogglePalette()"
+      >
+        <i class="fa-solid fa-palette" aria-hidden="true"></i>
+      </button>
+
+      <button
+        type="button"
+        class="btn-icon-action"
         id="themeToggleBtn"
-        [title]="themeService.isDark() ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
-        [attr.aria-label]="themeService.isDark() ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
+        title="Toggle Light/Dark Theme"
+        aria-label="Toggle Light/Dark Theme"
         (click)="handleToggleTheme()"
       >
         <i class="fa-regular" [class]="themeService.isDark() ? 'fa-sun' : 'fa-moon'" aria-hidden="true"></i>

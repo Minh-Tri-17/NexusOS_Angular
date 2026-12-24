@@ -5,10 +5,7 @@
     <title>NexusOS - Angular</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="NexusOS Enterprise HR, Operations & Management Platform"
-    />
+    <meta name="description" content="NexusOS Enterprise HR, Operations & Management Platform" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://nexus-os-angular.vercel.app/" />
 
@@ -23,10 +20,7 @@
       property="og:description"
       content="NexusOS Enterprise HR, Operations & Management Platform"
     />
-    <meta
-      property="og:image"
-      content="https://nexus-os-angular.vercel.app/images/og-preview.png"
-    />
+    <meta property="og:image" content="https://nexus-os-angular.vercel.app/images/og-preview.png" />
     <meta
       property="og:image:secure_url"
       content="https://nexus-os-angular.vercel.app/images/og-preview.png"
@@ -61,13 +55,19 @@
     <script>
       (function () {
         const savedTheme = localStorage.getItem('nexusOS-theme');
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        const savedPalette = localStorage.getItem('nexusOS-palette') === 'mono' ? 'mono' : 'multi';
+        document.documentElement.setAttribute('data-palette', savedPalette);
+
         if (savedTheme === 'dark') {
           document.documentElement.setAttribute('data-theme', savedTheme);
           document.documentElement.style.colorScheme = 'dark';
-          const themeMeta = document.querySelector('meta[name="theme-color"]');
-          if (themeMeta) themeMeta.setAttribute('content', '#121214');
+          if (themeMeta)
+            themeMeta.setAttribute('content', savedPalette === 'mono' ? '#121110' : '#121214');
         } else {
           document.documentElement.style.colorScheme = 'light';
+          if (themeMeta)
+            themeMeta.setAttribute('content', savedPalette === 'mono' ? '#f7f5f3' : '#f5f7fc');
         }
 
         const savedCollapsed = localStorage.getItem('nexusOS-collapsed');

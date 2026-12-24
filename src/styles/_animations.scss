@@ -269,26 +269,6 @@
    8. AUTHENTICATION ANIMATIONS & KINETIC MOTION SYSTEM
    -------------------------------------------------------------------------- */
 
-@keyframes orbFloat1 {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(30px, 40px) scale(1.1);
-  }
-}
-
-@keyframes orbFloat2 {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(-35px, -25px) scale(1.08);
-  }
-}
-
 @keyframes topicFloat {
   0%,
   100% {

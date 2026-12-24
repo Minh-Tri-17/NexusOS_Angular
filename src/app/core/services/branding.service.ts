@@ -4,17 +4,20 @@ import { SystemBrandingModel } from '../../features/system/settings/data-access/
 import { API_CONSTANTS } from '../constants/api.constants';
 import { Result } from '../models/common.model';
 import { BaseApiService } from './base-api.service';
+import { ThemeService } from './theme.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class BrandingService extends BaseApiService {
   private readonly title = inject(Title);
+  private readonly themeService = inject(ThemeService);
 
   //#region //@ PROPS
 
   readonly defaultBrandName = 'Nexus';
-  readonly defaultLogoUrl = '/images/logo.png';
+  readonly defaultLogoUrl = '/images/logo-multi.png';
+  readonly monoLogoUrl = '/images/logo-mono.png';
 
   //#endregion
 
@@ -24,7 +27,11 @@ export class BrandingService extends BaseApiService {
   readonly orgLogoUrl = signal('');
   readonly industrySector = signal('');
   readonly brandName = computed(() => this.orgName().trim() || this.defaultBrandName);
-  readonly brandLogoUrl = computed(() => this.orgLogoUrl().trim() || this.defaultLogoUrl);
+  readonly brandLogoUrl = computed(
+    () =>
+      this.orgLogoUrl().trim() ||
+      (this.themeService.isMono() ? this.monoLogoUrl : this.defaultLogoUrl),
+  );
   readonly brandSubtitle = computed(() => this.industrySector().trim());
 
   private hasLoaded = false;

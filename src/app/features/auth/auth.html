@@ -1,9 +1,21 @@
-<div class="auth-bg-gradient"></div>
-<div class="auth-glow-orb auth-glow-orb-1"></div>
-<div class="auth-glow-orb auth-glow-orb-2"></div>
+<app-painterly-bg
+  [isDark]="themeService.isDark()"
+  [isMono]="themeService.isMono()"
+></app-painterly-bg>
 
 <div class="auth-topbar topbar-action-group">
   <app-languages></app-languages>
+
+  <button
+    type="button"
+    class="btn-icon-action"
+    id="paletteToggleBtn"
+    title="Toggle Multi-Color/Monochrome Mode"
+    aria-label="Toggle Multi-Color/Monochrome Mode"
+    (click)="handleTogglePalette()"
+  >
+    <i class="fa-solid fa-palette" aria-hidden="true"></i>
+  </button>
 
   <button
     type="button"
@@ -62,13 +74,13 @@
 
             <div class="topic-media">
               <img
-                src="/images/topic-light.png"
+                [src]="themeService.isMono() ? '/images/topic-mono-light.png' : '/images/topic-mutil-light.png'"
                 alt="Nexus Enterprise Overview"
                 class="topic-img topic-img--light"
                 draggable="false"
               />
               <img
-                src="/images/topic-dark.png"
+                [src]="themeService.isMono() ? '/images/topic-mono-dark.png' : '/images/topic-mutil-dark.png'"
                 alt=""
                 aria-hidden="true"
                 class="topic-img topic-img--dark"
