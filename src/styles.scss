@@ -4001,6 +4001,51 @@ html.theme-switching *::after {
     border-color: #4d201d !important;
     box-shadow: 0 0 0 3px rgba(77, 32, 29, 0.15) !important;
   }
+
+  /* Global Checkbox / Radio / Switch & Export Radio Card Mono Light Overrides */
+  .form-check-input:checked,
+  .form-switch .form-check-input:checked {
+    background-color: #4d201d !important;
+    border-color: #4d201d !important;
+  }
+
+  .form-check-input:focus {
+    border-color: #4d201d !important;
+    box-shadow: 0 0 0 0.25rem rgba(77, 32, 29, 0.2) !important;
+  }
+
+  .custom-radio-card {
+    &:hover {
+      border-color: rgba(77, 32, 29, 0.4) !important;
+      background: rgba(77, 32, 29, 0.04) !important;
+    }
+
+    &:has(.form-check-input:checked) {
+      border-color: #4d201d !important;
+      background: rgba(77, 32, 29, 0.08) !important;
+      box-shadow: 0 4px 14px -3px rgba(77, 32, 29, 0.16) !important;
+    }
+  }
+
+  .bg-soft-indigo {
+    background-color: rgba(77, 32, 29, 0.1) !important;
+  }
+
+  .bg-soft-purple {
+    background-color: rgba(111, 81, 98, 0.12) !important;
+  }
+
+  .bg-soft-teal {
+    background-color: rgba(91, 99, 80, 0.12) !important;
+  }
+
+  .custom-import-progress {
+    background: rgba(77, 32, 29, 0.12) !important;
+
+    .progress-bar.bg-indigo {
+      background-color: #4d201d !important;
+    }
+  }
 }
 
 [data-theme='dark'][data-palette='mono'] {
@@ -4036,5 +4081,53 @@ html.theme-switching *::after {
   .notif-modal-search-box input:focus {
     border-color: #d4b08a !important;
     box-shadow: 0 0 0 3px rgba(212, 176, 138, 0.24) !important;
+  }
+
+  /* Global Checkbox / Radio / Switch & Export Radio Card Mono Dark Overrides */
+  .form-check-input:checked,
+  .form-switch .form-check-input:checked {
+    background-color: #d4b08a !important;
+    border-color: #d4b08a !important;
+  }
+
+  .form-check-input:focus {
+    border-color: #d4b08a !important;
+    box-shadow: 0 0 0 0.25rem rgba(212, 176, 138, 0.24) !important;
+  }
+
+  .custom-radio-card {
+    background: rgba(255, 255, 255, 0.025) !important;
+    border-color: var(--border-color, #2f2b27) !important;
+
+    &:hover {
+      border-color: rgba(212, 176, 138, 0.42) !important;
+      background: rgba(212, 176, 138, 0.08) !important;
+    }
+
+    &:has(.form-check-input:checked) {
+      border-color: #d4b08a !important;
+      background: rgba(122, 54, 48, 0.24) !important;
+      box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.36) !important;
+    }
+  }
+
+  .bg-soft-indigo {
+    background-color: rgba(212, 176, 138, 0.16) !important;
+  }
+
+  .bg-soft-purple {
+    background-color: rgba(196, 170, 184, 0.16) !important;
+  }
+
+  .bg-soft-teal {
+    background-color: rgba(176, 186, 162, 0.16) !important;
+  }
+
+  .custom-import-progress {
+    background: rgba(212, 176, 138, 0.16) !important;
+
+    .progress-bar.bg-indigo {
+      background-color: #d4b08a !important;
+    }
   }
 }
