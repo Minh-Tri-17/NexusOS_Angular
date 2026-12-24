@@ -443,3 +443,76 @@ app-login-form {
     }
   }
 }
+
+:host-context([data-palette='mono']) {
+  .demo-pill-director:hover,
+  .demo-pill-director.active {
+    border-color: #4d201d !important;
+    background-color: rgba(77, 32, 29, 0.08) !important;
+    color: #4d201d !important;
+    box-shadow: 0 4px 14px rgba(77, 32, 29, 0.16) !important;
+  }
+
+  .tab-btn.active {
+    background: linear-gradient(135deg, #6b2f2a 0%, #4d201d 100%) !important;
+    box-shadow: 0 4px 16px rgba(77, 32, 29, 0.32) !important;
+  }
+
+  .form-input-custom:focus {
+    border-color: #4d201d !important;
+    box-shadow: 0 0 0 3px rgba(77, 32, 29, 0.15) !important;
+  }
+
+  .forgot-pwd-btn {
+    color: #4d201d;
+
+    &:hover {
+      color: #381513;
+    }
+  }
+
+  .btn-auth-submit {
+    background-color: #4d201d !important;
+    background-image: linear-gradient(135deg, #6b2f2a 0%, #4d201d 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 18px rgba(77, 32, 29, 0.28) !important;
+
+    &:hover:not(:disabled) {
+      box-shadow: 0 8px 22px rgba(77, 32, 29, 0.38) !important;
+    }
+  }
+}
+
+:host-context([data-theme='dark'][data-palette='mono']) {
+  .demo-pill-director:hover,
+  .demo-pill-director.active {
+    border-color: #d4b08a !important;
+    background-color: rgba(212, 176, 138, 0.16) !important;
+    color: #f2ddd4 !important;
+  }
+
+  .form-input-custom:focus {
+    border-color: #d4b08a !important;
+    box-shadow: 0 0 0 3px rgba(212, 176, 138, 0.24) !important;
+  }
+
+  .forgot-pwd-btn {
+    color: #e5c7a7;
+
+    &:hover {
+      color: #f5e6d5;
+    }
+  }
+
+  .btn-auth-submit {
+    background-color: #d4b08a !important;
+    background-image: linear-gradient(135deg, #e0be99 0%, #c8a076 100%) !important;
+    color: #1b1412 !important;
+    box-shadow: 0 6px 18px rgba(212, 176, 138, 0.22) !important;
+
+    &:hover:not(:disabled) {
+      color: #120d0c !important;
+      box-shadow: 0 8px 22px rgba(212, 176, 138, 0.34) !important;
+    }
+  }
+}

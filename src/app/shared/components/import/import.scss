@@ -160,3 +160,112 @@ app-import {
     transform: none !important;
   }
 }
+
+[data-palette='mono'] {
+  .import-dropzone {
+    border-color: rgba(77, 32, 29, 0.3);
+    background: rgba(77, 32, 29, 0.03);
+
+    &:hover,
+    &.dragover {
+      border-color: #4d201d;
+      background: rgba(77, 32, 29, 0.07);
+      box-shadow: 0 8px 24px -6px rgba(77, 32, 29, 0.14);
+    }
+  }
+
+  .dropzone-icon {
+    background: linear-gradient(135deg, rgba(77, 32, 29, 0.1) 0%, rgba(143, 87, 56, 0.14) 100%);
+    color: #4d201d;
+  }
+
+  .file-preview-card {
+    background: rgba(77, 32, 29, 0.05);
+    border-color: rgba(77, 32, 29, 0.22);
+  }
+
+  .bg-indigo {
+    background-color: #4d201d !important;
+  }
+
+  .bg-soft-indigo {
+    background-color: rgba(77, 32, 29, 0.1) !important;
+  }
+
+  .text-indigo {
+    color: #4d201d !important;
+  }
+
+  .custom-import-progress {
+    background: rgba(77, 32, 29, 0.12) !important;
+  }
+
+  .custom-radio-card {
+    &:hover {
+      border-color: rgba(77, 32, 29, 0.38) !important;
+      background: rgba(77, 32, 29, 0.04) !important;
+    }
+
+    &:has(.form-check-input:checked) {
+      border-color: #4d201d !important;
+      background: rgba(77, 32, 29, 0.08) !important;
+      box-shadow: 0 4px 14px -3px rgba(77, 32, 29, 0.14);
+    }
+  }
+}
+
+[data-theme='dark'][data-palette='mono'] {
+  .import-dropzone {
+    border-color: rgba(212, 176, 138, 0.32);
+    background: rgba(212, 176, 138, 0.04);
+
+    &:hover,
+    &.dragover {
+      border-color: #d4b08a;
+      background: rgba(212, 176, 138, 0.1);
+      box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.36);
+    }
+  }
+
+  .dropzone-icon {
+    background: linear-gradient(135deg, rgba(122, 54, 48, 0.32) 0%, rgba(212, 176, 138, 0.16) 100%);
+    color: #e5c7a7;
+  }
+
+  .file-preview-card {
+    background: rgba(122, 54, 48, 0.18);
+    border-color: rgba(212, 176, 138, 0.28);
+  }
+
+  .bg-indigo {
+    background-color: #d4b08a !important;
+  }
+
+  .bg-soft-indigo {
+    background-color: rgba(212, 176, 138, 0.16) !important;
+  }
+
+  .text-indigo {
+    color: #e5c7a7 !important;
+  }
+
+  .custom-import-progress {
+    background: rgba(212, 176, 138, 0.16) !important;
+  }
+
+  .custom-radio-card {
+    background: rgba(255, 255, 255, 0.025) !important;
+    border-color: var(--border-color, #2f2b27) !important;
+
+    &:hover {
+      border-color: rgba(212, 176, 138, 0.4) !important;
+      background: rgba(212, 176, 138, 0.08) !important;
+    }
+
+    &:has(.form-check-input:checked) {
+      border-color: #d4b08a !important;
+      background: rgba(122, 54, 48, 0.24) !important;
+      box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.34);
+    }
+  }
+}

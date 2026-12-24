@@ -445,6 +445,14 @@ app-sidebar {
   }
 }
 
+:host-context([data-palette='mono']) .sidebar-system-status-card::before {
+  background: linear-gradient(90deg, #4d201d 0%, #8f5738 50%, #c99b68 100%) !important;
+}
+
+:host-context([data-theme='dark'][data-palette='mono']) .sidebar-system-status-card::before {
+  background: linear-gradient(90deg, #6b2f2a 0%, #b88454 50%, #e5c7a7 100%) !important;
+}
+
 .status-indicator-pill {
   display: inline-flex;
   align-items: center;
