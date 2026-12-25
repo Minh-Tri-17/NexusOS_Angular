@@ -4319,3 +4319,20 @@ html.theme-switching *::after {
     }
   }
 }
+
+.bg-secondary-subtle {
+  background-color: rgba(110, 92, 90, 0.14) !important;
+  background-color: color-mix(in srgb, var(--bs-secondary, #6e5c5a) 14%, transparent) !important;
+  color: var(--bs-secondary, var(--text-muted)) !important;
+}
+
+[data-theme='dark'] .bg-secondary-subtle {
+  background-color: rgba(168, 159, 150, 0.18) !important;
+  background-color: color-mix(in srgb, var(--bs-secondary, #a89f96) 20%, transparent) !important;
+  color: var(--text-main, #f5f1ec) !important;
+}
+
+[data-theme='dark'] .bg-secondary-subtle.text-secondary,
+[data-theme='dark'] .bg-secondary-subtle .text-secondary {
+  color: inherit !important;
+}
