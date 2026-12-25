@@ -3,6 +3,12 @@ app-languages {
   display: contents;
 }
 
+#langTranslateBtn.dropdown-toggle::after,
+#langTranslateBtn::after {
+  display: none !important;
+  content: none !important;
+}
+
 .lang-dropdown-menu.dropdown-menu,
 .lang-dropdown-menu {
   min-width: 200px;

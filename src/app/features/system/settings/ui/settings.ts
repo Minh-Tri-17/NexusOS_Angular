@@ -1,6 +1,16 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
+import {
+  Component,
+  computed,
+  DOCUMENT,
+  ElementRef,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PERMISSIONS } from '../../../../core/constants/permission.constant';
 import { FILE_SUB_FOLDERS, FILE_UPLOAD_RULES } from '../../../../core/models/file.model';
@@ -48,6 +58,8 @@ export type SettingsTab = 'general' | 'security' | 'notifications' | 'status';
 })
 export class Settings {
   private readonly facade = inject(SystemSettingFacade);
+  private readonly route = inject(ActivatedRoute);
+  private readonly document = inject(DOCUMENT);
   private readonly employeeFacade = inject(EmployeeFacade);
   private readonly fileApi = inject(FileApiService);
   protected readonly baseService = inject(BaseService);
@@ -160,6 +172,19 @@ export class Settings {
   constructor() {
     void this.loadSettings();
     void this.loadAdminProfile();
+
+    this.route.fragment.pipe(takeUntilDestroyed()).subscribe((fragment) => {
+      if (fragment === 'profile') {
+        this.activeTab.set('general');
+
+        setTimeout(() => {
+          const el = this.document.getElementById('profile');
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 80);
+      }
+    });
   }
 
   //#region //@ HELPERS
