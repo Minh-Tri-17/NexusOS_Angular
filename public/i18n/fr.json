@@ -462,7 +462,13 @@
     "today": "Aujourd'hui",
     "prevMonth": "Mois précédent",
     "nextMonth": "Mois suivant",
-    "noScheduleInMonth": "Aucun congé planifié pour ce mois"
+    "noScheduleInMonth": "Aucun congé planifié pour ce mois",
+    "totalCapHeader": "Total / {{cap}}j max",
+    "dayUnitShort": "j",
+    "capNormal": "Sûr",
+    "capWarning": "Proche",
+    "capExceeded": "Dépassé",
+    "addLeaveForDate": "Ajouter un congé pour {{employee}} le {{date}}"
   },
   "candidate": {
     "title": "Gestion du recrutement",

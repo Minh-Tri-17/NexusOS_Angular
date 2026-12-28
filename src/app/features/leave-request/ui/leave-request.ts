@@ -31,6 +31,7 @@ import { EmployeeModel } from '../../employee/data-access/employee.model';
 import {
   LEAVE_APPROVAL_STATUS_CONFIG,
   LEAVE_APPROVAL_STATUS_OPTIONS,
+  LEAVE_CAP_STATUS_CONFIG,
 } from '../data-access/leave-request.enum';
 import { LeaveRequestFacade } from '../data-access/leave-request.facade';
 import { LeaveRequestFields, LeaveRequestModel } from '../data-access/leave-request.model';
@@ -48,6 +49,7 @@ interface ScheduleCell {
   colspan: number;
   isWeekend: boolean;
   isToday: boolean;
+  dateStr?: string;
   request?: LeaveRequestModel;
   leaveTypeName?: string;
   shortCode?: string;
@@ -58,9 +60,13 @@ interface ScheduleCell {
 
 interface ScheduleRow {
   employeeKey: string;
+  employeeId?: string | null;
   employeeName: string;
   employeeSub: string;
   avatarUrl: string;
+  monthlyTotalDays: number | null;
+  monthlyCapPercent: number | null;
+  monthlyCapStatus: string | null;
   cells: ScheduleCell[];
 }
 
@@ -111,6 +117,7 @@ export class LeaveRequest {
 
   readonly approvalStatuses = LEAVE_APPROVAL_STATUS_OPTIONS;
   readonly approvalStatusConfig = LEAVE_APPROVAL_STATUS_CONFIG;
+  readonly capStatusConfig = LEAVE_CAP_STATUS_CONFIG;
 
   readonly leaveRequestColumns = Object.keys(LeaveRequestFields).filter(
     (key) =>
@@ -119,6 +126,10 @@ export class LeaveRequest {
       key !== 'employee' &&
       key !== 'leaveTypeId' &&
       key !== 'leaveType' &&
+      key !== 'photo' &&
+      key !== 'monthlyTotalDays' &&
+      key !== 'monthlyCapPercent' &&
+      key !== 'monthlyCapStatus' &&
       key !== 'isDelete' &&
       key !== 'note' &&
       key !== 'createdAt' &&
@@ -170,6 +181,10 @@ export class LeaveRequest {
     const ids = this.selectedIds();
     return list.length > 0 && list.every((item) => ids.has(item.id));
   });
+
+  readonly canQuickCreate = computed(
+    () => this.authService.hasPermission(this.permissions.create) && !this.filterIsDelete(),
+  );
 
   readonly employeeDetailsMap = computed(() => {
     const map = new Map<string, EmployeeModel>();
@@ -265,6 +280,7 @@ export class LeaveRequest {
     }
 
     const rows: ScheduleRow[] = [];
+    const monthPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
     for (const [employeeKey, empRequests] of grouped.entries()) {
       const firstReq = empRequests[0];
       const emp =
@@ -275,6 +291,7 @@ export class LeaveRequest {
         firstReq.employeeName || firstReq.employee?.employeeName || emp?.employeeName || '—';
       const employeeSub = emp?.jobTitleName || emp?.employeeCode || '';
       const avatarUrl =
+        firstReq.photo ||
         emp?.photo ||
         (emp?.gender === Gender.Male ? '/images/avatar-male.jpg' : '/images/avatar-female.jpg');
 
@@ -342,6 +359,7 @@ export class LeaveRequest {
             colspan: 1,
             isWeekend: dayInfo.isWeekend,
             isToday: dayInfo.isToday,
+            dateStr: `${monthPrefix}-${String(day).padStart(2, '0')}`,
           });
           day++;
         }
@@ -349,9 +367,13 @@ export class LeaveRequest {
 
       rows.push({
         employeeKey,
+        employeeId: firstReq.employeeId ?? emp?.id ?? null,
         employeeName,
         employeeSub,
         avatarUrl,
+        monthlyTotalDays: firstReq.monthlyTotalDays ?? null,
+        monthlyCapPercent: firstReq.monthlyCapPercent ?? null,
+        monthlyCapStatus: firstReq.monthlyCapStatus ?? null,
         cells,
       });
     }
@@ -617,7 +639,7 @@ export class LeaveRequest {
     } catch {}
   }
 
-  handleOpenCreate() {
+  handleOpenCreate(prefill?: Partial<LeaveRequestModel>) {
     const modalRef = this.modal.open(LeaveRequestModal, {
       size: 'lg',
       centered: true,
@@ -626,7 +648,17 @@ export class LeaveRequest {
     });
     //* subscribe() đăng ký nhận giá trị từ Observable, thực hiện hành động khi có giá trị mới
     modalRef.componentInstance.saveSuccess.subscribe(() => this.loadListData());
-    modalRef.componentInstance.initCreateForm();
+    modalRef.componentInstance.initCreateForm(prefill);
+  }
+
+  handleQuickCreateFromCell(row: ScheduleRow, cell: ScheduleCell) {
+    if (!this.canQuickCreate() || !cell.dateStr) return;
+
+    this.handleOpenCreate({
+      employeeId: row.employeeId ?? '',
+      startDate: cell.dateStr,
+      endDate: cell.dateStr,
+    });
   }
 
   handleOpenUpdate() {

@@ -282,6 +282,9 @@
                     <span class="date-day-name">{{ day.dayName }}</span>
                   </th>
                 }
+                <th class="col-leave-total">
+                  {{ 'leaveRequest.totalCapHeader' | translate : { cap: 7 } }}
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -338,9 +341,52 @@
                         </div>
                       </td>
                     } @else {
-                      <td [class.is-weekend]="cell.isWeekend" [class.is-today]="cell.isToday"></td>
+                      <td
+                        [class.is-weekend]="cell.isWeekend"
+                        [class.is-today]="cell.isToday"
+                        [class.leave-empty-cell]="canQuickCreate()"
+                        [attr.title]="
+                          canQuickCreate()
+                            ? ('leaveRequest.addLeaveForDate'
+                              | translate : { employee: row.employeeName, date: cell.dateStr })
+                            : null
+                        "
+                        (click)="handleQuickCreateFromCell(row, cell)"
+                      ></td>
                     }
                   }
+
+                  <td class="col-leave-total">
+                    @if (row.monthlyTotalDays != null) {
+                      <div class="leave-cap-header">
+                        <span class="leave-cap-value">
+                          {{ row.monthlyTotalDays }}/7{{ 'leaveRequest.dayUnitShort' | translate }}
+                        </span>
+                        @if (row.monthlyCapStatus && capStatusConfig[row.monthlyCapStatus]?.label) {
+                          <span
+                            class="leave-cap-flag"
+                            [class]="capStatusConfig[row.monthlyCapStatus]!.cssClass"
+                          >
+                            {{ capStatusConfig[row.monthlyCapStatus]!.label | translate }}
+                          </span>
+                        }
+                      </div>
+                      <div class="leave-cap-track">
+                        <div
+                          class="leave-cap-fill"
+                          [class]="
+                            row.monthlyCapStatus
+                              ? (capStatusConfig[row.monthlyCapStatus]?.cssClass ??
+                                capStatusConfig['default'].cssClass)
+                              : capStatusConfig['default'].cssClass
+                          "
+                          [style.width.%]="row.monthlyCapPercent ?? 0"
+                        ></div>
+                      </div>
+                    } @else {
+                      <span class="text-muted opacity-50">—</span>
+                    }
+                  </td>
                 </tr>
               }
             </tbody>

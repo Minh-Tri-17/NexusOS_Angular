@@ -462,7 +462,13 @@
     "today": "Today",
     "prevMonth": "Previous Month",
     "nextMonth": "Next Month",
-    "noScheduleInMonth": "No leave schedules found for this month"
+    "noScheduleInMonth": "No leave schedules found for this month",
+    "totalCapHeader": "Total / {{cap}}d Cap",
+    "dayUnitShort": "d",
+    "capNormal": "Safe",
+    "capWarning": "Near",
+    "capExceeded": "Over",
+    "addLeaveForDate": "Add leave for {{employee}} on {{date}}"
   },
   "candidate": {
     "title": "Recruitment Management",

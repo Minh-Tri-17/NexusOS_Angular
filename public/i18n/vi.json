@@ -462,7 +462,13 @@
     "today": "Hôm nay",
     "prevMonth": "Tháng trước",
     "nextMonth": "Tháng sau",
-    "noScheduleInMonth": "Không có lịch nghỉ phép nào trong tháng này"
+    "noScheduleInMonth": "Không có lịch nghỉ phép nào trong tháng này",
+    "totalCapHeader": "Tổng / {{cap}} ngày",
+    "dayUnitShort": "n",
+    "capNormal": "An toàn",
+    "capWarning": "Sắp chạm",
+    "capExceeded": "Vượt",
+    "addLeaveForDate": "Thêm đơn nghỉ cho {{employee}} ngày {{date}}"
   },
   "candidate": {
     "title": "Quản lý tuyển dụng",

@@ -115,8 +115,15 @@ export class LeaveRequestModal {
 
   onDateRangeChange() {
     const start = this.leaveRequestForm.controls.startDate.value;
-    const end = this.leaveRequestForm.controls.endDate.value;
-    if (!start || !end) return;
+    let end = this.leaveRequestForm.controls.endDate.value;
+    if (!start) return;
+
+    if (end && end < start) {
+      end = start;
+      this.leaveRequestForm.controls.endDate.setValue(end);
+    }
+
+    if (!end) return;
 
     const startDate = new Date(start);
     const endDate = new Date(end);
@@ -184,22 +191,23 @@ export class LeaveRequestModal {
     this.baseService.clearFileField(this.leaveRequestForm.controls.fileAttach, this.fileInput());
   }
 
-  initCreateForm() {
+  initCreateForm(prefill?: Partial<LeaveRequestModel>) {
     this.selectedFile.set(null);
     this.baseService.resetFileInput(this.fileInput());
     this.leaveRequestForm.reset({
       id: null,
       leaveRequestCode: null,
-      employeeId: '',
+      employeeId: prefill?.employeeId || '',
       leaveTypeId: '',
-      startDate: null,
-      endDate: null,
+      startDate: this.baseService.formatDateForInput(prefill?.startDate),
+      endDate: this.baseService.formatDateForInput(prefill?.endDate),
       totalDays: null,
       reason: null,
       fileAttach: null,
       approvalStatus: LeaveApprovalStatus.Pending,
       note: null,
     });
+    if (prefill?.startDate && prefill?.endDate) this.onDateRangeChange();
     this.loadComboboxData();
   }
 

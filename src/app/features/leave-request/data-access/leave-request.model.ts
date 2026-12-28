@@ -1,6 +1,6 @@
 import { LeaveTypeModel } from '../../categories/leave-type/data-access/leave-type.model';
 import { EmployeeModel } from '../../employee/data-access/employee.model';
-import { LeaveApprovalStatus } from './leave-request.enum';
+import { LeaveApprovalStatus, LeaveCapStatus } from './leave-request.enum';
 
 export interface LeaveRequestModel {
   id: string;
@@ -17,6 +17,10 @@ export interface LeaveRequestModel {
   reason?: string | null;
   fileAttach?: string | null;
   approvalStatus?: LeaveApprovalStatus | string | null;
+  photo?: string | null;
+  monthlyTotalDays?: number | null;
+  monthlyCapPercent?: number | null;
+  monthlyCapStatus?: LeaveCapStatus | string | null;
   isDelete?: boolean | null;
 
   note?: string | null;
@@ -41,6 +45,10 @@ export const LeaveRequestFields: Record<keyof LeaveRequestModel, string> = {
   reason: 'Reason',
   fileAttach: 'FileAttach',
   approvalStatus: 'ApprovalStatus',
+  photo: 'Photo',
+  monthlyTotalDays: 'MonthlyTotalDays',
+  monthlyCapPercent: 'MonthlyCapPercent',
+  monthlyCapStatus: 'MonthlyCapStatus',
   isDelete: 'IsDelete',
 
   note: 'Note',

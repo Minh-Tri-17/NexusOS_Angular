@@ -9,6 +9,12 @@ export enum LeaveApprovalStatus {
   Cancelled = 'Cancelled',
 }
 
+export enum LeaveCapStatus {
+  Normal = 'Normal',
+  Warning = 'Warning',
+  Exceeded = 'Exceeded',
+}
+
 export const LEAVE_APPROVAL_STATUS_CONFIG: Record<string, EnumOptionConfig> = {
   [LeaveApprovalStatus.Pending]: {
     label: 'leaveRequest.pending',
@@ -46,3 +52,22 @@ export const LEAVE_APPROVAL_STATUS_OPTIONS: EnumOption<LeaveApprovalStatus>[] = 
     LEAVE_APPROVAL_STATUS_CONFIG['default'].cssClass,
   icon: LEAVE_APPROVAL_STATUS_CONFIG[value]?.icon,
 }));
+
+export const LEAVE_CAP_STATUS_CONFIG: Record<string, EnumOptionConfig> = {
+  [LeaveCapStatus.Normal]: {
+    label: 'leaveRequest.capNormal',
+    cssClass: 'is-normal',
+  },
+  [LeaveCapStatus.Warning]: {
+    label: 'leaveRequest.capWarning',
+    cssClass: 'is-warning',
+  },
+  [LeaveCapStatus.Exceeded]: {
+    label: 'leaveRequest.capExceeded',
+    cssClass: 'is-exceeded',
+  },
+  default: {
+    label: '',
+    cssClass: '',
+  },
+};

@@ -462,7 +462,13 @@
     "today": "今天",
     "prevMonth": "上个月",
     "nextMonth": "下个月",
-    "noScheduleInMonth": "本月暂无请假日程"
+    "noScheduleInMonth": "本月暂无请假日程",
+    "totalCapHeader": "总计 / 上限{{cap}}天",
+    "dayUnitShort": "天",
+    "capNormal": "安全",
+    "capWarning": "接近",
+    "capExceeded": "超出",
+    "addLeaveForDate": "为{{employee}}添加{{date}}的请假"
   },
   "candidate": {
     "title": "招聘与候选人管理",

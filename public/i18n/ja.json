@@ -462,7 +462,13 @@
     "today": "今日",
     "prevMonth": "前月",
     "nextMonth": "翌月",
-    "noScheduleInMonth": "今月の休暇スケジュールはありません"
+    "noScheduleInMonth": "今月の休暇スケジュールはありません",
+    "totalCapHeader": "合計 / 上限{{cap}}日",
+    "dayUnitShort": "日",
+    "capNormal": "安全",
+    "capWarning": "警告",
+    "capExceeded": "超過",
+    "addLeaveForDate": "{{date}}に{{employee}}の休暇を追加"
   },
   "candidate": {
     "title": "採用・候補者管理",
