@@ -1,0 +1,9 @@
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+[data-theme='dark']:not([data-palette='multi']) .brand-logo-img {
+  filter: brightness(1.22) saturate(0.88);
+}

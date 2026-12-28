@@ -2,10 +2,6 @@
   display: contents;
 }
 
-/* --------------------------------------------------------------------------
-   5. NEXUS ENTERPRISE TOAST NOTIFICATION SYSTEM
-   -------------------------------------------------------------------------- */
-
 .toast-item {
   pointer-events: auto;
   background: var(--bg-surface, #ffffff);
@@ -46,8 +42,6 @@
   font-size: 1.05rem;
   flex-shrink: 0;
 }
-
-/* Status Color Mapping with Theme Color Tokens */
 
 .toast-primary .toast-accent-bar {
   background-color: var(--color-primary, #4f46e5) !important;

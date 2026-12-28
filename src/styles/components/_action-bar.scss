@@ -1,0 +1,98 @@
+.action-bar-divider {
+  width: 1px;
+  height: 24px;
+  background-color: var(--border-color, #cbd5e1);
+  opacity: 0.7;
+}
+
+.active-filter-chips-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding-top: 0.75rem;
+  margin-top: 0;
+  border-top: 1px dashed var(--border-color, #e2e8f0);
+
+  &:not(:has(.filter-chip)) {
+    display: none;
+  }
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 20px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-color, #cbd5e1);
+  color: var(--text-main, #334155);
+  font-size: 0.78rem;
+  font-weight: 500;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: var(--border-color);
+    transform: translateY(-1px);
+  }
+
+  i.chip-icon {
+    color: #2563eb;
+    font-size: 0.75rem;
+  }
+
+  .chip-remove-btn {
+    font-size: 0.7rem;
+    color: var(--text-light);
+    cursor: pointer;
+    margin-left: 0.15rem;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: #ef4444;
+    }
+  }
+}
+
+.btn-clear-all-chips {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted, #64748b) !important;
+  text-decoration: none !important;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: #ef4444 !important;
+  }
+}
+
+.smart-filter-matrix {
+  background: var(--bg-app, #f8fafc);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 14px;
+  padding: 1rem;
+  margin-top: 0;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+[data-theme='dark'] {
+  .filter-chip {
+    background: var(--bg-surface, #1e1e24);
+    border-color: var(--border-color, #27272a);
+    color: var(--text-main, #f4f4f5);
+
+    i.chip-icon {
+      color: #60a5fa;
+    }
+  }
+
+  .smart-filter-matrix {
+    background: rgba(18, 18, 20, 0.6);
+    border-color: var(--border-color, #27272a);
+  }
+}

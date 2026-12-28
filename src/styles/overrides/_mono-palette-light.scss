@@ -1,0 +1,259 @@
+[data-palette='mono'] {
+
+  .donut-dot-1 { background-color: #4d201d; }
+  .donut-dot-2 { background-color: #8f5738; }
+  .donut-dot-3 { background-color: #c99b68; }
+  .donut-dot-4 { background-color: #59524c; }
+  .donut-dot-5 { background-color: #9c8d82; }
+  .donut-dot-6 { background-color: #7a393a; }
+  .donut-dot-7 { background-color: #d1c6be; }
+
+  .app-nav-tabs .nav-link::after {
+    background: linear-gradient(90deg, #4d201d 0%, #8f5738 100%);
+    box-shadow: 0 -2px 8px rgba(77, 32, 29, 0.32);
+  }
+
+  .modal-top-accent-bar {
+    background: linear-gradient(90deg, #4d201d 0%, #8f5738 55%, #c99b68 100%);
+  }
+
+  .sidebar-system-status-card::before {
+    background: linear-gradient(90deg, #4d201d 0%, #8f5738 50%, #c99b68 100%);
+  }
+
+  .auth-bg-gradient {
+    background:
+      linear-gradient(190deg, transparent 54%, rgba(122, 62, 54, 0.28) 60%, rgba(77, 32, 29, 0.44) 76%, rgba(46, 18, 16, 0.62) 100%),
+      linear-gradient(180deg, #ebe3df 0%, #f5f0ed 28%, #fbf9f8 43%, #e5d8d2 46%, #ccb8ae 58%, #b3988c 100%);
+  }
+
+  .auth-brand-side {
+    background: linear-gradient(165deg, #fbf9f8 0%, #f4ede9 100%);
+  }
+
+  .tab-btn.active {
+    background: linear-gradient(135deg, #6b2f2a 0%, #4d201d 100%) !important;
+    box-shadow: 0 4px 16px rgba(77, 32, 29, 0.32) !important;
+  }
+
+  .btn-auth-submit {
+    background-color: #4d201d !important;
+    background-image: linear-gradient(135deg, #6b2f2a 0%, #4d201d 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 18px rgba(77, 32, 29, 0.28) !important;
+  }
+
+  .notif-modal-item .badge.bg-indigo,
+  .notif-filter-btn.active {
+    background-color: #4d201d !important;
+    border-color: #4d201d;
+  }
+
+  .unread-dot {
+    background: #4d201d;
+    box-shadow: 0 0 0 2px rgba(77, 32, 29, 0.22);
+  }
+
+  .leave-planner-table th.is-today {
+    background-color: #f4e5e2;
+    color: #4d201d;
+  }
+
+  .leave-planner-table td.is-today {
+    background-color: rgba(77, 32, 29, 0.05);
+  }
+
+  .filter-chip i.chip-icon {
+    color: var(--accent);
+  }
+}
+
+[data-palette='mono'] {
+  .modal-bg-glow {
+    background: radial-gradient(
+      circle,
+      rgba(77, 32, 29, 0.08) 0%,
+      rgba(143, 87, 56, 0.04) 50%,
+      transparent 75%
+    );
+  }
+
+  .modal-icon-badge {
+    background: linear-gradient(135deg, rgba(77, 32, 29, 0.1) 0%, rgba(143, 87, 56, 0.12) 100%);
+    color: #4d201d;
+    border-color: rgba(77, 32, 29, 0.2);
+    box-shadow: 0 4px 14px rgba(77, 32, 29, 0.12);
+  }
+
+  .modal-eyebrow-tag {
+    color: #4d201d;
+  }
+
+  .form-section-card:hover {
+    border-color: rgba(77, 32, 29, 0.32);
+    box-shadow: 0 6px 20px rgba(31, 23, 21, 0.05);
+  }
+
+  .app-modal-info-item:hover,
+  .app-modal-stat-card:hover {
+    border-color: rgba(77, 32, 29, 0.32);
+    box-shadow: 0 2px 10px rgba(77, 32, 29, 0.08);
+  }
+
+  .app-modal-avatar-wrap {
+    box-shadow: 0 4px 16px rgba(77, 32, 29, 0.14);
+  }
+
+  .bg-indigo-subtle {
+    background-color: rgba(77, 32, 29, 0.08) !important;
+  }
+
+  .bg-purple-subtle {
+    background-color: rgba(111, 81, 98, 0.1) !important;
+  }
+
+  .notif-modal-item.unread {
+    border-left-color: #4d201d !important;
+    background: rgba(77, 32, 29, 0.03) !important;
+  }
+
+  .notif-item.unread {
+    background-color: rgba(77, 32, 29, 0.05) !important;
+
+    &:hover {
+      background-color: rgba(77, 32, 29, 0.08) !important;
+    }
+  }
+
+  .notif-count-badge,
+  .notif-show-more {
+    background: rgba(77, 32, 29, 0.08) !important;
+    color: #4d201d !important;
+    border-color: rgba(77, 32, 29, 0.24) !important;
+  }
+
+  .notif-action-btn,
+  .notif-item-action-icon:hover {
+    color: var(--accent, #4d201d) !important;
+  }
+
+  .notif-modal-search-box input:focus {
+    border-color: #4d201d !important;
+    box-shadow: 0 0 0 3px rgba(77, 32, 29, 0.15) !important;
+  }
+
+  .view-toggle-btn.active {
+    background: var(--primary-600) !important;
+    color: #ffffff !important;
+  }
+
+  .form-check-input:checked,
+  .form-switch .form-check-input:checked {
+    background-color: #4d201d !important;
+    border-color: #4d201d !important;
+  }
+
+  .form-check-input:focus {
+    border-color: #4d201d !important;
+    box-shadow: 0 0 0 0.25rem rgba(77, 32, 29, 0.2) !important;
+  }
+
+  .custom-radio-card {
+    &:hover {
+      border-color: rgba(77, 32, 29, 0.4) !important;
+      background: rgba(77, 32, 29, 0.04) !important;
+    }
+
+    &:has(.form-check-input:checked) {
+      border-color: #4d201d !important;
+      background: rgba(77, 32, 29, 0.08) !important;
+      box-shadow: 0 4px 14px -3px rgba(77, 32, 29, 0.16) !important;
+    }
+  }
+
+  .bg-soft-indigo {
+    background-color: rgba(77, 32, 29, 0.1) !important;
+  }
+
+  .bg-soft-purple {
+    background-color: rgba(111, 81, 98, 0.12) !important;
+  }
+
+  .bg-soft-teal {
+    background-color: rgba(91, 99, 80, 0.12) !important;
+  }
+
+  .custom-import-progress {
+    background: rgba(77, 32, 29, 0.12) !important;
+
+    .progress-bar.bg-indigo {
+      background-color: #4d201d !important;
+    }
+  }
+
+  #themeToggleBtn i.fa-moon {
+    color: #6e332e !important;
+  }
+
+  .modal-search-input:focus {
+    box-shadow:
+      0 0 0 4px rgba(77, 32, 29, 0.16),
+      0 2px 8px rgba(31, 23, 21, 0.08) !important;
+  }
+
+  .app-nav-tabs .nav-link {
+    &:hover {
+      background: rgba(77, 32, 29, 0.05) !important;
+    }
+
+    &.active {
+      background: linear-gradient(180deg, rgba(77, 32, 29, 0.04) 0%, rgba(77, 32, 29, 0.1) 100%) !important;
+      box-shadow: 0 4px 12px rgba(77, 32, 29, 0.08) !important;
+    }
+  }
+
+  .custom-input-group:focus-within {
+    border-color: #4d201d !important;
+    box-shadow: 0 0 0 3px rgba(77, 32, 29, 0.15) !important;
+  }
+
+  .custom-form-hint i {
+    color: #4d201d !important;
+  }
+
+  .topbar-search-box:focus-within {
+    border-color: #4d201d;
+    box-shadow: 0 4px 16px rgba(77, 32, 29, 0.12);
+
+    > i {
+      color: #4d201d;
+    }
+  }
+
+  .notif-title i {
+    color: #4d201d;
+  }
+
+  .notif-action-btn:hover:not(:disabled),
+  .notif-show-more:hover {
+    background: rgba(77, 32, 29, 0.1) !important;
+    color: #381513 !important;
+  }
+
+  .notif-filter-btn:hover:not(.active) {
+    background: rgba(77, 32, 29, 0.08);
+    color: #4d201d;
+  }
+
+  .notif-modal-list::-webkit-scrollbar-thumb {
+    background: rgba(77, 32, 29, 0.3);
+  }
+
+  .notif-modal-item:hover {
+    border-color: rgba(77, 32, 29, 0.35);
+  }
+
+  .notif-item-action-icon:hover {
+    background: rgba(77, 32, 29, 0.12);
+  }
+}

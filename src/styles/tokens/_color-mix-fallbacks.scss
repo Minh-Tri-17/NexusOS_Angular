@@ -1,0 +1,28 @@
+@supports not (color: color-mix(in srgb, red, blue)) {
+  :root {
+    --nav-tint: rgba(77, 32, 29, 0.12);
+    --shadow-focus: 0 0 0 4px rgba(77, 32, 29, 0.16);
+    --bs-primary-border-subtle: rgba(77, 32, 29, 0.24);
+    --bs-focus-ring-color: rgba(77, 32, 29, 0.24);
+    --bg-sidebar-hover: rgba(77, 32, 29, 0.06);
+    --submenu-node-hover-shadow: 0 4px 12px rgba(77, 32, 29, 0.22);
+    --submenu-node-active-shadow: 0 4px 12px rgba(77, 32, 29, 0.32);
+  }
+  [data-theme='dark'] {
+    --nav-tint: rgba(122, 54, 48, 0.3);
+    --shadow-focus: 0 0 0 4px rgba(212, 176, 138, 0.24);
+    --topbar-scrolled-bg: rgba(27, 25, 23, 0.88);
+    --topbar-mobile-bg: rgba(18, 17, 16, 0.94);
+    --dropdown-icon-box-hover-bg: rgba(212, 176, 138, 0.2);
+    --dropdown-header-info-bg: linear-gradient(
+      135deg,
+      rgba(13, 12, 11, 0.95),
+      rgba(27, 25, 23, 0.98)
+    );
+    --submenu-node-hover-shadow: 0 4px 14px rgba(212, 176, 138, 0.26);
+    --submenu-node-active-shadow: 0 4px 14px rgba(107, 47, 42, 0.45);
+    --bs-primary-border-subtle: rgba(212, 176, 138, 0.34);
+    --bs-focus-ring-color: rgba(212, 176, 138, 0.28);
+    --bg-sidebar-hover: rgba(212, 176, 138, 0.08);
+  }
+}

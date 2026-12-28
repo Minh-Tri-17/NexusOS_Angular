@@ -1,5 +1,3 @@
-/* Custom Donut Chart Legend & Details */
-
 .donut-legend-list {
   display: flex;
   flex-direction: column;
@@ -47,8 +45,6 @@
   white-space: nowrap;
 }
 
-/* Recent Activity Timeline */
-
 .timeline-activity-item {
   display: flex;
   align-items: flex-start;
@@ -86,8 +82,6 @@
   font-weight: 600;
   white-space: nowrap;
 }
-
-/* Rank Medal Badges - Soft Pastel Theme */
 
 .rank-badge-gold {
   display: inline-flex;
@@ -165,8 +159,6 @@
   margin: 0;
 }
 
-/* Store Service Requests Table — Prevent Right-Column Clipping on Desktop */
-
 .store-requests-table {
   min-width: 600px;
 
@@ -192,8 +184,6 @@
     min-width: 0;
   }
 }
-
-/* Waving Hand & Animated Header Elements */
 
 .wave-hand-emoji {
   display: inline-block;
@@ -223,5 +213,299 @@
 
   .donut-legend-val {
     font-size: 0.75rem;
+  }
+}
+
+:host ::ng-deep {
+
+  #chartMonthlyOverview {
+    width: 100% !important;
+  }
+
+  #chartMonthlyOverview .apexcharts-canvas,
+  #chartMonthlyOverview .apexcharts-svg {
+    width: 100% !important;
+  }
+
+  .apexcharts-gridline {
+    stroke: var(--border-color) !important;
+    stroke-dasharray: 4 !important;
+    stroke-opacity: 0.9 !important;
+  }
+
+  .apexcharts-datalabel-value,
+  text.apexcharts-datalabel-value {
+    fill: var(--text-main) !important;
+  }
+
+  .apexcharts-datalabel-label,
+  text.apexcharts-datalabel-label {
+    fill: var(--text-muted) !important;
+  }
+
+  .apexcharts-pie-series path,
+  .apexcharts-donut-slice {
+    stroke: var(--apexcharts-donut-stroke) !important;
+  }
+
+  #map {
+    width: 100%;
+    min-height: 560px;
+    position: relative;
+
+    svg {
+      overflow: visible;
+      font-family: 'Plus Jakarta Sans', sans-serif !important;
+
+      text {
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+      }
+    }
+  }
+
+  #map svg g[class*='legend'] text,
+  #map svg text[class*='tick'],
+  #map svg text {
+    font-size: 10px !important;
+    font-weight: 500 !important;
+  }
+
+  .apextree-container-wrapper {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+  }
+
+  .apextree-canvas-area {
+    width: 100%;
+    min-height: 520px;
+    height: 540px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: auto;
+
+    svg {
+      overflow: visible;
+    }
+  }
+
+  .apextree-edge,
+  .apex-tree-edge,
+  svg path.apex-tree-edge,
+  svg path[class*='edge'] {
+    stroke: var(--border-color) !important;
+    stroke-width: 2px !important;
+    transition: stroke 0.3s ease;
+  }
+
+  .apextree-sleek-card.selected,
+  .apextree-sleek-card.active,
+  svg g.selected .apextree-sleek-card,
+  svg g[data-selected='true'] .apextree-sleek-card,
+  svg g.apextree-selected .apextree-sleek-card {
+    border-color: var(--primary-600) !important;
+    box-shadow:
+      0 0 0 3px rgba(37, 99, 235, 0.35),
+      0 10px 25px -5px rgba(37, 99, 235, 0.25) !important;
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  @media (max-width: 575.98px) {
+    .apextree-canvas-area {
+      min-height: 380px;
+      height: 400px !important;
+    }
+
+    div[class*='apextree-search'],
+    div[class*='apex-tree-search'],
+    .apextree-search-container {
+      position: absolute !important;
+      top: 8px !important;
+      left: 8px !important;
+      right: auto !important;
+      z-index: 10 !important;
+      max-width: calc(100% - 16px) !important;
+    }
+
+    .apextree-container-wrapper input[placeholder*='Search'],
+    input[class*='apex-tree-search'],
+    .apextree-search-input {
+      max-width: 150px !important;
+      font-size: 0.725rem !important;
+      padding: 0.3rem 0.6rem !important;
+      border-radius: 6px !important;
+    }
+  }
+}
+
+:host-context([data-theme='dark']) ::ng-deep {
+  .apextree-container-wrapper {
+    background: var(--bg-surface) !important;
+    border-color: var(--border-color) !important;
+
+    foreignObject > div {
+      background-color: transparent !important;
+      border-color: transparent !important;
+    }
+
+    .apextree-search {
+      background-color: #181b24 !important;
+      border-color: #2c3345 !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    #toolbar {
+      background-color: rgba(24, 27, 36, 0.94) !important;
+      border-color: #2c3345 !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+
+      button,
+      span,
+      svg {
+        color: #e2e8f0 !important;
+        stroke: #e2e8f0 !important;
+      }
+    }
+
+    .apextree-sleek-card {
+      background-color: #181b24 !important;
+      border-top-color: #2c3345 !important;
+      border-right-color: #2c3345 !important;
+      border-bottom-color: #2c3345 !important;
+      box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.45) !important;
+
+      h4 {
+        color: #f1f5f9 !important;
+      }
+
+      > div:first-child {
+        border-color: #2c3345 !important;
+        background-color: #252a38 !important;
+      }
+
+      > div:last-child > div:nth-child(2) {
+        color: #cbd5e1 !important;
+      }
+
+      > div:last-child > div:nth-child(3) {
+        color: #94a3b8 !important;
+      }
+    }
+
+    .apextree-search-input,
+    input[placeholder*='Search'] {
+      background-color: #181b24 !important;
+      color: #f1f5f9 !important;
+      border-color: #2c3345 !important;
+
+      &::placeholder {
+        color: #94a3b8 !important;
+      }
+    }
+
+    [class*='toolbar'] button,
+    .apextree-toolbar button,
+    [class*='apextree'] button {
+      background-color: #181b24 !important;
+      color: #e2e8f0 !important;
+      border-color: #2c3345 !important;
+
+      svg {
+        stroke: #e2e8f0 !important;
+        color: #e2e8f0 !important;
+      }
+
+      &:hover {
+        background-color: #252a38 !important;
+      }
+    }
+  }
+
+  #map {
+    .apexmaps-sphere {
+      fill: #131722 !important;
+    }
+
+    .apexmaps-feature[fill='#eeeeee'],
+    .apexmaps-feature[fill='#EEEEEE'] {
+      fill: #252b3b !important;
+      stroke: #131722 !important;
+    }
+
+    .apexmaps-label {
+      fill: #e2e8f0 !important;
+      stroke: #0f172a !important;
+    }
+
+    .apexmaps-zoom {
+      background: #181b24 !important;
+      border-color: #2c3345 !important;
+    }
+
+    .apexmaps-zoom-button {
+      color: #e2e8f0 !important;
+      border-color: #2c3345 !important;
+
+      &:hover {
+        background: #252a38 !important;
+      }
+    }
+
+    .apexmaps-legend,
+    .apexmaps-legend-title,
+    .apexmaps-legend-item {
+      color: #cbd5e1 !important;
+    }
+
+    .apexmaps-tooltip {
+      background: #181b24 !important;
+      color: #f1f5f9 !important;
+      border-color: #2c3345 !important;
+    }
+  }
+}
+
+:host-context([data-palette='mono']) ::ng-deep {
+  .apextree-sleek-card.selected,
+  .apextree-sleek-card.active,
+  svg g.selected .apextree-sleek-card,
+  svg g[data-selected='true'] .apextree-sleek-card,
+  svg g.apextree-selected .apextree-sleek-card {
+    box-shadow:
+      0 0 0 3px rgba(77, 32, 29, 0.28),
+      0 10px 25px -5px rgba(77, 32, 29, 0.22) !important;
+  }
+}
+
+:host-context([data-theme='dark'][data-palette='mono']) ::ng-deep {
+  #map .apexmaps-sphere {
+    fill: #121110 !important;
+  }
+
+  #map .apexmaps-feature[fill='#eeeeee'],
+  #map .apexmaps-feature[fill='#EEEEEE'],
+  #map .apexmaps-feature[fill='#ebe5e1'] {
+    fill: #262320 !important;
+    stroke: #121110 !important;
+  }
+
+  #map .apexmaps-label {
+    fill: var(--text-main) !important;
+    stroke: #121110 !important;
+    paint-order: stroke fill;
+  }
+
+  .apextree-sleek-card.selected,
+  .apextree-sleek-card.active,
+  svg g.selected .apextree-sleek-card,
+  svg g[data-selected='true'] .apextree-sleek-card,
+  svg g.apextree-selected .apextree-sleek-card {
+    box-shadow:
+      0 0 0 3px rgba(212, 176, 138, 0.34),
+      0 10px 25px -5px rgba(0, 0, 0, 0.45) !important;
   }
 }

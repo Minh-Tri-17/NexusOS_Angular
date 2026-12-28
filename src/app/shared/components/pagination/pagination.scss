@@ -2,10 +2,6 @@
   display: contents;
 }
 
-/* ======================================================
-   ENTERPRISE TABLE FOOTER & PAGINATION (SHARED COMPONENT)
-   ====================================================== */
-
 .app-table-footer {
   display: flex;
   align-items: center;
@@ -28,8 +24,6 @@
     box-shadow: var(--shadow-card);
   }
 }
-
-/* Left Zone: Counter & Page Size Picker */
 
 .app-footer-left {
   display: flex;
@@ -95,8 +89,6 @@
     box-shadow: var(--shadow-focus);
   }
 }
-
-/* Center Zone: Quick Jump Widget */
 
 .app-footer-center {
   display: flex;
@@ -168,8 +160,6 @@
   }
 }
 
-/* Right Zone: Kinetic Pagination Controls */
-
 .app-footer-right {
   display: flex;
   align-items: center;
@@ -238,8 +228,6 @@
     border-color: var(--border-light);
   }
 }
-
-/* Mobile Responsive Optimization for Enterprise Table Footer */
 
 @media (max-width: 767.98px) {
   .app-table-footer {
@@ -312,8 +300,6 @@
     font-size: 0.75rem;
   }
 }
-
-/* Hide default apex-grid paginator */
 
 apex-grid::part(paginator) {
   display: none !important;

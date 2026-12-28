@@ -1,0 +1,103 @@
+.topbar-action-group {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background-color: var(--topbar-action-group-bg);
+  border: 1px solid var(--topbar-action-group-border);
+  border-radius: 99px;
+  padding: 0.3rem 0.5rem;
+  box-shadow: var(--topbar-action-group-shadow, 0 2px 8px rgba(15, 23, 42, 0.04));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: visible !important;
+}
+
+.btn-icon-action {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--btn-icon-action-bg);
+  border: var(--btn-icon-action-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--btn-icon-action-color);
+  font-size: 1.05rem;
+  position: relative;
+  cursor: pointer;
+  box-shadow: var(--btn-icon-action-shadow);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+  overflow: visible !important;
+
+  &:active {
+    transform: translateY(0) scale(0.95);
+  }
+
+  &:hover,
+  &.active {
+    background-color: var(--btn-icon-action-hover-bg);
+    color: var(--btn-icon-action-hover-color);
+    transform: translateY(-1px);
+  }
+}
+
+#langTranslateBtn {
+  color: var(--btn-icon-action-color);
+
+  i {
+    display: inline-block;
+    color: inherit;
+    animation: waveAnimation 3.8s infinite ease-in-out;
+    transition:
+      color 0.25s ease,
+      transform 0.25s ease;
+  }
+}
+
+#themeToggleBtn {
+  color: var(--theme-toggle-color);
+
+  i {
+    display: inline-block;
+    color: inherit;
+    animation: moonSwing 4s infinite ease-in-out;
+    transition:
+      color 0.25s ease,
+      transform 0.25s ease;
+
+    &.fa-sun {
+      color: #fbbf24;
+      animation: sunGlow 6s infinite linear;
+    }
+
+    &.fa-moon {
+      color: #818cf8;
+      animation: moonSwing 4s infinite ease-in-out;
+    }
+  }
+}
+
+#paletteToggleBtn {
+  position: relative;
+}
+
+[data-palette='multi'] #paletteToggleBtn i {
+  color: var(--color-primary, #2563eb);
+}
+
+[data-theme='dark'][data-palette='multi'] #paletteToggleBtn i {
+  color: #60a5fa;
+}
+
+@media (max-width: 575.98px) {
+  .topbar-action-group {
+    padding: 0.2rem 0.35rem;
+  }
+
+  .btn-icon-action {
+    width: 36px;
+    height: 36px;
+    font-size: 0.95rem;
+  }
+}

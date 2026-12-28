@@ -1,9 +1,3 @@
-/* ==========================================================================
-   RECRUITMENT HIRING PIPELINE (KANBAN BOARD) STYLES
-   ========================================================================== */
-
-/* Stage Quick-Jump & Horizontal Scroll Bar */
-
 .pipeline-nav-bar {
   display: flex;
   align-items: center;
@@ -101,8 +95,6 @@
   }
 }
 
-/* Kanban Board Shell with Dynamic Left/Right Fade Cues */
-
 .pipeline-board-shell {
   position: relative;
 
@@ -137,8 +129,6 @@
     opacity: 1;
   }
 }
-
-/* Kanban Board Layout */
 
 .pipeline-board-container {
   display: grid;
@@ -180,8 +170,6 @@
     scroll-snap-align: start;
   }
 }
-
-/* Pipeline Column */
 
 .pipeline-column {
   background: rgba(248, 250, 252, 0.75);
@@ -227,8 +215,6 @@
     border-top: 4px solid var(--palette-red-500, #ef4444) !important;
   }
 }
-
-/* Stage Top Accent Borders */
 
 .column-header {
   padding: 0.75rem 1rem;
@@ -310,8 +296,6 @@
   line-height: 1;
 }
 
-/* Column Body */
-
 .column-body {
   padding: 0.75rem 0.75rem 1rem;
   flex: 1;
@@ -329,8 +313,6 @@
     border-radius: 10px;
   }
 }
-
-/* Candidate Card Styling */
 
 .candidate-card {
   background: var(--bg-surface);
@@ -398,8 +380,6 @@
   margin-bottom: 4px;
 }
 
-/* Candidate Card Header & Controls Alignment */
-
 .candidate-card-header {
   display: flex;
   align-items: center;
@@ -411,8 +391,6 @@
     border-color: #94a3b8;
   }
 }
-
-/* Star button */
 
 .btn-star-candidate,
 .card-action-btn {
@@ -444,8 +422,6 @@
   color: var(--text-main);
   transform: scale(1.1);
 }
-
-/* Card Sub-info Footer */
 
 .candidate-card-footer {
   margin-top: 0.6rem;
@@ -498,8 +474,6 @@
   }
 }
 
-/* Column Footer */
-
 .column-footer {
   padding: 0.55rem 0.75rem;
   text-align: center;
@@ -522,8 +496,6 @@
     box-shadow: var(--shadow-sm);
   }
 }
-
-/* Dark Mode Overrides */
 
 :host-context([data-theme='dark']) {
   .pipeline-board-shell {

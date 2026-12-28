@@ -1,11 +1,3 @@
-/* ==========================================================================
-   KEYFRAMES & ANIMATIONS LIBRARY - NexusOST
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   1. BADGE & STATUS ANIMATIONS
-   -------------------------------------------------------------------------- */
-
 @keyframes badgeBellHop {
   0% {
     transform: translateY(0) scale(1, 1) rotate(0deg);
@@ -30,7 +22,6 @@
     transform: translateY(0) scale(1, 1) rotate(0deg);
   }
 }
-
 @keyframes badgeShockwave {
   0%,
   8% {
@@ -47,22 +38,20 @@
     opacity: 0;
   }
 }
-
 @keyframes pulseDotAnimation {
   0% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    box-shadow: 0 0 0 0 rgba(61, 125, 99, 0.7);
   }
   70% {
     transform: scale(1);
-    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+    box-shadow: 0 0 0 8px rgba(61, 125, 99, 0);
   }
   100% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    box-shadow: 0 0 0 0 rgba(61, 125, 99, 0);
   }
 }
-
 @keyframes fadeIn {
   0% {
     opacity: 0;
@@ -73,7 +62,6 @@
     transform: translateY(0);
   }
 }
-
 @keyframes sparkleGlow {
   0%,
   100% {
@@ -83,14 +71,9 @@
   50% {
     transform: scale(1.15) rotate(12deg);
     opacity: 1;
-    filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.6));
+    filter: drop-shadow(0 0 6px rgba(181, 127, 45, 0.6));
   }
 }
-
-/* --------------------------------------------------------------------------
-   2. ICON & HEADER MICRO-INTERACTIONS
-   -------------------------------------------------------------------------- */
-
 @keyframes waveAnimation {
   0% {
     transform: rotate(0deg);
@@ -114,7 +97,6 @@
     transform: rotate(0deg);
   }
 }
-
 @keyframes bellRing {
   0% {
     transform: rotate(0deg);
@@ -147,67 +129,56 @@
     transform: rotate(0deg);
   }
 }
-
-/* --------------------------------------------------------------------------
-   3. THEME TOGGLE ANIMATIONS (SUN & MOON)
-   -------------------------------------------------------------------------- */
-
 @keyframes sunGlow {
   0% {
-    filter: drop-shadow(0 0 2px rgba(255, 200, 50, 0.3));
+    filter: drop-shadow(0 0 2px rgba(221, 179, 109, 0.3));
     transform: rotate(0deg);
   }
   25% {
-    filter: drop-shadow(0 0 8px rgba(255, 200, 50, 0.6));
+    filter: drop-shadow(0 0 8px rgba(221, 179, 109, 0.6));
   }
   50% {
-    filter: drop-shadow(0 0 12px rgba(255, 200, 50, 0.8));
+    filter: drop-shadow(0 0 12px rgba(221, 179, 109, 0.8));
     transform: rotate(180deg);
   }
   75% {
-    filter: drop-shadow(0 0 8px rgba(255, 200, 50, 0.6));
+    filter: drop-shadow(0 0 8px rgba(221, 179, 109, 0.6));
   }
   100% {
-    filter: drop-shadow(0 0 2px rgba(255, 200, 50, 0.3));
+    filter: drop-shadow(0 0 2px rgba(221, 179, 109, 0.3));
     transform: rotate(360deg);
   }
 }
-
 @keyframes moonSwing {
   0% {
     transform: rotate(0deg) scale(1);
-    filter: drop-shadow(0 0 3px rgba(160, 180, 255, 0.4));
+    filter: drop-shadow(0 0 3px rgba(222, 174, 169, 0.4));
   }
   10% {
     transform: rotate(12deg) scale(1.05);
-    filter: drop-shadow(0 0 8px rgba(160, 180, 255, 0.7));
+    filter: drop-shadow(0 0 8px rgba(222, 174, 169, 0.7));
   }
   20% {
     transform: rotate(-10deg) scale(1);
-    filter: drop-shadow(0 0 10px rgba(160, 180, 255, 0.8));
+    filter: drop-shadow(0 0 10px rgba(222, 174, 169, 0.8));
   }
   30% {
     transform: rotate(8deg) scale(1.03);
-    filter: drop-shadow(0 0 12px rgba(160, 180, 255, 0.9));
+    filter: drop-shadow(0 0 12px rgba(222, 174, 169, 0.9));
   }
   40% {
     transform: rotate(-5deg) scale(1);
-    filter: drop-shadow(0 0 8px rgba(160, 180, 255, 0.7));
+    filter: drop-shadow(0 0 8px rgba(222, 174, 169, 0.7));
   }
   50% {
     transform: rotate(0deg) scale(1);
-    filter: drop-shadow(0 0 4px rgba(160, 180, 255, 0.5));
+    filter: drop-shadow(0 0 4px rgba(222, 174, 169, 0.5));
   }
   100% {
     transform: rotate(0deg) scale(1);
-    filter: drop-shadow(0 0 3px rgba(160, 180, 255, 0.4));
+    filter: drop-shadow(0 0 3px rgba(222, 174, 169, 0.4));
   }
 }
-
-/* --------------------------------------------------------------------------
-   5. TOAST SLIDE IN ANIMATION
-   -------------------------------------------------------------------------- */
-
 @keyframes nexusToastSlideIn {
   0% {
     opacity: 0;
@@ -218,11 +189,6 @@
     transform: translateX(0) scale(1);
   }
 }
-
-/* --------------------------------------------------------------------------
-   6. TAB & NAVIGATION ANIMATIONS
-   -------------------------------------------------------------------------- */
-
 @keyframes tabLinePulse {
   0% {
     transform: scaleX(0);
@@ -237,7 +203,6 @@
     opacity: 1;
   }
 }
-
 @keyframes tabIconBounce {
   0% {
     transform: scale(1) rotate(0deg);
@@ -249,7 +214,6 @@
     transform: scale(1.22) rotate(0deg);
   }
 }
-
 @keyframes tabPaneEntrance {
   0% {
     opacity: 0;
@@ -264,11 +228,6 @@
     transform: translateY(0) scale(1);
   }
 }
-
-/* --------------------------------------------------------------------------
-   8. AUTHENTICATION ANIMATIONS & KINETIC MOTION SYSTEM
-   -------------------------------------------------------------------------- */
-
 @keyframes topicFloat {
   0%,
   100% {
@@ -278,7 +237,6 @@
     transform: translateY(-7px);
   }
 }
-
 @keyframes topicShadowBreath {
   0%,
   100% {
@@ -290,7 +248,6 @@
     opacity: 0.22;
   }
 }
-
 @keyframes topicAuraBreath {
   0%,
   100% {
@@ -302,7 +259,6 @@
     transform: scale(1.03);
   }
 }
-
 @keyframes topicBorderOrbit {
   0% {
     transform: rotate(0deg);
@@ -311,7 +267,6 @@
     transform: rotate(360deg);
   }
 }
-
 @keyframes topicGlassSheen {
   0%,
   72% {
@@ -330,7 +285,6 @@
     opacity: 0;
   }
 }
-
 @keyframes topicNodeRipple {
   0% {
     transform: scale(0.75);
@@ -349,7 +303,6 @@
     opacity: 0;
   }
 }
-
 @keyframes authItemUp {
   0% {
     opacity: 0;
@@ -360,7 +313,6 @@
     transform: translateY(0);
   }
 }
-
 @keyframes authShowcaseIn {
   0% {
     opacity: 0;
@@ -371,7 +323,6 @@
     transform: translateY(0) scale(1);
   }
 }
-
 @keyframes authPillPop {
   0% {
     opacity: 0;
@@ -382,7 +333,6 @@
     transform: scale(1) translateY(0);
   }
 }
-
 @keyframes wizardSonarPulse {
   0% {
     opacity: 0.7;
@@ -397,7 +347,6 @@
     transform: scale(1.42);
   }
 }
-
 @keyframes wizardDotPop {
   0% {
     transform: scale(0.84);
@@ -409,7 +358,6 @@
     transform: scale(1);
   }
 }
-
 @keyframes wizardCheckPop {
   0% {
     opacity: 0;
@@ -420,7 +368,6 @@
     transform: scale(1) rotate(0deg);
   }
 }
-
 @keyframes wizardLineShimmer {
   0% {
     transform: translateX(-140%);
@@ -429,7 +376,6 @@
     transform: translateX(340%);
   }
 }
-
 @keyframes wizardSlideForward {
   0% {
     opacity: 0;
@@ -440,7 +386,6 @@
     transform: translateX(0);
   }
 }
-
 @keyframes wizardSlideBackward {
   0% {
     opacity: 0;

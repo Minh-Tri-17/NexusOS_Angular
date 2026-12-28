@@ -60,10 +60,6 @@
   }
 }
 
-/* ==========================================================================
-   SCHEDULE PLANNER GRID SCROLLABLE & STICKY 2D MATRIX STYLES
-   ========================================================================== */
-
 .leave-planner-grid-wrapper {
   max-height: 520px;
   overflow-x: auto !important;
@@ -192,8 +188,6 @@
   }
 }
 
-/* 2D Matrix Sticky Layering */
-
 .leave-emp-name {
   font-weight: 600;
   font-size: 0.875rem;
@@ -305,8 +299,6 @@
   }
 }
 
-/* Leave Timeline Block Bar */
-
 .leave-pill-block {
   position: absolute;
   top: 10px;
@@ -362,8 +354,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-/* Compact 1-Day & 2-Day Pills — Hover-to-Expand */
 
 .leave-planner-table td:not([colspan]) > .leave-pill-block,
 .leave-planner-table td[colspan='1'] > .leave-pill-block,
@@ -448,8 +438,6 @@
   }
 }
 
-/* Leave Types Themes */
-
 .leave-pill-annual {
   background: #e0f2fe;
   color: #1e40af;
@@ -485,8 +473,6 @@
   color: var(--badge-slate-text);
   border: 1px solid var(--badge-slate-border);
 }
-
-/* Dark Mode Overrides */
 
 :host-context([data-theme='dark']) {
   .leave-planner-table thead th {

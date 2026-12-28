@@ -1,5 +1,3 @@
-/* Right Form Side */
-
 app-login-form {
   display: flex;
   height: 100%;
@@ -48,8 +46,6 @@ app-login-form {
     padding: 0.22rem 0.48rem;
   }
 }
-
-/* Quick Demo Accounts Pill Selector */
 
 .demo-box {
   background: var(--bg-secondary);
@@ -134,8 +130,6 @@ app-login-form {
   box-shadow: 0 4px 14px rgba(6, 182, 212, 0.2) !important;
 }
 
-/* Tab Switcher */
-
 .auth-tabs {
   display: flex;
   background: var(--bg-secondary);
@@ -179,8 +173,6 @@ app-login-form {
     }
   }
 }
-
-/* Inputs & Form */
 
 .form-field {
   margin-bottom: clamp(0.95rem, 2vh, 1.25rem);
@@ -253,8 +245,6 @@ app-login-form {
     color: var(--text-main);
   }
 }
-
-/* SSO Divider & Buttons */
 
 .auth-divider {
   display: flex;
