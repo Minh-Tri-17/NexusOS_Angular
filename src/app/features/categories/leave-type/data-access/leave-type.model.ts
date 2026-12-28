@@ -2,6 +2,7 @@ export interface LeaveTypeModel {
   id: string;
   leaveTypeCode?: string | null;
   leaveTypeName: string;
+  leaveType?: string | null;
   isDelete?: boolean | null;
 
   note?: string | null;
@@ -15,6 +16,7 @@ export const LeaveTypeFields: Record<keyof LeaveTypeModel, string> = {
   id: 'Id',
   leaveTypeCode: 'LeaveTypeCode',
   leaveTypeName: 'LeaveTypeName',
+  leaveType: 'LeaveType',
   isDelete: 'IsDelete',
 
   note: 'Note',

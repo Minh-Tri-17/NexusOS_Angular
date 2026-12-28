@@ -376,6 +376,13 @@
     "description": "Quản lý danh mục các chế độ nghỉ phép, quy định và phân loại ngày nghỉ cho nhân sự.",
     "leaveTypeCode": "Mã loại nghỉ phép",
     "leaveTypeName": "Tên loại nghỉ phép",
+    "leaveType": "Phân loại hưởng lương",
+    "paid": "Hưởng lương",
+    "unpaid": "Không hưởng lương",
+    "socialInsurance": "Bảo hiểm xã hội",
+    "compensatory": "Nghỉ bù",
+    "onDuty": "Công tác / Nghĩa vụ",
+    "partiallyPaid": "Hưởng một phần lương",
     "leaveTypeInfo": "Thông tin loại nghỉ phép",
     "codeHint": "Mã định danh loại nghỉ phép"
   },

@@ -376,6 +376,13 @@
     "description": "Gérer les catégories de congés, les droits et les classifications d'absence.",
     "leaveTypeCode": "Code type de congé",
     "leaveTypeName": "Nom du type de congé",
+    "leaveType": "Catégorie de congé",
+    "paid": "Payé",
+    "unpaid": "Sans solde",
+    "socialInsurance": "Assurance sociale",
+    "compensatory": "Compensatoire",
+    "onDuty": "En mission",
+    "partiallyPaid": "Partiellement payé",
     "leaveTypeInfo": "Informations sur le type de congé",
     "codeHint": "Code d'identification du type de congé"
   },

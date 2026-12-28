@@ -376,6 +376,13 @@
     "description": "管理请假类别、假期规定与休假分类。",
     "leaveTypeCode": "请假类型编号",
     "leaveTypeName": "请假类型名称",
+    "leaveType": "请假分类",
+    "paid": "带薪",
+    "unpaid": "无薪",
+    "socialInsurance": "社会保险",
+    "compensatory": "调休",
+    "onDuty": "公差/值勤",
+    "partiallyPaid": "部分带薪",
     "leaveTypeInfo": "请假类型信息",
     "codeHint": "请假类型唯一识别码"
   },

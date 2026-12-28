@@ -376,6 +376,13 @@
     "description": "休暇規定、有給分類、休暇カテゴリーを管理します。",
     "leaveTypeCode": "休暇種別コード",
     "leaveTypeName": "休暇種別名",
+    "leaveType": "休暇区分",
+    "paid": "有給",
+    "unpaid": "無給",
+    "socialInsurance": "社会保険",
+    "compensatory": "代休",
+    "onDuty": "公務・出張",
+    "partiallyPaid": "一部有給",
     "leaveTypeInfo": "休暇種別情報",
     "codeHint": "休暇種別識別コード"
   },

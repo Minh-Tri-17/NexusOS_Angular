@@ -7,6 +7,7 @@ import { BaseService } from '../../../../../core/services/base.service';
 import { Modal } from '../../../../../shared/components/modal/modal';
 import { AutoTrimDirective } from '../../../../../shared/directives/auto-trim.directive';
 import { UppercaseDirective } from '../../../../../shared/directives/uppercase.directive';
+import { LEAVE_TYPE_OPTIONS } from '../../data-access/leave-type.enum';
 import { LeaveTypeFacade } from '../../data-access/leave-type.facade';
 import { LeaveTypeModel } from '../../data-access/leave-type.model';
 
@@ -23,6 +24,7 @@ export class LeaveTypeModal {
   //#region //@ PROPS
 
   readonly saveSuccess = output<void>();
+  readonly leaveTypes = LEAVE_TYPE_OPTIONS;
 
   //#endregion
 
@@ -36,6 +38,7 @@ export class LeaveTypeModal {
     leaveTypeName: new FormControl<string | null>(null, {
       validators: [Validators.required],
     }),
+    leaveType: new FormControl<string>('', { nonNullable: true }),
     note: new FormControl<string | null>(null),
   });
 
@@ -56,6 +59,7 @@ export class LeaveTypeModal {
       id: null,
       leaveTypeCode: null,
       leaveTypeName: null,
+      leaveType: '',
       note: null,
     });
   }
@@ -65,6 +69,7 @@ export class LeaveTypeModal {
       id: item.id || null,
       leaveTypeCode: item.leaveTypeCode || null,
       leaveTypeName: item.leaveTypeName || null,
+      leaveType: item.leaveType || '',
       note: item.note || null,
     });
   }
@@ -80,7 +85,11 @@ export class LeaveTypeModal {
 
     this.isSaving.set(true);
     //* getRawValue() lấy toàn bộ giá trị của form, kể cả ô bị disabled
-    const payload = this.leaveTypeForm.getRawValue() as unknown as LeaveTypeModel;
+    const raw = this.leaveTypeForm.getRawValue();
+    const payload = {
+      ...raw,
+      leaveType: raw.leaveType || null,
+    } as unknown as LeaveTypeModel;
 
     try {
       if (payload.id) {

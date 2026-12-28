@@ -376,6 +376,13 @@
     "description": "Manage leave categories, entitlements, regulations, and absence classifications.",
     "leaveTypeCode": "Leave Type Code",
     "leaveTypeName": "Leave Type Name",
+    "leaveType": "Leave Category",
+    "paid": "Paid",
+    "unpaid": "Unpaid",
+    "socialInsurance": "Social Insurance",
+    "compensatory": "Compensatory",
+    "onDuty": "On Duty",
+    "partiallyPaid": "Partially Paid",
     "leaveTypeInfo": "Leave Type Information",
     "codeHint": "Leave type identification code"
   },

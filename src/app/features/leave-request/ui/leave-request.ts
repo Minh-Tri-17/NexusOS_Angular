@@ -22,6 +22,7 @@ import { Summary } from '../../../shared/components/summary/summary';
 import { Table } from '../../../shared/components/table/table';
 import { Toolbar } from '../../../shared/components/toolbar/toolbar';
 import { EmptyFallbackPipe } from '../../../shared/pipes/empty-fallback.pipe';
+import { LEAVE_TYPE_PILL_CLASS } from '../../categories/leave-type/data-access/leave-type.enum';
 import { LeaveTypeFacade } from '../../categories/leave-type/data-access/leave-type.facade';
 import { LeaveTypeModel } from '../../categories/leave-type/data-access/leave-type.model';
 import { Gender } from '../../employee/data-access/employee.enum';
@@ -186,6 +187,14 @@ export class LeaveRequest {
     return map;
   });
 
+  readonly leaveTypeDetailsMap = computed(() => {
+    const map = new Map<string, LeaveTypeModel>();
+    for (const lt of this.leaveTypes()) {
+      map.set(lt.id, lt);
+    }
+    return map;
+  });
+
   readonly leaveTypeMap = computed(() => {
     const map = new Map<string, string>();
     for (const lt of this.leaveTypes()) {
@@ -239,6 +248,7 @@ export class LeaveRequest {
     const monthStart = new Date(year, month, 1);
     const monthEnd = new Date(year, month, daysInMonth, 23, 59, 59, 999);
     const empMap = this.employeeDetailsMap();
+    const ltDetailsMap = this.leaveTypeDetailsMap();
     const ltMap = this.leaveTypeMap();
 
     const grouped = new Map<string, LeaveRequestModel[]>();
@@ -296,12 +306,18 @@ export class LeaveRequest {
         const seg = segments[segIdx];
         if (seg && seg.startDay <= day && seg.endDay >= day) {
           const span = seg.endDay - day + 1;
+          const leaveTypeDetails = seg.req.leaveTypeId
+            ? ltDetailsMap.get(seg.req.leaveTypeId)
+            : undefined;
           const leaveTypeName =
             seg.req.leaveTypeName ||
             seg.req.leaveType?.leaveTypeName ||
             (seg.req.leaveTypeId ? ltMap.get(seg.req.leaveTypeId) : undefined) ||
             seg.req.leaveRequestCode ||
             '—';
+          const leaveTypeCode =
+            seg.req.leaveType?.leaveTypeCode || leaveTypeDetails?.leaveTypeCode;
+          const leaveTypeEnum = seg.req.leaveType?.leaveType ?? leaveTypeDetails?.leaveType;
           cells.push({
             key: `pill-${seg.req.id}-${day}`,
             colspan: span,
@@ -309,9 +325,12 @@ export class LeaveRequest {
             isToday: false,
             request: seg.req,
             leaveTypeName,
-            shortCode: span === 1 ? this.getLeaveShortCode(leaveTypeName) : undefined,
-            expandLeft: span <= 2 && day >= daysInMonth - 3,
-            pillClass: this.getPillThemeClass(leaveTypeName),
+            shortCode:
+              span <= 2 ? this.getLeaveShortCode(leaveTypeCode, leaveTypeName) : undefined,
+            expandLeft: seg.endDay >= daysInMonth - 3,
+            pillClass:
+              (leaveTypeEnum ? LEAVE_TYPE_PILL_CLASS[leaveTypeEnum] : undefined) ??
+              LEAVE_TYPE_PILL_CLASS['default'],
             dateRangeLabel: this.formatDateRange(seg.rawStart, seg.rawEnd),
           });
           day += span;
@@ -358,8 +377,11 @@ export class LeaveRequest {
     return `${year}-${month}`;
   }
 
-  private getLeaveShortCode(leaveTypeName: string): string {
-    const cleaned = leaveTypeName.trim();
+  private getLeaveShortCode(leaveTypeCode?: string | null, leaveTypeName?: string): string {
+    const code = leaveTypeCode?.trim();
+    if (code) return code;
+
+    const cleaned = leaveTypeName?.trim() ?? '';
     if (!cleaned || cleaned === '—') return '1d';
 
     const words = cleaned.split(/\s+/).filter(Boolean);
@@ -380,31 +402,6 @@ export class LeaveRequest {
     if (start.getTime() === end.getTime()) return startLabel;
     const endLabel = `${MONTH_SHORT_NAMES[end.getMonth()]} ${end.getDate()}`;
     return `${startLabel} – ${endLabel}`;
-  }
-
-  private getPillThemeClass(leaveTypeName: string): string {
-    const normalized = leaveTypeName.toLowerCase();
-    if (normalized.includes('annual') || normalized.includes('phép năm')) {
-      return 'leave-pill-annual';
-    }
-    if (normalized.includes('sick') || normalized.includes('ốm') || normalized.includes('bệnh')) {
-      return 'leave-pill-sick';
-    }
-    if (normalized.includes('maternity') || normalized.includes('thai sản')) {
-      return 'leave-pill-maternity';
-    }
-    if (normalized.includes('personal') || normalized.includes('việc riêng')) {
-      return 'leave-pill-personal';
-    }
-    if (
-      normalized.includes('remote') ||
-      normalized.includes('từ xa') ||
-      normalized.includes('wfh')
-    ) {
-      return 'leave-pill-remote';
-    }
-
-    return 'leave-pill-other';
   }
 
   private async loadComboboxData() {

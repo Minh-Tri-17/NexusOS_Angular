@@ -29,7 +29,7 @@
               </span>
             </div>
             <span class="badge-soft badge-indigo">
-              <i class="fa-solid fa-list-check"></i> 2 {{ 'common.fields' | translate }}
+              <i class="fa-solid fa-list-check"></i> 3 {{ 'common.fields' | translate }}
             </span>
           </div>
 
@@ -71,6 +71,25 @@
                   appAutoTrim
                   required
                 />
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="selectLeaveType" class="form-label custom-form-label">
+                {{ 'leaveType.leaveType' | translate }}
+              </label>
+              <div class="input-group custom-input-group">
+                <span class="input-group-text"><i class="fa-solid fa-layer-group"></i></span>
+                <select
+                  class="form-select custom-form-select"
+                  id="selectLeaveType"
+                  formControlName="leaveType"
+                >
+                  <option value="">{{ 'common.selectLeaveType' | translate }}</option>
+                  @for (type of leaveTypes; track type.value) {
+                    <option [value]="type.value">{{ type.label | translate }}</option>
+                  }
+                </select>
               </div>
             </div>
           </div>

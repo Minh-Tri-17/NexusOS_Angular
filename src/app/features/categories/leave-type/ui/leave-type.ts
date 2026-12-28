@@ -18,6 +18,7 @@ import { Summary } from '../../../../shared/components/summary/summary';
 import { Table } from '../../../../shared/components/table/table';
 import { Toolbar } from '../../../../shared/components/toolbar/toolbar';
 import { EmptyFallbackPipe } from '../../../../shared/pipes/empty-fallback.pipe';
+import { LEAVE_TYPE_CONFIG } from '../data-access/leave-type.enum';
 import { LeaveTypeFacade } from '../data-access/leave-type.facade';
 import { LeaveTypeFields, LeaveTypeModel } from '../data-access/leave-type.model';
 import { LeaveTypeModal } from './editor-modal/leave-type-modal';
@@ -50,6 +51,8 @@ export class LeaveType {
   protected readonly permissions = PERMISSIONS.leaveType;
 
   //#region //@ PROPS
+
+  readonly leaveTypeConfig = LEAVE_TYPE_CONFIG;
 
   readonly leaveTypeColumns = Object.keys(LeaveTypeFields).filter(
     (key) =>

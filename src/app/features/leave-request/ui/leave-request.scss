@@ -319,8 +319,11 @@
 
   &:hover,
   &:focus-visible {
-    transform: translateY(-2px) scale(1.01);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    right: auto;
+    width: max-content;
+    min-width: calc(100% - 8px);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
     z-index: 19;
     outline: none;
   }
@@ -357,10 +360,9 @@
 
 .leave-planner-table td:not([colspan]) > .leave-pill-block,
 .leave-planner-table td[colspan='1'] > .leave-pill-block,
-.leave-pill-block.is-single-day {
-  left: 3px;
-  right: 3px;
-  padding: 4px 2px;
+.leave-pill-block.is-single-day,
+.leave-planner-table td[colspan='2'] > .leave-pill-block,
+.leave-pill-block.is-two-day {
   align-items: center;
   text-align: center;
 
@@ -381,16 +383,17 @@
   }
 }
 
+.leave-planner-table td:not([colspan]) > .leave-pill-block,
+.leave-planner-table td[colspan='1'] > .leave-pill-block,
+.leave-pill-block.is-single-day {
+  left: 3px;
+  right: 3px;
+  padding: 4px 2px;
+}
+
 .leave-planner-table td[colspan='2'] > .leave-pill-block,
 .leave-pill-block.is-two-day {
   padding: 4px 6px;
-
-  .leave-pill-subtitle {
-    opacity: 0;
-    max-height: 0;
-    overflow: hidden;
-    pointer-events: none;
-  }
 }
 
 .leave-planner-table td:not([colspan]) > .leave-pill-block,
@@ -438,34 +441,40 @@
   }
 }
 
-.leave-pill-annual {
-  background: #e0f2fe;
-  color: #1e40af;
-  border: 1px solid #bfdbfe;
+.leave-pill-paid {
+  background: #ccfbf1;
+  color: #0f766e;
+  border: 1px solid #99f6e4;
 }
 
-.leave-pill-sick {
-  background: #dcfce7;
-  color: #166534;
-  border: 1px solid #bbf7d0;
-}
-
-.leave-pill-personal {
-  background: #f3e8ff;
-  color: #6b21a8;
-  border: 1px solid #e9d5ff;
-}
-
-.leave-pill-maternity {
+.leave-pill-unpaid {
   background: #fce7f3;
   color: #9f1239;
   border: 1px solid #f9a8d4;
 }
 
-.leave-pill-remote {
+.leave-pill-social-insurance {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.leave-pill-compensatory {
+  background: #e0e7ff;
+  color: #4338ca;
+  border: 1px solid #c7d2fe;
+}
+
+.leave-pill-on-duty {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+
+.leave-pill-partially-paid {
   background: #ffedd5;
-  color: #9a3412;
-  border: 1px solid #fdba74;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
 }
 
 .leave-pill-other {
@@ -505,75 +514,74 @@
     background-color: rgba(59, 130, 246, 0.12) !important;
   }
 
-  .leave-pill-annual {
+  .leave-pill-paid {
+    background: rgba(15, 118, 110, 0.35);
+    color: #5eead4;
+    border: 1px solid rgba(94, 234, 212, 0.3);
+  }
+
+  .leave-pill-unpaid {
+    background: rgba(159, 18, 57, 0.35);
+    color: #fda4af;
+    border: 1px solid rgba(253, 164, 175, 0.3);
+  }
+
+  .leave-pill-social-insurance {
     background: rgba(30, 64, 175, 0.35);
     color: #93c5fd;
     border: 1px solid rgba(147, 197, 253, 0.3);
   }
 
-  .leave-pill-sick {
-    background: rgba(22, 101, 52, 0.35);
-    color: #86efac;
-    border: 1px solid rgba(134, 239, 172, 0.3);
+  .leave-pill-compensatory {
+    background: rgba(67, 56, 202, 0.35);
+    color: #a5b4fc;
+    border: 1px solid rgba(165, 180, 252, 0.3);
   }
 
-  .leave-pill-personal {
-    background: rgba(107, 33, 168, 0.35);
-    color: #d8b4fe;
-    border: 1px solid rgba(216, 180, 254, 0.3);
+  .leave-pill-on-duty {
+    background: rgba(3, 105, 161, 0.35);
+    color: #67e8f9;
+    border: 1px solid rgba(103, 232, 249, 0.3);
   }
 
-  .leave-pill-maternity {
-    background: rgba(159, 18, 57, 0.35);
-    color: #f472b6;
-    border: 1px solid rgba(244, 114, 182, 0.3);
-  }
-
-  .leave-pill-remote {
+  .leave-pill-partially-paid {
     background: rgba(154, 52, 18, 0.35);
     color: #fdba74;
     border: 1px solid rgba(253, 186, 116, 0.3);
   }
 
-  .leave-pill-annual.is-single-day:hover,
-  .leave-pill-annual.is-two-day:hover,
-  .leave-pill-annual.is-single-day:focus-visible,
-  .leave-pill-annual.is-two-day:focus-visible {
-    background: #172e54;
+  .leave-pill-paid:hover,
+  .leave-pill-paid:focus-visible {
+    background: #113c3a;
   }
 
-  .leave-pill-sick.is-single-day:hover,
-  .leave-pill-sick.is-two-day:hover,
-  .leave-pill-sick.is-single-day:focus-visible,
-  .leave-pill-sick.is-two-day:focus-visible {
-    background: #133b25;
-  }
-
-  .leave-pill-personal.is-single-day:hover,
-  .leave-pill-personal.is-two-day:hover,
-  .leave-pill-personal.is-single-day:focus-visible,
-  .leave-pill-personal.is-two-day:focus-visible {
-    background: #351a54;
-  }
-
-  .leave-pill-maternity.is-single-day:hover,
-  .leave-pill-maternity.is-two-day:hover,
-  .leave-pill-maternity.is-single-day:focus-visible,
-  .leave-pill-maternity.is-two-day:focus-visible {
+  .leave-pill-unpaid:hover,
+  .leave-pill-unpaid:focus-visible {
     background: #4e152d;
   }
 
-  .leave-pill-remote.is-single-day:hover,
-  .leave-pill-remote.is-two-day:hover,
-  .leave-pill-remote.is-single-day:focus-visible,
-  .leave-pill-remote.is-two-day:focus-visible {
+  .leave-pill-social-insurance:hover,
+  .leave-pill-social-insurance:focus-visible {
+    background: #172e54;
+  }
+
+  .leave-pill-compensatory:hover,
+  .leave-pill-compensatory:focus-visible {
+    background: #232257;
+  }
+
+  .leave-pill-on-duty:hover,
+  .leave-pill-on-duty:focus-visible {
+    background: #10384f;
+  }
+
+  .leave-pill-partially-paid:hover,
+  .leave-pill-partially-paid:focus-visible {
     background: #52240f;
   }
 
-  .leave-pill-other.is-single-day:hover,
-  .leave-pill-other.is-two-day:hover,
-  .leave-pill-other.is-single-day:focus-visible,
-  .leave-pill-other.is-two-day:focus-visible {
+  .leave-pill-other:hover,
+  .leave-pill-other:focus-visible {
     background: #1e293b;
   }
 }

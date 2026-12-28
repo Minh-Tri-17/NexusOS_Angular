@@ -140,6 +140,29 @@
               }
             </td>
 
+            <td class="text-nowrap">
+              @if (item.leaveType) {
+                <span
+                  class="badge-soft"
+                  [class]="
+                    leaveTypeConfig[item.leaveType]?.cssClass ??
+                    leaveTypeConfig['default'].cssClass
+                  "
+                >
+                  @if (leaveTypeConfig[item.leaveType]?.icon) {
+                    <i class="fa-solid" [class]="leaveTypeConfig[item.leaveType]!.icon"></i>
+                  }
+                  {{
+                    leaveTypeConfig[item.leaveType]?.label
+                      ? (leaveTypeConfig[item.leaveType]!.label | translate)
+                      : item.leaveType
+                  }}
+                </span>
+              } @else {
+                <span class="text-muted opacity-50">—</span>
+              }
+            </td>
+
             <td>
               <span class="text-muted small fst-italic">{{ item.note | fallback }}</span>
             </td>
