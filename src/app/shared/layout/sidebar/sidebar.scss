@@ -168,7 +168,7 @@ app-sidebar {
   border-radius: 12px;
   object-fit: cover;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 24%, transparent);
 }
 
 .brand-title {
@@ -411,9 +411,9 @@ app-sidebar {
   padding: 12px 14px;
   border-radius: var(--radius-lg, 14px);
   background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color, #e2d7d5);
   box-shadow:
-    0 4px 20px -2px rgba(15, 23, 42, 0.04),
+    0 4px 20px -2px rgba(35, 21, 20, 0.04),
     inset 0 1px 1px rgba(255, 255, 255, 0.9);
   transition: all 0.25s cubic-bezier(0.32, 0.72, 0, 1);
   overflow: hidden;
@@ -425,31 +425,27 @@ app-sidebar {
     left: 0;
     right: 0;
     height: 2px;
-    background: linear-gradient(90deg, #10b981 0%, #3b82f6 50%, #8b5cf6 100%);
-    opacity: 0.75;
+    background: linear-gradient(
+      90deg,
+      var(--color-success) 0%,
+      var(--accent-mid) 55%,
+      var(--accent) 100%
+    );
+    opacity: 0.8;
     transition: opacity 0.25s;
   }
 
   &:hover {
     transform: translateY(-2px);
-    border-color: rgba(16, 185, 129, 0.35);
+    border-color: rgba(61, 125, 99, 0.35);
     box-shadow:
-      0 8px 24px -4px rgba(16, 185, 129, 0.12),
-      inset 0 1px 1px rgba(255, 255, 255, 1);
+      0 8px 24px -4px rgba(61, 125, 99, 0.12),
+      inset 0 1px 1px rgb(255, 255, 255);
   }
 }
 
-:host-context([data-palette='mono']) .sidebar-system-status-card::before {
-  background: linear-gradient(90deg, #4d201d 0%, #8f5738 50%, #c99b68 100%) !important;
-}
-
-:host-context([data-theme='dark'][data-palette='mono']) .sidebar-system-status-card::before {
-  background: linear-gradient(90deg, #6b2f2a 0%, #b88454 50%, #e5c7a7 100%) !important;
-}
-
-:host-context([data-palette='mono']) .sidebar-nav-link.active,
-:host-context([data-palette='mono']) .nav-link.active {
-  box-shadow: 0 4px 12px rgba(77, 32, 29, 0.14);
+:host-context([data-palette='multi']) .sidebar-system-status-card::before {
+  background: linear-gradient(90deg, #10b981 0%, #3b82f6 50%, #8b5cf6 100%);
 }
 
 .status-indicator-pill {
@@ -458,8 +454,8 @@ app-sidebar {
   gap: 6px;
   padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.22);
+  background: rgba(61, 125, 99, 0.1);
+  border: 1px solid rgba(61, 125, 99, 0.22);
 
   .live-pulse-dot {
     width: 6px;
@@ -470,7 +466,7 @@ app-sidebar {
   .status-text {
     font-size: 0.7rem;
     font-weight: 700;
-    color: #059669;
+    color: #2e6951;
     letter-spacing: 0.03em;
     text-transform: uppercase;
   }
@@ -481,9 +477,9 @@ app-sidebar {
   font-weight: 700;
   padding: 2px 7px;
   border-radius: 6px;
-  background: var(--bg-hover, #f1f5f9);
-  color: var(--text-muted, #64748b);
-  border: 1px solid var(--border-color, #e2e8f0);
+  background: var(--bg-hover, #f1edec);
+  color: var(--text-muted, #6e5c5a);
+  border: 1px solid var(--border-color, #e2d7d5);
 }
 
 .status-brand-title {
@@ -492,11 +488,11 @@ app-sidebar {
   gap: 7px;
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--text-main, #0f172a);
+  color: var(--text-main, #231514);
   margin-bottom: 4px;
 
   .brand-icon {
-    color: var(--primary-600, #2563eb);
+    color: var(--accent);
     font-size: 0.85rem;
   }
 }
@@ -506,7 +502,7 @@ app-sidebar {
   align-items: center;
   gap: 6px;
   font-size: 0.7rem;
-  color: var(--text-muted, #64748b);
+  color: var(--text-muted, #6e5c5a);
   font-weight: 500;
 }
 
@@ -516,14 +512,14 @@ app-sidebar {
 }
 
 .uptime-tag {
-  color: #059669;
+  color: #2e6951;
   font-weight: 600;
 }
 
 .sidebar-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.45);
+  background: rgba(35, 21, 20, 0.45);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   z-index: 1035;
@@ -569,14 +565,14 @@ app-sidebar {
 
     &.show-sidebar {
       transform: translateX(0);
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 10px 30px rgba(35, 21, 20, 0.25);
     }
   }
 }
 
 [data-theme='dark'] {
   .sidebar-system-status-card {
-    background: rgba(15, 23, 42, 0.65);
+    background: rgba(35, 21, 20, 0.65);
     backdrop-filter: blur(12px);
     border-color: rgba(255, 255, 255, 0.08);
     box-shadow:
@@ -585,10 +581,10 @@ app-sidebar {
   }
 
   .status-indicator-pill .status-text {
-    color: #34d399;
+    color: #64aa89;
   }
 
   .uptime-tag {
-    color: #34d399;
+    color: #64aa89;
   }
 }
