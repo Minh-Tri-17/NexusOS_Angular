@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NIL as NIL_GUID } from 'uuid';
+import { APPROVAL_STATUS_OPTIONS, ApprovalStatus } from '../../../../core/constants/app.enum';
 import { FILE_SUB_FOLDERS, FILE_UPLOAD_RULES } from '../../../../core/models/file.model';
 import { PagingRequest } from '../../../../core/models/paging.model';
 import { BaseService } from '../../../../core/services/base.service';
@@ -17,10 +18,6 @@ import { LeaveTypeFacade } from '../../../categories/leave-type/data-access/leav
 import { LeaveTypeModel } from '../../../categories/leave-type/data-access/leave-type.model';
 import { EmployeeFacade } from '../../../employee/data-access/employee.facade';
 import { EmployeeModel } from '../../../employee/data-access/employee.model';
-import {
-  LEAVE_APPROVAL_STATUS_OPTIONS,
-  LeaveApprovalStatus,
-} from '../../data-access/leave-request.enum';
 import { LeaveRequestFacade } from '../../data-access/leave-request.facade';
 import { LeaveRequestModel } from '../../data-access/leave-request.model';
 
@@ -52,7 +49,7 @@ export class LeaveRequestModal {
   readonly fileInput = viewChild<ElementRef<HTMLInputElement>>('fileAttachInput');
   readonly documentAccept = FILE_UPLOAD_RULES.document.accept;
 
-  readonly approvalStatuses = LEAVE_APPROVAL_STATUS_OPTIONS;
+  readonly approvalStatuses = APPROVAL_STATUS_OPTIONS;
 
   //#endregion
 
@@ -64,6 +61,10 @@ export class LeaveRequestModal {
   readonly selectedFile = signal<File | null>(null);
   readonly employees = signal<EmployeeModel[]>([]);
   readonly leaveTypes = signal<LeaveTypeModel[]>([]);
+  readonly monthlyCapDays = 7;
+  private readonly monthlyUsageMap = signal<Map<string, number>>(new Map());
+  private readonly originalEditDays = signal(0);
+  private readonly originalEditEmployeeId = signal<string | null>(null);
 
   readonly leaveRequestForm = new FormGroup({
     id: new FormControl<string | null>(null),
@@ -93,7 +94,7 @@ export class LeaveRequestModal {
     fileAttach: new FormControl<string | null>(null, {
       validators: [Validators.maxLength(500)],
     }),
-    approvalStatus: new FormControl<LeaveApprovalStatus | string>(LeaveApprovalStatus.Pending, {
+    approvalStatus: new FormControl<ApprovalStatus | string>(ApprovalStatus.Pending, {
       validators: [Validators.maxLength(50)],
     }),
     note: new FormControl<string | null>(null, {
@@ -104,6 +105,39 @@ export class LeaveRequestModal {
   //* toSignal() chuyển đổi luồng thay đổi giá trị của form (Observable) sang Signal
   private readonly currentId = toSignal(this.leaveRequestForm.controls.id.valueChanges, {
     initialValue: this.leaveRequestForm.controls.id.value,
+  });
+  readonly currentTotalDays = toSignal(this.leaveRequestForm.controls.totalDays.valueChanges, {
+    initialValue: this.leaveRequestForm.controls.totalDays.value,
+  });
+  private readonly currentEmployeeId = toSignal(
+    this.leaveRequestForm.controls.employeeId.valueChanges,
+    { initialValue: this.leaveRequestForm.controls.employeeId.value },
+  );
+
+  readonly currentEmployeeUsedDays = computed(() => {
+    const empId = this.currentEmployeeId();
+    if (!empId) return null;
+    const rawUsed = this.monthlyUsageMap().get(empId);
+    if (rawUsed == null) return null;
+    const subtractOwn =
+      this.currentId() && this.originalEditEmployeeId() === empId ? this.originalEditDays() : 0;
+    return Math.max(0, Math.round((rawUsed - subtractOwn) * 100) / 100);
+  });
+
+  readonly projectedMonthlyDays = computed(() => {
+    const used = this.currentEmployeeUsedDays();
+    if (used == null) return null;
+    const reqDays = Number(this.currentTotalDays()) || 0;
+    return Math.round((used + reqDays) * 100) / 100;
+  });
+
+  readonly capAlertLevel = computed<'none' | 'warning' | 'exceeded'>(() => {
+    const projected = this.projectedMonthlyDays();
+    const reqDays = Number(this.currentTotalDays()) || 0;
+    if (projected == null || reqDays <= 0) return 'none';
+    if (projected > this.monthlyCapDays) return 'exceeded';
+    if (projected >= this.monthlyCapDays - 1) return 'warning';
+    return 'none';
   });
 
   //* computed() dùng để tính toán giá trị dựa trên state khác
@@ -191,9 +225,12 @@ export class LeaveRequestModal {
     this.baseService.clearFileField(this.leaveRequestForm.controls.fileAttach, this.fileInput());
   }
 
-  initCreateForm(prefill?: Partial<LeaveRequestModel>) {
+  initCreateForm(prefill?: Partial<LeaveRequestModel>, usageMap?: Map<string, number>) {
     this.selectedFile.set(null);
     this.baseService.resetFileInput(this.fileInput());
+    this.monthlyUsageMap.set(usageMap ?? new Map());
+    this.originalEditDays.set(0);
+    this.originalEditEmployeeId.set(null);
     this.leaveRequestForm.reset({
       id: null,
       leaveRequestCode: null,
@@ -204,16 +241,25 @@ export class LeaveRequestModal {
       totalDays: null,
       reason: null,
       fileAttach: null,
-      approvalStatus: LeaveApprovalStatus.Pending,
+      approvalStatus: ApprovalStatus.Pending,
       note: null,
     });
     if (prefill?.startDate && prefill?.endDate) this.onDateRangeChange();
     this.loadComboboxData();
   }
 
-  initUpdateForm(item: LeaveRequestModel) {
+  initUpdateForm(item: LeaveRequestModel, usageMap?: Map<string, number>) {
     this.selectedFile.set(null);
     this.baseService.resetFileInput(this.fileInput());
+    const nextMap = new Map(usageMap ?? []);
+    if (item.employeeId && item.monthlyTotalDays != null) {
+      nextMap.set(item.employeeId, item.monthlyTotalDays);
+    }
+    this.monthlyUsageMap.set(nextMap);
+    this.originalEditDays.set(
+      item.approvalStatus === ApprovalStatus.Rejected ? 0 : Number(item.totalDays) || 0,
+    );
+    this.originalEditEmployeeId.set(item.employeeId || null);
     this.leaveRequestForm.patchValue({
       id: item.id || null,
       leaveRequestCode: item.leaveRequestCode || null,
@@ -224,7 +270,7 @@ export class LeaveRequestModal {
       totalDays: item.totalDays ?? null,
       reason: item.reason || null,
       fileAttach: item.fileAttach || null,
-      approvalStatus: (item.approvalStatus as LeaveApprovalStatus) || LeaveApprovalStatus.Pending,
+      approvalStatus: (item.approvalStatus as ApprovalStatus) || ApprovalStatus.Pending,
       note: item.note || null,
     });
     this.loadComboboxData();

@@ -174,7 +174,13 @@
     "yes": "是",
     "no": "否",
     "enabled": "启用",
-    "disabled": "禁用"
+    "disabled": "禁用",
+    "pending": "待审批",
+    "approved": "已批准",
+    "rejected": "已驳回",
+    "cancelled": "已取消",
+    "sent": "已发送",
+    "failed": "失败"
   },
   "sidebar": {
     "dashboard": "仪表板",
@@ -468,7 +474,11 @@
     "capNormal": "安全",
     "capWarning": "接近",
     "capExceeded": "超出",
-    "addLeaveForDate": "为{{employee}}添加{{date}}的请假"
+    "addLeaveForDate": "为{{employee}}添加{{date}}的请假",
+    "scheduleHint": "点击已填写的单元格查看详情，或点击空白单元格添加请假。",
+    "currentMonthlyUsage": "本月已请假：{{used}} / {{cap}}天",
+    "capWarningAlert": "接近每月{{cap}}天上限：预计{{projected}}/{{cap}}天（已用{{used}}天 + 新增{{added}}天）。",
+    "capExceededAlert": "超出每月{{cap}}天上限：预计{{projected}}天（已用{{used}}天 + 新增{{added}}天），需HR审批。"
   },
   "candidate": {
     "title": "招聘与候选人管理",

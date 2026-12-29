@@ -4,7 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { BASE_CONSTANTS } from '../../../core/constants/base.constant';
-import { FilterOperator, FilterType } from '../../../core/constants/filter.enum';
+import {
+  APPROVAL_STATUS_CONFIG,
+  APPROVAL_STATUS_OPTIONS,
+  FilterOperator,
+  FilterType,
+} from '../../../core/constants/app.enum';
 import { PagingRequest } from '../../../core/models/paging.model';
 import { DialogService } from '../../../shared/components/dialog/dialog.service';
 import { Export } from '../../../shared/components/export/export';
@@ -22,8 +27,6 @@ import { EmptyFallbackPipe } from '../../../shared/pipes/empty-fallback.pipe';
 import { EmployeeFacade } from '../../employee/data-access/employee.facade';
 import { EmployeeModel } from '../../employee/data-access/employee.model';
 import {
-  APPROVAL_STATUS_CONFIG,
-  APPROVAL_STATUS_OPTIONS,
   CONTRACT_STATUS_CONFIG,
   CONTRACT_STATUS_OPTIONS,
   SALARY_UNIT_CONFIG,

@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NIL as NIL_GUID } from 'uuid';
+import { APPROVAL_STATUS_OPTIONS, ApprovalStatus } from '../../../../core/constants/app.enum';
 import { PagingRequest } from '../../../../core/models/paging.model';
 import { BaseService } from '../../../../core/services/base.service';
 import { Modal } from '../../../../shared/components/modal/modal';
@@ -15,8 +16,6 @@ import { ContractTypeModel } from '../../../categories/contract-type/data-access
 import { EmployeeFacade } from '../../../employee/data-access/employee.facade';
 import { EmployeeModel } from '../../../employee/data-access/employee.model';
 import {
-  APPROVAL_STATUS_OPTIONS,
-  ApprovalStatus,
   CONTRACT_STATUS_OPTIONS,
   ContractStatus,
   SALARY_UNIT_OPTIONS,

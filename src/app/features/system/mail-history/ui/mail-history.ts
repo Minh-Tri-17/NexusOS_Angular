@@ -2,12 +2,11 @@ import { DatePipe } from '@angular/common';
 import { Component, effect, inject, signal } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { BASE_CONSTANTS } from '../../../../core/constants/base.constant';
-import { FilterType } from '../../../../core/constants/filter.enum';
+import { FilterType, SENT_STATUS_CONFIG } from '../../../../core/constants/app.enum';
 import { PERMISSIONS } from '../../../../core/constants/permission.constant';
 import { PagingRequest } from '../../../../core/models/paging.model';
 import { AuthService } from '../../../../core/services/auth.service';
 import { BaseService } from '../../../../core/services/base.service';
-import { MAIL_SENT_STATUS_CONFIG } from '../data-access/mail-history.enum';
 import { MailHistoryFacade } from '../data-access/mail-history.facade';
 import { MailHistoryModel } from '../data-access/mail-history.model';
 import { MailHistoryModal } from './detail-modal/mail-history-modal';
@@ -87,16 +86,13 @@ export class MailHistory {
   }
 
   getStatusBadgeClass(status?: string | null): string {
-    return (
-      MAIL_SENT_STATUS_CONFIG[status ?? '']?.cssClass ??
-      MAIL_SENT_STATUS_CONFIG['default'].cssClass
-    );
+    return SENT_STATUS_CONFIG[status ?? '']?.cssClass ?? SENT_STATUS_CONFIG['default'].cssClass;
   }
 
   getStatusIcon(status?: string | null): string {
     return (
-      MAIL_SENT_STATUS_CONFIG[status ?? '']?.icon ??
-      MAIL_SENT_STATUS_CONFIG['default'].icon ??
+      SENT_STATUS_CONFIG[status ?? '']?.icon ??
+      SENT_STATUS_CONFIG['default'].icon ??
       'fa-circle-check'
     );
   }

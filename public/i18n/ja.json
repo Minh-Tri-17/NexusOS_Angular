@@ -174,7 +174,13 @@
     "yes": "はい",
     "no": "いいえ",
     "enabled": "有効",
-    "disabled": "無効"
+    "disabled": "無効",
+    "pending": "承認待ち",
+    "approved": "承認済み",
+    "rejected": "却下",
+    "cancelled": "キャンセル",
+    "sent": "送信済み",
+    "failed": "失敗"
   },
   "sidebar": {
     "dashboard": "ダッシュボード",
@@ -468,7 +474,11 @@
     "capNormal": "安全",
     "capWarning": "警告",
     "capExceeded": "超過",
-    "addLeaveForDate": "{{date}}に{{employee}}の休暇を追加"
+    "addLeaveForDate": "{{date}}に{{employee}}の休暇を追加",
+    "scheduleHint": "入力済みのセルをクリックして詳細を表示、または空のセルをクリックして休暇を追加します。",
+    "currentMonthlyUsage": "今月の取得済み: {{used}} / {{cap}}日",
+    "capWarningAlert": "月間上限({{cap}}日)に近づいています: 見込み {{projected}}/{{cap}}日 (取得済み{{used}}日 + 新規{{added}}日)。",
+    "capExceededAlert": "月間上限({{cap}}日)を超過します: 見込み {{projected}}日 (取得済み{{used}}日 + 新規{{added}}日)。人事承認が必要です。"
   },
   "candidate": {
     "title": "採用・候補者管理",

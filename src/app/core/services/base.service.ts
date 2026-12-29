@@ -1,6 +1,7 @@
 import { ElementRef, inject, Injectable } from '@angular/core';
 import { AbstractControl } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { Gender } from '../constants/app.enum';
 
 @Injectable({
   providedIn: 'root',
@@ -75,10 +76,7 @@ export class BaseService {
     if (!img || img.dataset['fallbackApplied']) return;
     img.dataset['fallbackApplied'] = 'true';
 
-    const isMale =
-      String(gender ?? '')
-        .trim()
-        .toLowerCase() === 'male';
+    const isMale = gender === Gender.Male;
     img.src = isMale ? '/images/avatar-male.jpg' : '/images/avatar-female.jpg';
   }
 

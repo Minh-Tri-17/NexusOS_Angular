@@ -174,7 +174,13 @@
     "yes": "Có",
     "no": "Không",
     "enabled": "Bật",
-    "disabled": "Tắt"
+    "disabled": "Tắt",
+    "pending": "Chờ duyệt",
+    "approved": "Đã duyệt",
+    "rejected": "Từ chối",
+    "cancelled": "Đã hủy",
+    "sent": "Đã gửi",
+    "failed": "Thất bại"
   },
   "sidebar": {
     "dashboard": "Bảng điều khiển",
@@ -468,7 +474,11 @@
     "capNormal": "An toàn",
     "capWarning": "Sắp chạm",
     "capExceeded": "Vượt",
-    "addLeaveForDate": "Thêm đơn nghỉ cho {{employee}} ngày {{date}}"
+    "addLeaveForDate": "Thêm đơn nghỉ cho {{employee}} ngày {{date}}",
+    "scheduleHint": "Nhấn vào ô đã có lịch để xem chi tiết, hoặc ô trống để thêm đơn nghỉ phép.",
+    "currentMonthlyUsage": "Đã nghỉ trong tháng: {{used}} / {{cap}} ngày",
+    "capWarningAlert": "Sắp chạm trần {{cap}} ngày/tháng: dự kiến {{projected}}/{{cap}} ngày (đã nghỉ {{used}} + thêm {{added}}).",
+    "capExceededAlert": "Vượt trần {{cap}} ngày/tháng: dự kiến {{projected}} ngày (đã nghỉ {{used}} + thêm {{added}}). Cần HR phê duyệt."
   },
   "candidate": {
     "title": "Quản lý tuyển dụng",

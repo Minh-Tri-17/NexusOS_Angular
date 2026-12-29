@@ -2,7 +2,7 @@ import { Component, computed, effect, inject, Injector, linkedSignal, signal } f
 import { FormsModule } from '@angular/forms';
 import { NgbCollapseModule, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { BASE_CONSTANTS } from '../../../../core/constants/base.constant';
-import { FilterOperator, FilterType } from '../../../../core/constants/filter.enum';
+import { FilterOperator, FilterType } from '../../../../core/constants/app.enum';
 import { PERMISSIONS } from '../../../../core/constants/permission.constant';
 import { PagingRequest } from '../../../../core/models/paging.model';
 import { AuthService } from '../../../../core/services/auth.service';

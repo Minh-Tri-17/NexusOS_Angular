@@ -319,6 +319,12 @@
                           tabindex="0"
                           [class]="cell.pillClass"
                           [class.is-selected]="isSelected(cell.request.id)"
+                          [class.is-pending]="
+                            cell.request.approvalStatus === approvalStatus.Pending
+                          "
+                          [class.is-rejected]="
+                            cell.request.approvalStatus === approvalStatus.Rejected
+                          "
                           [class.is-single-day]="cell.colspan === 1"
                           [class.is-two-day]="cell.colspan === 2"
                           [class.expand-left]="cell.expandLeft"
@@ -393,6 +399,43 @@
           </table>
         }
         </div>
+        @if (scheduleRows().length > 0) {
+          <div class="leave-schedule-legend mb-2">
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <span class="fw-semibold text-dark"
+                >{{ 'leaveRequest.leaveTypeName' | translate }}:</span
+              >
+              @for (opt of leaveTypeOptions; track opt.value) {
+                <span>
+                  <span
+                    class="leave-legend-swatch me-1"
+                    [class]="leaveTypePillClass[opt.value] || leaveTypePillClass['default']"
+                  ></span>
+                  {{ opt.label | translate }}
+                </span>
+              }
+              <span class="ms-1">
+                <span
+                  class="leave-legend-swatch me-1"
+                  [class]="leaveTypePillClass['Paid']"
+                  style="border-style: dashed; border-width: 1.5px"
+                ></span>
+                {{ 'leaveRequest.pending' | translate }}
+              </span>
+              <span class="ms-1">
+                <span
+                  class="leave-legend-swatch is-rejected me-1"
+                  [class]="leaveTypePillClass['Paid']"
+                ></span>
+                {{ 'leaveRequest.rejected' | translate }}
+              </span>
+            </div>
+            <div class="small text-muted">
+              <i class="fa-regular fa-hand-pointer me-1"></i>
+              {{ 'leaveRequest.scheduleHint' | translate }}
+            </div>
+          </div>
+        }
       }
     </div>
   } @else {

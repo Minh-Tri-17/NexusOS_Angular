@@ -1,6 +1,7 @@
+import { ApprovalStatus } from '../../../core/constants/app.enum';
 import { LeaveTypeModel } from '../../categories/leave-type/data-access/leave-type.model';
 import { EmployeeModel } from '../../employee/data-access/employee.model';
-import { LeaveApprovalStatus, LeaveCapStatus } from './leave-request.enum';
+import { LeaveCapStatus } from './leave-request.enum';
 
 export interface LeaveRequestModel {
   id: string;
@@ -16,7 +17,7 @@ export interface LeaveRequestModel {
   totalDays?: number | null;
   reason?: string | null;
   fileAttach?: string | null;
-  approvalStatus?: LeaveApprovalStatus | string | null;
+  approvalStatus?: ApprovalStatus | string | null;
   photo?: string | null;
   monthlyTotalDays?: number | null;
   monthlyCapPercent?: number | null;

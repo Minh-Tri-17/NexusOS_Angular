@@ -1,4 +1,5 @@
-import { ApprovalStatus, ContractStatus } from './contract.enum';
+import { ApprovalStatus } from '../../../core/constants/app.enum';
+import { ContractStatus } from './contract.enum';
 
 export interface ContractModel {
   id: string;

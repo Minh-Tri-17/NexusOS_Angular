@@ -788,3 +788,85 @@
     box-shadow: 0 0 0 4px rgba(212, 176, 138, 0.22);
   }
 }
+
+.leave-schedule-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.leave-legend-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  vertical-align: middle;
+  position: relative;
+}
+
+.leave-pill-block.is-pending {
+  border-style: dashed !important;
+  border-width: 1.5px !important;
+}
+
+.leave-pill-block.is-rejected,
+.leave-legend-swatch.is-rejected {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 4px,
+    rgba(15, 23, 42, 0.08) 4px,
+    rgba(15, 23, 42, 0.08) 6px
+  );
+}
+
+.leave-pill-block.is-rejected {
+  overflow: visible;
+
+  &::after {
+    content: '×';
+    position: absolute;
+    top: -8px;
+    right: -5px;
+    background: transparent;
+    color: #dc2626;
+    font-size: 1.18rem;
+    font-weight: 800;
+    line-height: 1;
+    pointer-events: none;
+  }
+}
+
+.leave-legend-swatch.is-rejected::after {
+  content: '×';
+  position: absolute;
+  top: -7px;
+  right: -5px;
+  background: transparent;
+  color: #dc2626;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+:host-context([data-theme='dark']) {
+  .leave-pill-block.is-rejected,
+  .leave-legend-swatch.is-rejected {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 4px,
+      rgba(255, 255, 255, 0.1) 4px,
+      rgba(255, 255, 255, 0.1) 6px
+    );
+  }
+
+  .leave-pill-block.is-rejected::after,
+  .leave-legend-swatch.is-rejected::after {
+    color: #f87171;
+  }
+}

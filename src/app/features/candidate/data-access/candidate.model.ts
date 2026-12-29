@@ -1,6 +1,6 @@
 import { DepartmentModel } from '../../categories/department/data-access/department.model';
 import { JobTitleModel } from '../../categories/job-title/data-access/job-title.model';
-import { Gender } from '../../employee/data-access/employee.enum';
+import { Gender } from '../../../core/constants/app.enum';
 import { CandidateStage } from './candidate.enum';
 
 export interface CandidateModel {

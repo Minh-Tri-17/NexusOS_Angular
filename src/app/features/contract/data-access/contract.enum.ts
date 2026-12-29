@@ -10,13 +10,6 @@ export enum ContractStatus {
   Renewed = 'Renewed',
 }
 
-export enum ApprovalStatus {
-  Pending = 'Pending',
-  Approved = 'Approved',
-  Rejected = 'Rejected',
-  Cancelled = 'Cancelled',
-}
-
 export enum SalaryUnit {
   VND = 'VND',
   USD = 'USD',
@@ -57,33 +50,6 @@ export const CONTRACT_STATUS_CONFIG: Record<string, EnumOptionConfig> = {
   },
 };
 
-export const APPROVAL_STATUS_CONFIG: Record<string, EnumOptionConfig> = {
-  [ApprovalStatus.Pending]: {
-    label: 'contract.pending',
-    icon: 'fa-hourglass-half',
-    cssClass: 'badge-amber',
-  },
-  [ApprovalStatus.Approved]: {
-    label: 'contract.approved',
-    icon: 'fa-check-double',
-    cssClass: 'badge-teal',
-  },
-  [ApprovalStatus.Rejected]: {
-    label: 'contract.rejected',
-    icon: 'fa-xmark',
-    cssClass: 'badge-rose',
-  },
-  [ApprovalStatus.Cancelled]: {
-    label: 'contract.cancelled',
-    icon: 'fa-ban',
-    cssClass: 'badge-slate',
-  },
-  default: {
-    label: '',
-    cssClass: 'badge-secondary',
-  },
-};
-
 export const CONTRACT_STATUS_OPTIONS: EnumOption<ContractStatus>[] = Object.values(
   ContractStatus,
 ).map((value) => ({
@@ -91,15 +57,6 @@ export const CONTRACT_STATUS_OPTIONS: EnumOption<ContractStatus>[] = Object.valu
   label: CONTRACT_STATUS_CONFIG[value]?.label ?? `contract.${value.toLowerCase()}`,
   cssClass: CONTRACT_STATUS_CONFIG[value]?.cssClass ?? CONTRACT_STATUS_CONFIG['default'].cssClass,
   icon: CONTRACT_STATUS_CONFIG[value]?.icon,
-}));
-
-export const APPROVAL_STATUS_OPTIONS: EnumOption<ApprovalStatus>[] = Object.values(
-  ApprovalStatus,
-).map((value) => ({
-  value,
-  label: APPROVAL_STATUS_CONFIG[value]?.label ?? `contract.${value.toLowerCase()}`,
-  cssClass: APPROVAL_STATUS_CONFIG[value]?.cssClass ?? APPROVAL_STATUS_CONFIG['default'].cssClass,
-  icon: APPROVAL_STATUS_CONFIG[value]?.icon,
 }));
 
 export const SALARY_UNIT_CONFIG: Record<string, EnumOptionConfig> = {

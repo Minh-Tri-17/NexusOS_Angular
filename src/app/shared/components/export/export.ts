@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { BASE_CONSTANTS } from '../../../core/constants/base.constant';
-import { FilterOperator, FilterType } from '../../../core/constants/filter.enum';
+import { FilterOperator, FilterType } from '../../../core/constants/app.enum';
 import { BaseService } from '../../../core/services/base.service';
 import { Modal } from '../modal/modal';
 import { EXPORT_MODAL_CONTEXT } from '../modal/modal-context';

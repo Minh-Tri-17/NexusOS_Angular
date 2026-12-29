@@ -13,7 +13,13 @@ import { FormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { BASE_CONSTANTS } from '../../../core/constants/base.constant';
-import { FilterOperator, FilterType } from '../../../core/constants/filter.enum';
+import {
+  FilterOperator,
+  FilterType,
+  Gender,
+  GENDER_CONFIG,
+  GENDER_OPTIONS,
+} from '../../../core/constants/app.enum';
 import { PagingRequest } from '../../../core/models/paging.model';
 import { DialogService } from '../../../shared/components/dialog/dialog.service';
 import { Export } from '../../../shared/components/export/export';
@@ -37,9 +43,6 @@ import {
   EDUCATION_LEVEL_OPTIONS,
   EMPLOYMENT_STATUS_CONFIG,
   EMPLOYMENT_STATUS_OPTIONS,
-  Gender,
-  GENDER_CONFIG,
-  GENDER_OPTIONS,
 } from '../data-access/employee.enum';
 import { EmployeeFacade } from '../data-access/employee.facade';
 import { EmployeeFields, EmployeeModel } from '../data-access/employee.model';

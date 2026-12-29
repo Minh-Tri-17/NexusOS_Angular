@@ -174,7 +174,13 @@
     "yes": "Oui",
     "no": "Non",
     "enabled": "Activé",
-    "disabled": "Désactivé"
+    "disabled": "Désactivé",
+    "pending": "En attente",
+    "approved": "Approuvé",
+    "rejected": "Rejeté",
+    "cancelled": "Annulé",
+    "sent": "Envoyé",
+    "failed": "Échoué"
   },
   "sidebar": {
     "dashboard": "Tableau de bord",
@@ -468,7 +474,11 @@
     "capNormal": "Sûr",
     "capWarning": "Proche",
     "capExceeded": "Dépassé",
-    "addLeaveForDate": "Ajouter un congé pour {{employee}} le {{date}}"
+    "addLeaveForDate": "Ajouter un congé pour {{employee}} le {{date}}",
+    "scheduleHint": "Cliquez sur une cellule remplie pour les détails, ou sur une cellule vide pour ajouter un congé.",
+    "currentMonthlyUsage": "Utilisation actuelle : {{used}} / {{cap}}j ce mois-ci",
+    "capWarningAlert": "Proche de la limite mensuelle de {{cap}}j : prévu {{projected}}/{{cap}}j ({{used}}j utilisés + {{added}}j).",
+    "capExceededAlert": "Plafond mensuel dépassé (>{{cap}}j/mois) : prévu {{projected}}j ({{used}}j utilisés + {{added}}j). Validation RH requise."
   },
   "candidate": {
     "title": "Gestion du recrutement",

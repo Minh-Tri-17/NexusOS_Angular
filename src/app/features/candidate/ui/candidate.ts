@@ -17,7 +17,13 @@ import { FormsModule } from '@angular/forms';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { BASE_CONSTANTS } from '../../../core/constants/base.constant';
-import { FilterOperator, FilterType } from '../../../core/constants/filter.enum';
+import {
+  FilterOperator,
+  FilterType,
+  Gender,
+  GENDER_CONFIG,
+  GENDER_OPTIONS,
+} from '../../../core/constants/app.enum';
 import { PERMISSIONS } from '../../../core/constants/permission.constant';
 import { PagingRequest } from '../../../core/models/paging.model';
 import { AuthService } from '../../../core/services/auth.service';
@@ -42,7 +48,6 @@ import { DepartmentFacade } from '../../categories/department/data-access/depart
 import { DepartmentModel } from '../../categories/department/data-access/department.model';
 import { JobTitleFacade } from '../../categories/job-title/data-access/job-title.facade';
 import { JobTitleModel } from '../../categories/job-title/data-access/job-title.model';
-import { Gender, GENDER_CONFIG, GENDER_OPTIONS } from '../../employee/data-access/employee.enum';
 import {
   CANDIDATE_STAGE_CONFIG,
   CANDIDATE_STAGE_OPTIONS,
@@ -215,7 +220,7 @@ export class Candidate {
 
     return this.stageOrder.map((stage) => {
       const config = this.stageConfig[stage];
-      const stageItems = list.filter((item) => this.normalizeStage(item.stage) === stage);
+      const stageItems = list.filter((item) => (item.stage || CandidateStage.Applied) === stage);
       const visibleItems = stageItems.slice(0, KANBAN_INITIAL_LIMIT);
       const moreCount = Math.max(0, stageItems.length - KANBAN_INITIAL_LIMIT);
 
@@ -234,7 +239,7 @@ export class Candidate {
     const targetStage = this.activeStageModalStage();
     const query = this.stageModalSearchText().toLowerCase().trim();
     const stageItems = this.candidates().filter(
-      (item) => this.normalizeStage(item.stage) === targetStage,
+      (item) => (item.stage || CandidateStage.Applied) === targetStage,
     );
 
     if (!query) return stageItems;
@@ -378,17 +383,6 @@ export class Candidate {
     }
 
     return filter;
-  }
-
-  normalizeStage(stage?: string | null): CandidateStage {
-    if (!stage) return CandidateStage.Applied;
-
-    const normalized = stage.trim().toLowerCase();
-    for (const val of this.stageOrder) {
-      if (val.toLowerCase() === normalized) return val;
-    }
-
-    return CandidateStage.Applied;
   }
 
   getDepartmentName(item: CandidateModel): string {
@@ -581,7 +575,7 @@ export class Candidate {
     const item = this.candidates().find((c) => c.id === candidateId);
     if (!item) return;
 
-    const currentStage = this.normalizeStage(item.stage);
+    const currentStage = item.stage || CandidateStage.Applied;
     if (currentStage === targetStage) return;
 
     if (!this.authService.hasPermission(this.permissions.update)) return;

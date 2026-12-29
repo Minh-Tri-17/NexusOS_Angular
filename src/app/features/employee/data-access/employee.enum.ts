@@ -10,12 +10,6 @@ export enum EmploymentStatus {
   Resigned = 'Resigned',
 }
 
-export enum Gender {
-  Male = 'Male',
-  Female = 'Female',
-  Other = 'Other',
-}
-
 export enum EducationLevel {
   HighSchool = 'HighSchool',
   Associate = 'Associate',
@@ -49,28 +43,6 @@ export const EMPLOYMENT_STATUS_CONFIG: Record<string, EnumOptionConfig> = {
     label: 'employee.resigned',
     icon: 'fa-circle-xmark',
     cssClass: 'badge-red',
-  },
-  default: {
-    label: '',
-    cssClass: 'badge-secondary',
-  },
-};
-
-export const GENDER_CONFIG: Record<string, EnumOptionConfig> = {
-  [Gender.Male]: {
-    label: 'common.male',
-    icon: 'fa-mars',
-    cssClass: 'badge-blue',
-  },
-  [Gender.Female]: {
-    label: 'common.female',
-    icon: 'fa-venus',
-    cssClass: 'badge-purple',
-  },
-  [Gender.Other]: {
-    label: 'common.other',
-    icon: 'fa-genderless',
-    cssClass: 'badge-amber',
   },
   default: {
     label: '',
@@ -118,13 +90,6 @@ export const EMPLOYMENT_STATUS_OPTIONS: EnumOption<EmploymentStatus>[] = Object.
   cssClass:
     EMPLOYMENT_STATUS_CONFIG[value]?.cssClass ?? EMPLOYMENT_STATUS_CONFIG['default'].cssClass,
   icon: EMPLOYMENT_STATUS_CONFIG[value]?.icon,
-}));
-
-export const GENDER_OPTIONS: EnumOption<Gender>[] = Object.values(Gender).map((value) => ({
-  value,
-  label: GENDER_CONFIG[value]?.label ?? `common.${value.toLowerCase()}`,
-  cssClass: GENDER_CONFIG[value]?.cssClass ?? GENDER_CONFIG['default'].cssClass,
-  icon: GENDER_CONFIG[value]?.icon,
 }));
 
 export const EDUCATION_LEVEL_OPTIONS: EnumOption<EducationLevel>[] = Object.values(

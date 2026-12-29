@@ -640,19 +640,15 @@
                     <span
                       class="badge-soft"
                       [class]="
-                        stageConfig[normalizeStage(candidate.stage)]?.cssClass ??
-                        stageConfig['default'].cssClass
+                        stageConfig[candidate.stage]?.cssClass ?? stageConfig['default'].cssClass
                       "
                     >
-                      @if (stageConfig[normalizeStage(candidate.stage)]?.icon) {
-                        <i
-                          class="fa-solid"
-                          [class]="stageConfig[normalizeStage(candidate.stage)]!.icon"
-                        ></i>
+                      @if (stageConfig[candidate.stage]?.icon) {
+                        <i class="fa-solid" [class]="stageConfig[candidate.stage]!.icon"></i>
                       }
                       {{
-                        stageConfig[normalizeStage(candidate.stage)]?.label
-                          ? (stageConfig[normalizeStage(candidate.stage)]!.label | translate)
+                        stageConfig[candidate.stage]?.label
+                          ? (stageConfig[candidate.stage]!.label | translate)
                           : candidate.stage
                       }}
                     </span>
@@ -829,17 +825,14 @@
               @if (item.stage) {
                 <span
                   class="badge-soft"
-                  [class]="
-                    stageConfig[normalizeStage(item.stage)]?.cssClass ??
-                    stageConfig['default'].cssClass
-                  "
+                  [class]="stageConfig[item.stage]?.cssClass ?? stageConfig['default'].cssClass"
                 >
-                  @if (stageConfig[normalizeStage(item.stage)]?.icon) {
-                    <i class="fa-solid" [class]="stageConfig[normalizeStage(item.stage)]!.icon"></i>
+                  @if (stageConfig[item.stage]?.icon) {
+                    <i class="fa-solid" [class]="stageConfig[item.stage]!.icon"></i>
                   }
                   {{
-                    stageConfig[normalizeStage(item.stage)]?.label
-                      ? (stageConfig[normalizeStage(item.stage)]!.label | translate)
+                    stageConfig[item.stage]?.label
+                      ? (stageConfig[item.stage]!.label | translate)
                       : item.stage
                   }}
                 </span>

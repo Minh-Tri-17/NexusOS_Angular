@@ -17,7 +17,7 @@ import { NgbDropdownModule, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { auditTime, fromEvent } from 'rxjs';
 import { BASE_CONSTANTS } from '../../../core/constants/base.constant';
-import { FilterOperator, FilterType } from '../../../core/constants/filter.enum';
+import { FilterOperator, FilterType } from '../../../core/constants/app.enum';
 import { PagingRequest } from '../../../core/models/paging.model';
 import { AuthService } from '../../../core/services/auth.service';
 import { BaseService } from '../../../core/services/base.service';

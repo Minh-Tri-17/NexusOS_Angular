@@ -153,7 +153,7 @@
                 >
                   <option value="">All</option>
                   @for (opt of sentStatusOptions; track opt.value) {
-                    <option [value]="opt.value">{{ opt.label }}</option>
+                    <option [value]="opt.value">{{ opt.label | translate }}</option>
                   }
                 </select>
               </div>

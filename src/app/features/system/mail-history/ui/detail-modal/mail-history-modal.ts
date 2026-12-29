@@ -2,21 +2,23 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, linkedSignal, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
+import { TranslatePipe } from '@ngx-translate/core';
 import { BASE_CONSTANTS } from '../../../../../core/constants/base.constant';
-import { FilterOperator, FilterType } from '../../../../../core/constants/filter.enum';
+import {
+  FilterOperator,
+  FilterType,
+  SENT_STATUS_CONFIG,
+  SENT_STATUS_OPTIONS,
+} from '../../../../../core/constants/app.enum';
 import { PagingRequest } from '../../../../../core/models/paging.model';
 import { BaseService } from '../../../../../core/services/base.service';
 import { Modal } from '../../../../../shared/components/modal/modal';
-import {
-  MAIL_SENT_STATUS_CONFIG,
-  MAIL_SENT_STATUS_OPTIONS,
-} from '../../data-access/mail-history.enum';
 import { MailHistoryFacade } from '../../data-access/mail-history.facade';
 import { MailHistoryFields, MailHistoryModel } from '../../data-access/mail-history.model';
 
 @Component({
   selector: 'app-mail-history-modal',
-  imports: [Modal, FormsModule, DatePipe, NgbCollapseModule],
+  imports: [Modal, FormsModule, DatePipe, NgbCollapseModule, TranslatePipe],
   templateUrl: './mail-history-modal.html',
   styleUrl: './mail-history-modal.scss',
 })
@@ -26,8 +28,8 @@ export class MailHistoryModal {
 
   //#region //@ PROPS
 
-  readonly sentStatusOptions = MAIL_SENT_STATUS_OPTIONS;
-  readonly sentStatusConfig = MAIL_SENT_STATUS_CONFIG;
+  readonly sentStatusOptions = SENT_STATUS_OPTIONS;
+  readonly sentStatusConfig = SENT_STATUS_CONFIG;
 
   //#endregion
 

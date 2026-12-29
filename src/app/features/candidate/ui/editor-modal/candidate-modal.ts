@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NIL as NIL_GUID } from 'uuid';
+import { Gender, GENDER_OPTIONS } from '../../../../core/constants/app.enum';
 import { FILE_SUB_FOLDERS, FILE_UPLOAD_RULES } from '../../../../core/models/file.model';
 import { PagingRequest } from '../../../../core/models/paging.model';
 import { BaseService } from '../../../../core/services/base.service';
@@ -17,7 +18,6 @@ import { DepartmentFacade } from '../../../categories/department/data-access/dep
 import { DepartmentModel } from '../../../categories/department/data-access/department.model';
 import { JobTitleFacade } from '../../../categories/job-title/data-access/job-title.facade';
 import { JobTitleModel } from '../../../categories/job-title/data-access/job-title.model';
-import { Gender, GENDER_OPTIONS } from '../../../employee/data-access/employee.enum';
 import { CANDIDATE_STAGE_OPTIONS, CandidateStage } from '../../data-access/candidate.enum';
 import { CandidateFacade } from '../../data-access/candidate.facade';
 import { CandidateModel } from '../../data-access/candidate.model';

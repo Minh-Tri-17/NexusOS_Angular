@@ -4,7 +4,14 @@ import { FormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { BASE_CONSTANTS } from '../../../core/constants/base.constant';
-import { FilterOperator, FilterType } from '../../../core/constants/filter.enum';
+import {
+  APPROVAL_STATUS_CONFIG,
+  APPROVAL_STATUS_OPTIONS,
+  ApprovalStatus,
+  FilterOperator,
+  FilterType,
+  Gender,
+} from '../../../core/constants/app.enum';
 import { PERMISSIONS } from '../../../core/constants/permission.constant';
 import { PagingRequest } from '../../../core/models/paging.model';
 import { AuthService } from '../../../core/services/auth.service';
@@ -22,17 +29,15 @@ import { Summary } from '../../../shared/components/summary/summary';
 import { Table } from '../../../shared/components/table/table';
 import { Toolbar } from '../../../shared/components/toolbar/toolbar';
 import { EmptyFallbackPipe } from '../../../shared/pipes/empty-fallback.pipe';
-import { LEAVE_TYPE_PILL_CLASS } from '../../categories/leave-type/data-access/leave-type.enum';
+import {
+  LEAVE_TYPE_OPTIONS,
+  LEAVE_TYPE_PILL_CLASS,
+} from '../../categories/leave-type/data-access/leave-type.enum';
 import { LeaveTypeFacade } from '../../categories/leave-type/data-access/leave-type.facade';
 import { LeaveTypeModel } from '../../categories/leave-type/data-access/leave-type.model';
-import { Gender } from '../../employee/data-access/employee.enum';
 import { EmployeeFacade } from '../../employee/data-access/employee.facade';
 import { EmployeeModel } from '../../employee/data-access/employee.model';
-import {
-  LEAVE_APPROVAL_STATUS_CONFIG,
-  LEAVE_APPROVAL_STATUS_OPTIONS,
-  LEAVE_CAP_STATUS_CONFIG,
-} from '../data-access/leave-request.enum';
+import { LEAVE_CAP_STATUS_CONFIG } from '../data-access/leave-request.enum';
 import { LeaveRequestFacade } from '../data-access/leave-request.facade';
 import { LeaveRequestFields, LeaveRequestModel } from '../data-access/leave-request.model';
 import { LeaveRequestModal } from './editor-modal/leave-request-modal';
@@ -115,8 +120,11 @@ export class LeaveRequest {
 
   //#region //@ PROPS
 
-  readonly approvalStatuses = LEAVE_APPROVAL_STATUS_OPTIONS;
-  readonly approvalStatusConfig = LEAVE_APPROVAL_STATUS_CONFIG;
+  readonly approvalStatuses = APPROVAL_STATUS_OPTIONS;
+  readonly approvalStatusConfig = APPROVAL_STATUS_CONFIG;
+  readonly approvalStatus = ApprovalStatus;
+  readonly leaveTypeOptions = LEAVE_TYPE_OPTIONS;
+  readonly leaveTypePillClass = LEAVE_TYPE_PILL_CLASS;
   readonly capStatusConfig = LEAVE_CAP_STATUS_CONFIG;
 
   readonly leaveRequestColumns = Object.keys(LeaveRequestFields).filter(
@@ -639,6 +647,16 @@ export class LeaveRequest {
     } catch {}
   }
 
+  private getMonthlyUsageMap(): Map<string, number> {
+    const map = new Map<string, number>();
+    for (const item of this.leaveRequests()) {
+      if (item.employeeId && item.monthlyTotalDays != null && !map.has(item.employeeId)) {
+        map.set(item.employeeId, item.monthlyTotalDays);
+      }
+    }
+    return map;
+  }
+
   handleOpenCreate(prefill?: Partial<LeaveRequestModel>) {
     const modalRef = this.modal.open(LeaveRequestModal, {
       size: 'lg',
@@ -648,7 +666,7 @@ export class LeaveRequest {
     });
     //* subscribe() đăng ký nhận giá trị từ Observable, thực hiện hành động khi có giá trị mới
     modalRef.componentInstance.saveSuccess.subscribe(() => this.loadListData());
-    modalRef.componentInstance.initCreateForm(prefill);
+    modalRef.componentInstance.initCreateForm(prefill, this.getMonthlyUsageMap());
   }
 
   handleQuickCreateFromCell(row: ScheduleRow, cell: ScheduleCell) {
@@ -673,7 +691,7 @@ export class LeaveRequest {
     });
     //* subscribe() đăng ký nhận giá trị từ Observable, thực hiện hành động khi có giá trị mới
     modalRef.componentInstance.saveSuccess.subscribe(() => this.loadListData());
-    modalRef.componentInstance.initUpdateForm(item);
+    modalRef.componentInstance.initUpdateForm(item, this.getMonthlyUsageMap());
   }
 
   getSelectedItem(): LeaveRequestModel | null {

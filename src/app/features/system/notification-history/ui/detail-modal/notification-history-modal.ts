@@ -2,15 +2,17 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, linkedSignal, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
+import { TranslatePipe } from '@ngx-translate/core';
 import { BASE_CONSTANTS } from '../../../../../core/constants/base.constant';
-import { FilterOperator, FilterType } from '../../../../../core/constants/filter.enum';
+import {
+  FilterOperator,
+  FilterType,
+  SENT_STATUS_CONFIG,
+  SENT_STATUS_OPTIONS,
+} from '../../../../../core/constants/app.enum';
 import { PagingRequest } from '../../../../../core/models/paging.model';
 import { BaseService } from '../../../../../core/services/base.service';
 import { Modal } from '../../../../../shared/components/modal/modal';
-import {
-  NOTIFICATION_SENT_STATUS_CONFIG,
-  NOTIFICATION_SENT_STATUS_OPTIONS,
-} from '../../data-access/notification-history.enum';
 import { NotificationHistoryFacade } from '../../data-access/notification-history.facade';
 import {
   NotificationHistoryFields,
@@ -19,7 +21,7 @@ import {
 
 @Component({
   selector: 'app-notification-history-modal',
-  imports: [Modal, FormsModule, DatePipe, NgbCollapseModule],
+  imports: [Modal, FormsModule, DatePipe, NgbCollapseModule, TranslatePipe],
   templateUrl: './notification-history-modal.html',
   styleUrl: './notification-history-modal.scss',
 })
@@ -29,8 +31,8 @@ export class NotificationHistoryModal {
 
   //#region //@ PROPS
 
-  readonly sentStatusOptions = NOTIFICATION_SENT_STATUS_OPTIONS;
-  readonly sentStatusConfig = NOTIFICATION_SENT_STATUS_CONFIG;
+  readonly sentStatusOptions = SENT_STATUS_OPTIONS;
+  readonly sentStatusConfig = SENT_STATUS_CONFIG;
 
   //#endregion
 

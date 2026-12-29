@@ -174,7 +174,13 @@
     "yes": "Yes",
     "no": "No",
     "enabled": "Enabled",
-    "disabled": "Disabled"
+    "disabled": "Disabled",
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "cancelled": "Cancelled",
+    "sent": "Sent",
+    "failed": "Failed"
   },
   "sidebar": {
     "dashboard": "Dashboard",
@@ -468,7 +474,11 @@
     "capNormal": "Safe",
     "capWarning": "Near",
     "capExceeded": "Over",
-    "addLeaveForDate": "Add leave for {{employee}} on {{date}}"
+    "addLeaveForDate": "Add leave for {{employee}} on {{date}}",
+    "scheduleHint": "Click a filled cell for details, or an empty cell to add leave.",
+    "currentMonthlyUsage": "Current usage: {{used}} / {{cap}}d this month",
+    "capWarningAlert": "Approaching {{cap}}d monthly limit: projected {{projected}}/{{cap}}d ({{used}}d used + {{added}}d new).",
+    "capExceededAlert": "Monthly leave cap exceeded (>{{cap}}d/month): projected {{projected}}d ({{used}}d used + {{added}}d new). Submitting requires HR approval."
   },
   "candidate": {
     "title": "Recruitment Management",

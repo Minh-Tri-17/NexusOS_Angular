@@ -107,6 +107,15 @@
                   }
                 </select>
               </div>
+              @if (currentEmployeeUsedDays() !== null) {
+                <div class="form-text-hint">
+                  <i class="fa-solid fa-circle-info"></i>
+                  {{
+                    'leaveRequest.currentMonthlyUsage'
+                      | translate: { used: currentEmployeeUsedDays(), cap: monthlyCapDays }
+                  }}
+                </div>
+              }
             </div>
 
             <div class="col-md-6">
@@ -155,9 +164,17 @@
               <i class="fa-solid fa-calendar-days text-primary"></i>
               <span class="fw-bold">{{ 'leaveRequest.leaveSchedule' | translate }}</span>
             </div>
-            <span class="badge-soft badge-indigo">
-              <i class="fa-solid fa-list-check"></i> 3 {{ 'common.fields' | translate }}
-            </span>
+            <div class="d-flex align-items-center gap-2">
+              @if (currentTotalDays() !== null && currentTotalDays() !== '') {
+                <span class="badge-soft badge-teal">
+                  <i class="fa-regular fa-clock"></i>
+                  {{ currentTotalDays() }} {{ 'leaveRequest.days' | translate }}
+                </span>
+              }
+              <span class="badge-soft badge-indigo">
+                <i class="fa-solid fa-list-check"></i> 3 {{ 'common.fields' | translate }}
+              </span>
+            </div>
           </div>
 
           <div class="row g-3">
@@ -219,6 +236,44 @@
                 {{ 'leaveRequest.totalDaysHint' | translate }}
               </div>
             </div>
+
+            @if (capAlertLevel() === 'exceeded') {
+              <div class="col-12">
+                <div class="leave-compliance-alert is-exceeded" role="alert">
+                  <i class="fa-solid fa-triangle-exclamation mt-1"></i>
+                  <div>
+                    {{
+                      'leaveRequest.capExceededAlert'
+                        | translate
+                          : {
+                              cap: monthlyCapDays,
+                              projected: projectedMonthlyDays(),
+                              used: currentEmployeeUsedDays(),
+                              added: currentTotalDays(),
+                            }
+                    }}
+                  </div>
+                </div>
+              </div>
+            } @else if (capAlertLevel() === 'warning') {
+              <div class="col-12">
+                <div class="leave-compliance-alert is-warning" role="alert">
+                  <i class="fa-solid fa-circle-exclamation mt-1"></i>
+                  <div>
+                    {{
+                      'leaveRequest.capWarningAlert'
+                        | translate
+                          : {
+                              cap: monthlyCapDays,
+                              projected: projectedMonthlyDays(),
+                              used: currentEmployeeUsedDays(),
+                              added: currentTotalDays(),
+                            }
+                    }}
+                  </div>
+                </div>
+              </div>
+            }
           </div>
         </div>
 

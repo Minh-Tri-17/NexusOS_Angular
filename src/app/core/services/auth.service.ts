@@ -1,5 +1,6 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { AuthApiService } from '../../features/auth/data-access/auth-api.service';
+import { Gender } from '../constants/app.enum';
 import { JwtUserPayload } from '../models/jwt-payload.model';
 
 @Injectable({
@@ -19,7 +20,7 @@ export class AuthService {
     const user = this.currentUser();
     if (user?.avatar) return user.avatar;
 
-    return user?.gender?.trim().toLowerCase() === 'male'
+    return user?.gender === Gender.Male
       ? '/images/avatar-male.jpg'
       : '/images/avatar-female.jpg';
   });

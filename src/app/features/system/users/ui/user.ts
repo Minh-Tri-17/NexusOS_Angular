@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { BASE_CONSTANTS } from '../../../../core/constants/base.constant';
-import { FilterOperator, FilterType } from '../../../../core/constants/filter.enum';
+import { FilterOperator, FilterType } from '../../../../core/constants/app.enum';
 import { PagingRequest } from '../../../../core/models/paging.model';
 import { DialogService } from '../../../../shared/components/dialog/dialog.service';
 import { Export } from '../../../../shared/components/export/export';

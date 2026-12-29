@@ -1,4 +1,5 @@
-import { EducationLevel, EmploymentStatus, Gender } from './employee.enum';
+import { Gender } from '../../../core/constants/app.enum';
+import { EducationLevel, EmploymentStatus } from './employee.enum';
 
 export interface EmployeeModel {
   id: string;
