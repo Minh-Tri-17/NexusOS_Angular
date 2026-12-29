@@ -351,7 +351,7 @@ export class LeaveRequest {
             request: seg.req,
             leaveTypeName,
             shortCode:
-              span <= 2 ? this.getLeaveShortCode(leaveTypeCode, leaveTypeName) : undefined,
+              span === 1 ? this.getLeaveShortCode(leaveTypeCode, leaveTypeName) : undefined,
             expandLeft: seg.endDay >= daysInMonth - 3,
             pillClass:
               (leaveTypeEnum ? LEAVE_TYPE_PILL_CLASS[leaveTypeEnum] : undefined) ??

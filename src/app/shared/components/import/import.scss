@@ -4,30 +4,38 @@ app-import {
 }
 
 .import-dropzone {
-  border: 2px dashed rgba(99, 102, 241, 0.35);
-  background: rgba(99, 102, 241, 0.03);
+  border: 2px dashed color-mix(in srgb, var(--accent) 38%, transparent);
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
   border-radius: 16px;
   padding: 2rem 1.5rem;
   text-align: center;
   cursor: pointer;
   transition: all 0.25s ease-in-out;
   position: relative;
-}
 
-.import-dropzone:hover,
-.import-dropzone.dragover {
-  border-color: #6366f1;
-  background: rgba(99, 102, 241, 0.08);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px -6px rgba(99, 102, 241, 0.15);
+  &:hover,
+  &.dragover {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 9%, transparent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px -6px color-mix(in srgb, var(--accent) 16%, transparent);
+
+    .dropzone-icon {
+      transform: scale(1.1) rotate(-5deg);
+    }
+  }
 }
 
 .dropzone-icon {
   width: 56px;
   height: 56px;
   border-radius: 16px;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(139, 92, 246, 0.12) 100%);
-  color: #6366f1;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 16%, transparent) 0%,
+    color-mix(in srgb, var(--accent-mid) 14%, transparent) 100%
+  );
+  color: var(--accent);
   font-size: 1.5rem;
   display: inline-flex;
   align-items: center;
@@ -36,13 +44,9 @@ app-import {
   transition: transform 0.3s ease;
 }
 
-.import-dropzone:hover .dropzone-icon {
-  transform: scale(1.1) rotate(-5deg);
-}
-
 .file-preview-card {
-  background: rgba(99, 102, 241, 0.05);
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
   border-radius: 14px;
   padding: 0.85rem 1.15rem;
   display: flex;
@@ -52,42 +56,47 @@ app-import {
   animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-[data-theme='dark'] .import-dropzone:hover,
-[data-theme='dark'] .import-dropzone.dragover {
-  border-color: #818cf8;
-  background: rgba(129, 140, 248, 0.1);
-  box-shadow: 0 8px 24px -6px rgba(129, 140, 248, 0.2);
-}
-
 .bg-indigo {
-  background-color: #6366f1 !important;
+  background-color: #625c8a !important;
 }
 
 .bg-soft-indigo {
-  background-color: rgba(99, 102, 241, 0.12) !important;
+  background-color: rgba(98, 92, 138, 0.12) !important;
+}
+
+.text-indigo {
+  color: var(--accent) !important;
 }
 
 .custom-import-progress {
   height: 8px;
   border-radius: 999px;
-  background: rgba(99, 102, 241, 0.12) !important;
+  background: color-mix(in srgb, var(--accent) 14%, transparent) !important;
   overflow: hidden;
+
+  .progress-bar.bg-indigo {
+    background-color: var(--accent) !important;
+  }
 }
 
 .custom-radio-card {
-  transition: all 0.2s ease-in-out;
+  transition:
+    transform 0.2s ease-in-out,
+    border-color 0.2s ease-in-out,
+    background-color 0.2s ease-in-out,
+    box-shadow 0.2s ease-in-out;
   cursor: pointer;
 
   &:hover {
-    border-color: rgba(99, 102, 241, 0.4) !important;
-    background: rgba(99, 102, 241, 0.04) !important;
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent) !important;
+    background: color-mix(in srgb, var(--accent) 5%, transparent) !important;
     transform: translateY(-1px);
   }
 
   &:has(.form-check-input:checked) {
-    border-color: #6366f1 !important;
-    background: rgba(99, 102, 241, 0.08) !important;
-    box-shadow: 0 4px 14px -3px rgba(99, 102, 241, 0.15);
+    border-color: var(--accent) !important;
+    background: color-mix(in srgb, var(--accent) 9%, transparent) !important;
+    box-shadow: 0 4px 14px -3px color-mix(in srgb, var(--accent) 16%, transparent);
   }
 }
 
@@ -96,176 +105,78 @@ app-import {
   opacity: 0.55 !important;
   cursor: not-allowed !important;
   pointer-events: none !important;
-  background: rgba(243, 244, 246, 0.6) !important;
-  border-color: var(--bs-border-color, #e5e7eb) !important;
+  background: rgba(241, 237, 236, 0.6) !important;
+  border-color: var(--bs-border-color, #e2d7d5) !important;
   box-shadow: none !important;
   transform: none !important;
 
   &:hover {
-    border-color: var(--bs-border-color, #e5e7eb) !important;
-    background: rgba(243, 244, 246, 0.6) !important;
+    border-color: var(--bs-border-color, #e2d7d5) !important;
+    background: rgba(241, 237, 236, 0.6) !important;
     transform: none !important;
   }
 }
 
 [data-theme='dark'] {
   .import-dropzone {
-    border-color: rgba(129, 140, 248, 0.25);
-    background: rgba(129, 140, 248, 0.04);
+    border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+    background: color-mix(in srgb, var(--accent) 5%, transparent);
+
+    &:hover,
+    &.dragover {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      box-shadow: 0 8px 24px -6px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
   }
 
   .dropzone-icon {
-    background: linear-gradient(135deg, rgba(129, 140, 248, 0.2) 0%, rgba(167, 139, 250, 0.2) 100%);
-    color: #818cf8;
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--accent) 22%, transparent) 0%,
+      color-mix(in srgb, var(--accent-mid) 22%, transparent) 100%
+    );
+    color: var(--accent-hover);
   }
 
   .file-preview-card {
-    background: rgba(129, 140, 248, 0.08);
-    border-color: rgba(129, 140, 248, 0.25);
+    background: color-mix(in srgb, var(--accent) 9%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 28%, transparent);
   }
 
   .bg-soft-indigo {
-    background-color: rgba(129, 140, 248, 0.18) !important;
+    background-color: color-mix(in srgb, var(--soft-indigo-text) 18%, transparent) !important;
   }
 
   .custom-import-progress {
-    background: rgba(129, 140, 248, 0.15) !important;
+    background: color-mix(in srgb, var(--accent) 16%, transparent) !important;
   }
 
   .custom-radio-card {
     background: rgba(255, 255, 255, 0.03) !important;
-    border-color: var(--border-color, #27272a) !important;
+    border-color: var(--border-color) !important;
 
     &:hover {
-      border-color: rgba(129, 140, 248, 0.4) !important;
-      background: rgba(129, 140, 248, 0.08) !important;
+      border-color: color-mix(in srgb, var(--accent) 42%, transparent) !important;
+      background: color-mix(in srgb, var(--accent) 9%, transparent) !important;
     }
 
     &:has(.form-check-input:checked) {
-      border-color: #818cf8 !important;
-      background: rgba(129, 140, 248, 0.12) !important;
-      box-shadow: 0 4px 14px -3px rgba(129, 140, 248, 0.2);
-    }
-  }
-}
-
-[data-theme='dark'] .custom-radio-card.disabled,
-[data-theme='dark'] .custom-radio-card:has(.form-check-input:disabled) {
-  background: rgba(255, 255, 255, 0.02) !important;
-  border-color: rgba(255, 255, 255, 0.08) !important;
-
-  &:hover {
-    border-color: rgba(255, 255, 255, 0.08) !important;
-    background: rgba(255, 255, 255, 0.02) !important;
-    transform: none !important;
-  }
-}
-
-[data-palette='mono'] {
-  .import-dropzone {
-    border-color: rgba(77, 32, 29, 0.3);
-    background: rgba(77, 32, 29, 0.03);
-
-    &:hover,
-    &.dragover {
-      border-color: #4d201d;
-      background: rgba(77, 32, 29, 0.07);
-      box-shadow: 0 8px 24px -6px rgba(77, 32, 29, 0.14);
-    }
-  }
-
-  .dropzone-icon {
-    background: linear-gradient(135deg, rgba(77, 32, 29, 0.1) 0%, rgba(143, 87, 56, 0.14) 100%);
-    color: #4d201d;
-  }
-
-  .file-preview-card {
-    background: rgba(77, 32, 29, 0.05);
-    border-color: rgba(77, 32, 29, 0.22);
-  }
-
-  .bg-indigo {
-    background-color: #4d201d !important;
-  }
-
-  .bg-soft-indigo {
-    background-color: rgba(77, 32, 29, 0.1) !important;
-  }
-
-  .text-indigo {
-    color: #4d201d !important;
-  }
-
-  .custom-import-progress {
-    background: rgba(77, 32, 29, 0.12) !important;
-  }
-
-  .custom-radio-card {
-    &:hover {
-      border-color: rgba(77, 32, 29, 0.38) !important;
-      background: rgba(77, 32, 29, 0.04) !important;
+      border-color: var(--accent) !important;
+      background: color-mix(in srgb, var(--accent) 14%, transparent) !important;
+      box-shadow: 0 4px 14px -3px color-mix(in srgb, var(--accent) 22%, transparent);
     }
 
-    &:has(.form-check-input:checked) {
-      border-color: #4d201d !important;
-      background: rgba(77, 32, 29, 0.08) !important;
-      box-shadow: 0 4px 14px -3px rgba(77, 32, 29, 0.14);
-    }
-  }
-}
+    &.disabled,
+    &:has(.form-check-input:disabled) {
+      background: rgba(255, 255, 255, 0.02) !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
 
-[data-theme='dark'][data-palette='mono'] {
-  .import-dropzone {
-    border-color: rgba(212, 176, 138, 0.32);
-    background: rgba(212, 176, 138, 0.04);
-
-    &:hover,
-    &.dragover {
-      border-color: #d4b08a;
-      background: rgba(212, 176, 138, 0.1);
-      box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.36);
-    }
-  }
-
-  .dropzone-icon {
-    background: linear-gradient(135deg, rgba(122, 54, 48, 0.32) 0%, rgba(212, 176, 138, 0.16) 100%);
-    color: #e5c7a7;
-  }
-
-  .file-preview-card {
-    background: rgba(122, 54, 48, 0.18);
-    border-color: rgba(212, 176, 138, 0.28);
-  }
-
-  .bg-indigo {
-    background-color: #d4b08a !important;
-  }
-
-  .bg-soft-indigo {
-    background-color: rgba(212, 176, 138, 0.16) !important;
-  }
-
-  .text-indigo {
-    color: #e5c7a7 !important;
-  }
-
-  .custom-import-progress {
-    background: rgba(212, 176, 138, 0.16) !important;
-  }
-
-  .custom-radio-card {
-    background: rgba(255, 255, 255, 0.025) !important;
-    border-color: var(--border-color, #2f2b27) !important;
-
-    &:hover {
-      border-color: rgba(212, 176, 138, 0.4) !important;
-      background: rgba(212, 176, 138, 0.08) !important;
-    }
-
-    &:has(.form-check-input:checked) {
-      border-color: #d4b08a !important;
-      background: rgba(122, 54, 48, 0.24) !important;
-      box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.34);
+      &:hover {
+        border-color: rgba(255, 255, 255, 0.08) !important;
+        background: rgba(255, 255, 255, 0.02) !important;
+        transform: none !important;
+      }
     }
   }
 }

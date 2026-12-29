@@ -92,11 +92,11 @@ tr:hover td.col-pin,
     }
 
     &.deleted-row {
-      background-color: rgba(239, 68, 68, 0.05) !important;
+      background-color: rgba(176, 62, 66, 0.05) !important;
       transition: background-color 0.2s ease;
 
       &:hover {
-        background-color: rgba(239, 68, 68, 0.1) !important;
+        background-color: rgba(176, 62, 66, 0.1) !important;
       }
     }
   }
@@ -117,22 +117,22 @@ tr:hover td.col-pin,
     cursor: pointer;
     flex-shrink: 0;
     align-self: center;
-    accent-color: var(--primary-600, #2563eb);
+    accent-color: var(--primary-600, #4d201d);
   }
 }
 
 [data-theme='dark'] .app-list-table tbody tr.deleted-row {
-  background-color: rgba(239, 68, 68, 0.12) !important;
+  background-color: rgba(176, 62, 66, 0.12) !important;
 
   &:hover {
-    background-color: rgba(239, 68, 68, 0.18) !important;
+    background-color: rgba(176, 62, 66, 0.18) !important;
   }
 }
 
 .btn-action-eye {
   border: none;
   background: transparent;
-  color: var(--primary-600, #2563eb);
+  color: var(--primary-600, #4d201d);
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -146,8 +146,8 @@ tr:hover td.col-pin,
   line-height: 1;
 
   &:hover {
-    background: var(--bg-hover, #f1f5f9);
-    color: var(--primary-700, #1d4ed8);
+    background: var(--bg-hover, #efe9e8);
+    color: var(--primary-700, #3b1715);
     transform: scale(1.15);
   }
 }

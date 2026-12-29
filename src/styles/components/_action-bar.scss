@@ -1,7 +1,7 @@
 .action-bar-divider {
   width: 1px;
   height: 24px;
-  background-color: var(--border-color, #cbd5e1);
+  background-color: var(--border-color, #d4c7c4);
   opacity: 0.7;
 }
 
@@ -12,7 +12,7 @@
   flex-wrap: wrap;
   padding-top: 0.75rem;
   margin-top: 0;
-  border-top: 1px dashed var(--border-color, #e2e8f0);
+  border-top: 1px dashed var(--border-color, #e2d7d5);
 
   &:not(:has(.filter-chip)) {
     display: none;
@@ -26,11 +26,11 @@
   padding: 0.28rem 0.65rem;
   border-radius: 20px;
   background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-color, #cbd5e1);
-  color: var(--text-main, #334155);
+  border: 1px solid var(--border-color, #d4c7c4);
+  color: var(--text-main, #3f312f);
   font-size: 0.78rem;
   font-weight: 500;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 1px 3px rgba(35, 21, 20, 0.04);
   transition: all 0.2s ease;
 
   &:hover {
@@ -39,7 +39,7 @@
   }
 
   i.chip-icon {
-    color: #2563eb;
+    color: var(--color-primary, #4d201d);
     font-size: 0.75rem;
   }
 
@@ -51,7 +51,7 @@
     transition: color 0.15s ease;
 
     &:hover {
-      color: #ef4444;
+      color: #b03e42;
     }
   }
 }
@@ -59,18 +59,18 @@
 .btn-clear-all-chips {
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--text-muted, #64748b) !important;
+  color: var(--text-muted, #6e5c5a) !important;
   text-decoration: none !important;
   transition: color 0.15s ease;
 
   &:hover {
-    color: #ef4444 !important;
+    color: #b03e42 !important;
   }
 }
 
 .smart-filter-matrix {
-  background: var(--bg-app, #f8fafc);
-  border: 1px solid var(--border-color, #e2e8f0);
+  background: var(--bg-app, #f7f4f3);
+  border: 1px solid var(--border-color, #e2d7d5);
   border-radius: 14px;
   padding: 1rem;
   margin-top: 0;
@@ -82,17 +82,23 @@
 
 [data-theme='dark'] {
   .filter-chip {
-    background: var(--bg-surface, #1e1e24);
-    border-color: var(--border-color, #27272a);
-    color: var(--text-main, #f4f4f5);
+    background: var(--bg-surface, #1e1817);
+    border-color: var(--border-color, #352a28);
+    color: var(--text-main, #f5efee);
 
     i.chip-icon {
-      color: #60a5fa;
+      color: #deaea9;
     }
   }
 
   .smart-filter-matrix {
-    background: rgba(18, 18, 20, 0.6);
-    border-color: var(--border-color, #27272a);
+    background: rgba(20, 16, 15, 0.6);
+    border-color: var(--border-color, #352a28);
+  }
+}
+
+[data-theme='dark'][data-palette='multi'] {
+  .filter-chip i.chip-icon {
+    color: #60a5fa;
   }
 }
