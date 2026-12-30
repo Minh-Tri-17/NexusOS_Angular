@@ -39,3 +39,41 @@
   color: var(--badge-rose-text);
   border: 1px solid var(--badge-rose-border);
 }
+
+.timeline-activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border-light);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.timeline-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.timeline-title {
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin: 0 0 0.15rem 0;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+
+.timeline-actor {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.timeline-time {
+  font-size: 0.725rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
