@@ -404,10 +404,10 @@ export class Candidate {
   }
 
   getMatchScoreClass(score?: number | null): string {
-    if (score == null) return 'match-medium';
-    if (score >= 80) return 'match-high';
-    if (score >= 70) return 'match-medium';
-    return 'match-fair';
+    if (score == null) return MATCH_SCORE_LEVEL_CONFIG[MatchScoreLevel.Medium].cssClass;
+    if (score >= 80) return MATCH_SCORE_LEVEL_CONFIG[MatchScoreLevel.High].cssClass;
+    if (score >= 70) return MATCH_SCORE_LEVEL_CONFIG[MatchScoreLevel.Medium].cssClass;
+    return MATCH_SCORE_LEVEL_CONFIG[MatchScoreLevel.Fair].cssClass;
   }
 
   getSkillsList(skills?: string | null): string[] {

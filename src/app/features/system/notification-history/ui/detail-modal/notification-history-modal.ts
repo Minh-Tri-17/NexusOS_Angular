@@ -9,6 +9,7 @@ import {
   FilterType,
   SENT_STATUS_CONFIG,
   SENT_STATUS_OPTIONS,
+  SentStatus,
 } from '../../../../../core/constants/app.enum';
 import { PagingRequest } from '../../../../../core/models/paging.model';
 import { BaseService } from '../../../../../core/services/base.service';
@@ -33,6 +34,7 @@ export class NotificationHistoryModal {
 
   readonly sentStatusOptions = SENT_STATUS_OPTIONS;
   readonly sentStatusConfig = SENT_STATUS_CONFIG;
+  protected readonly sentStatus = SentStatus;
 
   //#endregion
 

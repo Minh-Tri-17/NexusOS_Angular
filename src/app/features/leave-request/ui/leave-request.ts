@@ -32,6 +32,7 @@ import { EmptyFallbackPipe } from '../../../shared/pipes/empty-fallback.pipe';
 import {
   LEAVE_TYPE_OPTIONS,
   LEAVE_TYPE_PILL_CLASS,
+  LeaveTypeEnum,
 } from '../../categories/leave-type/data-access/leave-type.enum';
 import { LeaveTypeFacade } from '../../categories/leave-type/data-access/leave-type.facade';
 import { LeaveTypeModel } from '../../categories/leave-type/data-access/leave-type.model';
@@ -125,6 +126,7 @@ export class LeaveRequest {
   readonly approvalStatus = ApprovalStatus;
   readonly leaveTypeOptions = LEAVE_TYPE_OPTIONS;
   readonly leaveTypePillClass = LEAVE_TYPE_PILL_CLASS;
+  readonly leaveTypeEnum = LeaveTypeEnum;
   readonly capStatusConfig = LEAVE_CAP_STATUS_CONFIG;
 
   readonly leaveRequestColumns = Object.keys(LeaveRequestFields).filter(

@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, effect, inject, signal } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { BASE_CONSTANTS } from '../../../../core/constants/base.constant';
-import { FilterType, SENT_STATUS_CONFIG } from '../../../../core/constants/app.enum';
+import { FilterType, SENT_STATUS_CONFIG, SentStatus } from '../../../../core/constants/app.enum';
 import { PERMISSIONS } from '../../../../core/constants/permission.constant';
 import { PagingRequest } from '../../../../core/models/paging.model';
 import { AuthService } from '../../../../core/services/auth.service';
@@ -23,6 +23,7 @@ export class NotificationHistory {
   private readonly baseService = inject(BaseService);
   protected readonly authService = inject(AuthService);
   protected readonly permissions = PERMISSIONS.notificationHistory;
+  protected readonly sentStatus = SentStatus;
 
   //#region //@ STATE
 

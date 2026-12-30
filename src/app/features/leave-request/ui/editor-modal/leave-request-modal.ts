@@ -18,6 +18,7 @@ import { LeaveTypeFacade } from '../../../categories/leave-type/data-access/leav
 import { LeaveTypeModel } from '../../../categories/leave-type/data-access/leave-type.model';
 import { EmployeeFacade } from '../../../employee/data-access/employee.facade';
 import { EmployeeModel } from '../../../employee/data-access/employee.model';
+import { LeaveCapStatus } from '../../data-access/leave-request.enum';
 import { LeaveRequestFacade } from '../../data-access/leave-request.facade';
 import { LeaveRequestModel } from '../../data-access/leave-request.model';
 
@@ -50,6 +51,7 @@ export class LeaveRequestModal {
   readonly documentAccept = FILE_UPLOAD_RULES.document.accept;
 
   readonly approvalStatuses = APPROVAL_STATUS_OPTIONS;
+  protected readonly LeaveCapStatus = LeaveCapStatus;
 
   //#endregion
 
@@ -131,13 +133,13 @@ export class LeaveRequestModal {
     return Math.round((used + reqDays) * 100) / 100;
   });
 
-  readonly capAlertLevel = computed<'none' | 'warning' | 'exceeded'>(() => {
+  readonly capAlertLevel = computed<LeaveCapStatus>(() => {
     const projected = this.projectedMonthlyDays();
     const reqDays = Number(this.currentTotalDays()) || 0;
-    if (projected == null || reqDays <= 0) return 'none';
-    if (projected > this.monthlyCapDays) return 'exceeded';
-    if (projected >= this.monthlyCapDays - 1) return 'warning';
-    return 'none';
+    if (projected == null || reqDays <= 0) return LeaveCapStatus.Normal;
+    if (projected > this.monthlyCapDays) return LeaveCapStatus.Exceeded;
+    if (projected >= this.monthlyCapDays - 1) return LeaveCapStatus.Warning;
+    return LeaveCapStatus.Normal;
   });
 
   //* computed() dùng để tính toán giá trị dựa trên state khác

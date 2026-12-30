@@ -30,7 +30,7 @@
               <span class="fw-bold">{{ log.mailSubject || 'Email Log' }}</span>
             </div>
             <span class="badge-soft extra-small" [class]="getStatusBadgeClass(log.sentStatus)">
-              {{ log.sentStatus || 'Sent' }}
+              {{ log.sentStatus || sentStatus.Sent }}
             </span>
           </div>
 
@@ -181,7 +181,7 @@
                     class="badge-soft extra-small flex-shrink-0"
                     [class]="getStatusBadgeClass(log.sentStatus)"
                   >
-                    {{ log.sentStatus || 'Sent' }}
+                    {{ log.sentStatus || sentStatus.Sent }}
                   </span>
                 </div>
                 <div class="d-flex align-items-center justify-content-between text-muted extra-small">

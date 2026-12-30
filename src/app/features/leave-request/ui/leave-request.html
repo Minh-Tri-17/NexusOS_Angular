@@ -417,7 +417,7 @@
               <span class="ms-1">
                 <span
                   class="leave-legend-swatch me-1"
-                  [class]="leaveTypePillClass['Paid']"
+                  [class]="leaveTypePillClass[leaveTypeEnum.Paid]"
                   style="border-style: dashed; border-width: 1.5px"
                 ></span>
                 {{ 'leaveRequest.pending' | translate }}
@@ -425,7 +425,7 @@
               <span class="ms-1">
                 <span
                   class="leave-legend-swatch is-rejected me-1"
-                  [class]="leaveTypePillClass['Paid']"
+                  [class]="leaveTypePillClass[leaveTypeEnum.Paid]"
                 ></span>
                 {{ 'leaveRequest.rejected' | translate }}
               </span>

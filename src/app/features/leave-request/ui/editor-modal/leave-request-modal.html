@@ -237,7 +237,7 @@
               </div>
             </div>
 
-            @if (capAlertLevel() === 'exceeded') {
+            @if (capAlertLevel() === LeaveCapStatus.Exceeded) {
               <div class="col-12">
                 <div class="leave-compliance-alert is-exceeded" role="alert">
                   <i class="fa-solid fa-triangle-exclamation mt-1"></i>
@@ -255,7 +255,7 @@
                   </div>
                 </div>
               </div>
-            } @else if (capAlertLevel() === 'warning') {
+            } @else if (capAlertLevel() === LeaveCapStatus.Warning) {
               <div class="col-12">
                 <div class="leave-compliance-alert is-warning" role="alert">
                   <i class="fa-solid fa-circle-exclamation mt-1"></i>

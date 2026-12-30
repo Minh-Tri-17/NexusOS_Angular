@@ -30,7 +30,7 @@
               <span class="fw-bold">{{ log.notificationSubject || 'Notification Log' }}</span>
             </div>
             <span class="badge-soft extra-small" [class]="getStatusBadgeClass(log.sentStatus)">
-              {{ log.sentStatus || 'Sent' }}
+              {{ log.sentStatus || sentStatus.Sent }}
             </span>
           </div>
 
@@ -224,7 +224,7 @@
                       class="badge-soft extra-small"
                       [class]="getStatusBadgeClass(log.sentStatus)"
                     >
-                      {{ log.sentStatus || 'Sent' }}
+                      {{ log.sentStatus || sentStatus.Sent }}
                     </span>
                   </div>
                 </div>
