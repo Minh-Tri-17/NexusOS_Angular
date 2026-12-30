@@ -1,4 +1,4 @@
-import { Component, computed, input, model } from '@angular/core';
+import { Component, computed, input, model, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -16,6 +16,8 @@ export class Pagination {
   totalRecord = input<number>(0);
   recordRange = input<string>();
   pageCount = input<number>(0);
+  isLoading = input<boolean>(false);
+  reload = output<void>();
 
   //#endregion
 
@@ -68,6 +70,11 @@ export class Pagination {
 
   handlePageIndexChange(index: string | number) {
     this.pageIndex.set(Number(index));
+  }
+
+  handleReload() {
+    if (this.isLoading()) return;
+    this.reload.emit();
   }
 
   //#endregion

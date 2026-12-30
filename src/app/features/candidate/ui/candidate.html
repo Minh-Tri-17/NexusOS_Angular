@@ -775,6 +775,8 @@
       [totalRecord]="totalRecord()"
       [recordRange]="recordRange()"
       [pageCount]="pageCount()"
+      [isLoading]="isLoading()"
+      (reload)="loadListData()"
     ></app-pagination>
   }
 </div>

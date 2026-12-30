@@ -78,6 +78,7 @@
     "items": "件",
     "rowsPerPage": "ページあたりの行数",
     "goToPage": "ページへ移動",
+    "reload": "データを再読み込み",
     "enterpriseEncrypted": "エンタープライズ暗号化",
     "close": "閉じる",
     "importDataWizard": "データインポートウィザード",

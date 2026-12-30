@@ -78,6 +78,7 @@
     "items": "éléments",
     "rowsPerPage": "Lignes par page",
     "goToPage": "Aller à la page",
+    "reload": "Recharger les données",
     "enterpriseEncrypted": "Chiffrement d'entreprise",
     "close": "Fermer",
     "importDataWizard": "Assistant d'importation de données",

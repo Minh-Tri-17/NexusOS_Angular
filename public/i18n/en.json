@@ -79,6 +79,7 @@
     "items": "items",
     "rowsPerPage": "Rows per page",
     "goToPage": "Go to page",
+    "reload": "Reload data",
     "enterpriseEncrypted": "Enterprise Encrypted",
     "close": "Close",
     "importDataWizard": "Data Import Wizard",

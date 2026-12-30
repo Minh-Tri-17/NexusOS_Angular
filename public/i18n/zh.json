@@ -78,6 +78,7 @@
     "items": "条",
     "rowsPerPage": "每页行数",
     "goToPage": "跳转到页面",
+    "reload": "重新加载数据",
     "enterpriseEncrypted": "企业级加密",
     "close": "关闭",
     "importDataWizard": "数据导入向导",
