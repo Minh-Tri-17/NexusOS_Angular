@@ -1,8 +1,8 @@
 <app-modal>
-  <ng-container modal-eyebrow>{{ 'leaveRequest.modalTitle' | translate }}</ng-container>
+  <ng-container modal-eyebrow>{{ 'leave.modalTitle' | translate }}</ng-container>
 
   <ng-container modal-title
-    >{{ title() | translate }} {{ 'common.leaveRequest' | translate }}</ng-container
+    >{{ title() | translate }} {{ 'common.leave' | translate }}</ng-container
   >
 
   <ng-container modal-header-extra>
@@ -13,8 +13,8 @@
 
   <ng-container modal-form>
     <form
-      id="leaveRequestEditorForm"
-      [formGroup]="leaveRequestForm"
+      id="leaveEditorForm"
+      [formGroup]="leaveForm"
       ngNativeValidate
       (ngSubmit)="handleSave()"
     >
@@ -24,7 +24,7 @@
           <div class="form-section-header">
             <div class="d-flex align-items-center gap-2">
               <i class="fa-solid fa-calendar-minus text-primary"></i>
-              <span class="fw-bold">{{ 'leaveRequest.leaveRequestInfo' | translate }}</span>
+              <span class="fw-bold">{{ 'leave.leaveRequestInfo' | translate }}</span>
             </div>
             <span class="badge-soft badge-indigo">
               <i class="fa-solid fa-list-check"></i> 4 {{ 'common.fields' | translate }}
@@ -33,30 +33,30 @@
 
           <div class="row g-3">
             <div class="col-md-6">
-              <label for="inputLeaveRequestCode" class="form-label custom-form-label">
-                {{ 'leaveRequest.leaveRequestCode' | translate }}
+              <label for="inputLeaveCode" class="form-label custom-form-label">
+                {{ 'leave.leaveCode' | translate }}
               </label>
               <div class="input-group custom-input-group">
                 <span class="input-group-text"><i class="fa-solid fa-hashtag"></i></span>
                 <input
                   type="text"
                   class="form-control custom-form-control"
-                  id="inputLeaveRequestCode"
+                  id="inputLeaveCode"
                   placeholder="e.g. LR-001"
                   maxlength="50"
-                  formControlName="leaveRequestCode"
+                  formControlName="leaveCode"
                   appUppercase
                   appAutoTrim
                 />
               </div>
               <div class="form-text-hint">
-                <i class="fa-solid fa-circle-info"></i> {{ 'leaveRequest.codeHint' | translate }}
+                <i class="fa-solid fa-circle-info"></i> {{ 'leave.codeHint' | translate }}
               </div>
             </div>
 
             <div class="col-md-6">
               <label for="inputApprovalStatus" class="form-label custom-form-label">
-                {{ 'leaveRequest.approvalStatus' | translate }}
+                {{ 'leave.approvalStatus' | translate }}
               </label>
               <div class="input-group custom-input-group">
                 <span class="input-group-text"><i class="fa-solid fa-stamp"></i></span>
@@ -74,7 +74,7 @@
 
             <div class="col-md-6">
               <label for="inputEmployee" class="form-label custom-form-label">
-                {{ 'leaveRequest.employeeName' | translate }}
+                {{ 'leave.employeeName' | translate }}
                 <span class="text-danger fw-bold">*</span>
               </label>
               <div class="input-group custom-input-group">
@@ -111,7 +111,7 @@
                 <div class="form-text-hint">
                   <i class="fa-solid fa-circle-info"></i>
                   {{
-                    'leaveRequest.currentMonthlyUsage'
+                    'leave.currentMonthlyUsage'
                       | translate: { used: currentEmployeeUsedDays(), cap: monthlyCapDays }
                   }}
                 </div>
@@ -120,7 +120,7 @@
 
             <div class="col-md-6">
               <label for="inputLeaveType" class="form-label custom-form-label">
-                {{ 'leaveRequest.leaveTypeName' | translate }}
+                {{ 'leave.leaveTypeName' | translate }}
                 <span class="text-danger fw-bold">*</span>
               </label>
               <div class="input-group custom-input-group">
@@ -162,13 +162,13 @@
           <div class="form-section-header">
             <div class="d-flex align-items-center gap-2">
               <i class="fa-solid fa-calendar-days text-primary"></i>
-              <span class="fw-bold">{{ 'leaveRequest.leaveSchedule' | translate }}</span>
+              <span class="fw-bold">{{ 'leave.leaveSchedule' | translate }}</span>
             </div>
             <div class="d-flex align-items-center gap-2">
               @if (currentTotalDays() !== null && currentTotalDays() !== '') {
                 <span class="badge-soft badge-teal">
                   <i class="fa-regular fa-clock"></i>
-                  {{ currentTotalDays() }} {{ 'leaveRequest.days' | translate }}
+                  {{ currentTotalDays() }} {{ 'leave.days' | translate }}
                 </span>
               }
               <span class="badge-soft badge-indigo">
@@ -180,7 +180,7 @@
           <div class="row g-3">
             <div class="col-md-4">
               <label for="inputStartDate" class="form-label custom-form-label">
-                {{ 'leaveRequest.startDate' | translate }}
+                {{ 'leave.startDate' | translate }}
                 <span class="text-danger fw-bold">*</span>
               </label>
               <div class="input-group custom-input-group">
@@ -198,7 +198,7 @@
 
             <div class="col-md-4">
               <label for="inputEndDate" class="form-label custom-form-label">
-                {{ 'leaveRequest.endDate' | translate }}
+                {{ 'leave.endDate' | translate }}
                 <span class="text-danger fw-bold">*</span>
               </label>
               <div class="input-group custom-input-group">
@@ -216,7 +216,7 @@
 
             <div class="col-md-4">
               <label for="inputTotalDays" class="form-label custom-form-label">
-                {{ 'leaveRequest.totalDays' | translate }}
+                {{ 'leave.totalDays' | translate }}
               </label>
               <div class="input-group custom-input-group">
                 <span class="input-group-text"><i class="fa-solid fa-clock"></i></span>
@@ -233,7 +233,7 @@
               </div>
               <div class="form-text-hint">
                 <i class="fa-solid fa-circle-info"></i>
-                {{ 'leaveRequest.totalDaysHint' | translate }}
+                {{ 'leave.totalDaysHint' | translate }}
               </div>
             </div>
 
@@ -243,7 +243,7 @@
                   <i class="fa-solid fa-triangle-exclamation mt-1"></i>
                   <div>
                     {{
-                      'leaveRequest.capExceededAlert'
+                      'leave.capExceededAlert'
                         | translate
                           : {
                               cap: monthlyCapDays,
@@ -261,7 +261,7 @@
                   <i class="fa-solid fa-circle-exclamation mt-1"></i>
                   <div>
                     {{
-                      'leaveRequest.capWarningAlert'
+                      'leave.capWarningAlert'
                         | translate
                           : {
                               cap: monthlyCapDays,
@@ -282,7 +282,7 @@
           <div class="form-section-header">
             <div class="d-flex align-items-center gap-2">
               <i class="fa-solid fa-file-lines text-primary"></i>
-              <span class="fw-bold">{{ 'leaveRequest.reasonAndNotes' | translate }}</span>
+              <span class="fw-bold">{{ 'leave.reasonAndNotes' | translate }}</span>
             </div>
             <span class="badge-soft badge-indigo">
               <i class="fa-solid fa-list-check"></i> 3 {{ 'common.fields' | translate }}
@@ -292,7 +292,7 @@
           <div class="row g-3">
             <div class="col-12">
               <label for="inputReason" class="form-label custom-form-label">
-                {{ 'leaveRequest.reason' | translate }}
+                {{ 'leave.reason' | translate }}
               </label>
               <div class="input-group custom-input-group">
                 <span class="input-group-text"><i class="fa-solid fa-comment-dots"></i></span>
@@ -301,7 +301,7 @@
                   id="inputReason"
                   rows="2"
                   maxlength="500"
-                  placeholder="{{ 'leaveRequest.placeholderReason' | translate }}"
+                  placeholder="{{ 'leave.placeholderReason' | translate }}"
                   formControlName="reason"
                   appAutoTrim
                 ></textarea>
@@ -310,7 +310,7 @@
 
             <div class="col-12">
               <label for="inputFileAttach" class="form-label custom-form-label">
-                {{ 'leaveRequest.fileAttach' | translate }}
+                {{ 'leave.fileAttach' | translate }}
               </label>
               <div class="input-group custom-input-group">
                 <span class="input-group-text"><i class="fa-solid fa-paperclip"></i></span>
@@ -322,7 +322,7 @@
                   [accept]="documentAccept"
                   (change)="handleFileSelect($event)"
                 />
-                @if (selectedFile() || leaveRequestForm.controls.fileAttach.value) {
+                @if (selectedFile() || leaveForm.controls.fileAttach.value) {
                   <button
                     type="button"
                     class="btn-file-clear"
@@ -333,23 +333,23 @@
                   </button>
                 }
               </div>
-              @if (!selectedFile() && leaveRequestForm.controls.fileAttach.value) {
+              @if (!selectedFile() && leaveForm.controls.fileAttach.value) {
                 <div class="form-text-hint">
                   <i class="fa-solid fa-file-lines"></i>
-                  {{ leaveRequestForm.controls.fileAttach.value | fileName }}
+                  {{ leaveForm.controls.fileAttach.value | fileName }}
                 </div>
               }
             </div>
 
             <div class="col-12">
-              <label for="inputLeaveRequestNote" class="form-label custom-form-label">
+              <label for="inputLeaveNote" class="form-label custom-form-label">
                 {{ 'common.note' | translate }}
               </label>
               <div class="input-group custom-input-group">
                 <span class="input-group-text"><i class="fa-solid fa-align-left"></i></span>
                 <textarea
                   class="form-control custom-form-control"
-                  id="inputLeaveRequestNote"
+                  id="inputLeaveNote"
                   rows="3"
                   maxlength="500"
                   placeholder="{{ 'common.placeholderNote' | translate }}"
@@ -367,7 +367,7 @@
   <ng-container modal-actions>
     <button
       type="submit"
-      form="leaveRequestEditorForm"
+      form="leaveEditorForm"
       class="btn btn-sm btn-pastel-primary px-4 py-2 rounded-3"
       [disabled]="isSaving()"
     >

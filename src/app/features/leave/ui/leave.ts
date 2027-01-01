@@ -38,10 +38,10 @@ import { LeaveTypeFacade } from '../../categories/leave-type/data-access/leave-t
 import { LeaveTypeModel } from '../../categories/leave-type/data-access/leave-type.model';
 import { EmployeeFacade } from '../../employee/data-access/employee.facade';
 import { EmployeeModel } from '../../employee/data-access/employee.model';
-import { LEAVE_CAP_STATUS_CONFIG } from '../data-access/leave-request.enum';
-import { LeaveRequestFacade } from '../data-access/leave-request.facade';
-import { LeaveRequestFields, LeaveRequestModel } from '../data-access/leave-request.model';
-import { LeaveRequestModal } from './editor-modal/leave-request-modal';
+import { LEAVE_CAP_STATUS_CONFIG } from '../data-access/leave.enum';
+import { LeaveFacade } from '../data-access/leave.facade';
+import { LeaveFields, LeaveModel } from '../data-access/leave.model';
+import { LeaveModal } from './editor-modal/leave-modal';
 
 interface CalendarDay {
   day: number;
@@ -56,7 +56,7 @@ interface ScheduleCell {
   isWeekend: boolean;
   isToday: boolean;
   dateStr?: string;
-  request?: LeaveRequestModel;
+  request?: LeaveModel;
   leaveTypeName?: string;
   shortCode?: string;
   expandLeft?: boolean;
@@ -93,7 +93,7 @@ const MONTH_SHORT_NAMES = [
 ];
 
 @Component({
-  selector: 'app-leave-request',
+  selector: 'app-leave',
   imports: [
     Summary,
     Toolbar,
@@ -104,11 +104,11 @@ const MONTH_SHORT_NAMES = [
     TranslatePipe,
     EmptyFallbackPipe,
   ],
-  templateUrl: './leave-request.html',
-  styleUrl: './leave-request.scss',
+  templateUrl: './leave.html',
+  styleUrl: './leave.scss',
 })
-export class LeaveRequest {
-  private readonly facade = inject(LeaveRequestFacade);
+export class Leave {
+  private readonly facade = inject(LeaveFacade);
   private readonly employeeFacade = inject(EmployeeFacade);
   private readonly leaveTypeFacade = inject(LeaveTypeFacade);
   private readonly modal = inject(NgbModal);
@@ -117,7 +117,7 @@ export class LeaveRequest {
   private readonly baseService = inject(BaseService);
   private readonly fileApi = inject(FileApiService);
   protected readonly authService = inject(AuthService);
-  protected readonly permissions = PERMISSIONS.leaveRequest;
+  protected readonly permissions = PERMISSIONS.leave;
 
   //#region //@ PROPS
 
@@ -129,7 +129,7 @@ export class LeaveRequest {
   readonly leaveTypeEnum = LeaveTypeEnum;
   readonly capStatusConfig = LEAVE_CAP_STATUS_CONFIG;
 
-  readonly leaveRequestColumns = Object.keys(LeaveRequestFields).filter(
+  readonly leaveColumns = Object.keys(LeaveFields).filter(
     (key) =>
       key !== 'id' &&
       key !== 'employeeId' &&
@@ -158,7 +158,7 @@ export class LeaveRequest {
   readonly recordRange = signal('');
   readonly totalRecord = signal(0);
   readonly pageCount = signal(0);
-  readonly leaveRequests = signal<LeaveRequestModel[]>([]);
+  readonly leaves = signal<LeaveModel[]>([]);
   readonly employees = signal<EmployeeModel[]>([]);
   readonly leaveTypes = signal<LeaveTypeModel[]>([]);
   readonly searchText = signal('');
@@ -187,7 +187,7 @@ export class LeaveRequest {
 
   //* computed() dùng để tính toán giá trị dựa trên state khác
   readonly isSelectedAll = computed(() => {
-    const list = this.leaveRequests();
+    const list = this.leaves();
     const ids = this.selectedIds();
     return list.length > 0 && list.every((item) => ids.has(item.id));
   });
@@ -266,7 +266,7 @@ export class LeaveRequest {
   });
 
   readonly scheduleRows = computed<ScheduleRow[]>(() => {
-    const requests = this.leaveRequests();
+    const requests = this.leaves();
     const days = this.calendarDays();
     const daysInMonth = days.length;
     const { year, month } = this.selectedYearMonth();
@@ -276,7 +276,7 @@ export class LeaveRequest {
     const ltDetailsMap = this.leaveTypeDetailsMap();
     const ltMap = this.leaveTypeMap();
 
-    const grouped = new Map<string, LeaveRequestModel[]>();
+    const grouped = new Map<string, LeaveModel[]>();
     for (const req of requests) {
       if (!req.startDate) continue;
       const start = this.toDateOnly(req.startDate);
@@ -340,7 +340,7 @@ export class LeaveRequest {
             seg.req.leaveTypeName ||
             seg.req.leaveType?.leaveTypeName ||
             (seg.req.leaveTypeId ? ltMap.get(seg.req.leaveTypeId) : undefined) ||
-            seg.req.leaveRequestCode ||
+            seg.req.leaveCode ||
             '—';
           const leaveTypeCode =
             seg.req.leaveType?.leaveTypeCode || leaveTypeDetails?.leaveTypeCode;
@@ -478,7 +478,7 @@ export class LeaveRequest {
 
     if (filterText)
       filter.filters.push({
-        filterName: `${LeaveRequestFields.leaveRequestCode},${LeaveRequestFields.reason}`,
+        filterName: `${LeaveFields.leaveCode},${LeaveFields.reason}`,
         filterValue: filterText,
         filterType: FilterType.string,
         filterOperator: FilterOperator.like,
@@ -486,7 +486,7 @@ export class LeaveRequest {
 
     if (filterEmployee)
       filter.filters.push({
-        filterName: LeaveRequestFields.employeeId,
+        filterName: LeaveFields.employeeId,
         filterValue: filterEmployee,
         filterType: FilterType.guid,
         filterOperator: FilterOperator.contains,
@@ -494,7 +494,7 @@ export class LeaveRequest {
 
     if (filterLeaveType)
       filter.filters.push({
-        filterName: LeaveRequestFields.leaveTypeId,
+        filterName: LeaveFields.leaveTypeId,
         filterValue: filterLeaveType,
         filterType: FilterType.guid,
         filterOperator: FilterOperator.contains,
@@ -502,7 +502,7 @@ export class LeaveRequest {
 
     if (filterApproval)
       filter.filters.push({
-        filterName: LeaveRequestFields.approvalStatus,
+        filterName: LeaveFields.approvalStatus,
         filterValue: filterApproval,
         filterType: FilterType.string,
         filterOperator: FilterOperator.equal,
@@ -516,7 +516,7 @@ export class LeaveRequest {
       const lastDay = `${year}-${monthStr}-${String(daysInMonth).padStart(2, '0')}`;
 
       filter.filters.push({
-        filterName: LeaveRequestFields.startDate,
+        filterName: LeaveFields.startDate,
         filterValue: `${firstDay},${lastDay}`,
         filterType: FilterType.date,
         filterOperator: FilterOperator.between,
@@ -538,7 +538,7 @@ export class LeaveRequest {
       //* Chạy song song cả API và timer tối thiểu 300ms
       const [res] = await Promise.all([this.facade.getPaging(filter), this.baseService.delay(300)]);
 
-      this.leaveRequests.set(res.result?.items || []);
+      this.leaves.set(res.result?.items || []);
       this.totalRecord.set(res.result?.totalRecord || 0);
       this.recordRange.set(res.result?.recordRange || '');
       this.fromRecord.set(res.result?.fromRecord || 0);
@@ -601,11 +601,11 @@ export class LeaveRequest {
     });
   }
 
-  handleSelectSchedulePill(request: LeaveRequestModel) {
+  handleSelectSchedulePill(request: LeaveModel) {
     this.handleToggleSelect(request.id);
   }
 
-  handleEditSchedulePill(request: LeaveRequestModel) {
+  handleEditSchedulePill(request: LeaveModel) {
     if (!this.authService.hasPermission(this.permissions.update)) return;
     this.selectedIds.set(new Set([request.id]));
     this.handleOpenUpdate();
@@ -616,7 +616,7 @@ export class LeaveRequest {
 
     this.selectedIds.update((prev) => {
       const next = new Set(prev);
-      const list = this.leaveRequests();
+      const list = this.leaves();
 
       if (allSelected) list.forEach((item) => next.delete(item.id));
       else list.forEach((item) => next.add(item.id));
@@ -651,7 +651,7 @@ export class LeaveRequest {
 
   private getMonthlyUsageMap(): Map<string, number> {
     const map = new Map<string, number>();
-    for (const item of this.leaveRequests()) {
+    for (const item of this.leaves()) {
       if (item.employeeId && item.monthlyTotalDays != null && !map.has(item.employeeId)) {
         map.set(item.employeeId, item.monthlyTotalDays);
       }
@@ -659,8 +659,8 @@ export class LeaveRequest {
     return map;
   }
 
-  handleOpenCreate(prefill?: Partial<LeaveRequestModel>) {
-    const modalRef = this.modal.open(LeaveRequestModal, {
+  handleOpenCreate(prefill?: Partial<LeaveModel>) {
+    const modalRef = this.modal.open(LeaveModal, {
       size: 'lg',
       centered: true,
       scrollable: true,
@@ -685,7 +685,7 @@ export class LeaveRequest {
     const item = this.getSelectedItem();
     if (!item) return;
 
-    const modalRef = this.modal.open(LeaveRequestModal, {
+    const modalRef = this.modal.open(LeaveModal, {
       size: 'lg',
       centered: true,
       scrollable: true,
@@ -696,11 +696,11 @@ export class LeaveRequest {
     modalRef.componentInstance.initUpdateForm(item, this.getMonthlyUsageMap());
   }
 
-  getSelectedItem(): LeaveRequestModel | null {
+  getSelectedItem(): LeaveModel | null {
     const idsArray = Array.from(this.selectedIds());
     if (idsArray.length !== 1) return null;
 
-    return this.leaveRequests().find((item) => item.id === idsArray[0]) ?? null;
+    return this.leaves().find((item) => item.id === idsArray[0]) ?? null;
   }
 
   exportFn = (filter: PagingRequest): Promise<Blob> => this.facade.export(filter);
@@ -738,7 +738,7 @@ export class LeaveRequest {
               fromRecord: this.fromRecord(),
               toRecord: this.toRecord(),
               selectedIds: this.selectedIds(),
-              fileName: 'leave-requests',
+              fileName: 'leaves',
             },
           },
         ],

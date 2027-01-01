@@ -31,7 +31,6 @@ import {
 } from '../../data-access/employee.enum';
 import { EmployeeFacade } from '../../data-access/employee.facade';
 import { EmployeeModel } from '../../data-access/employee.model';
-import { UserModel } from '../../../system/users/data-access/user.model';
 
 @Component({
   selector: 'app-employee-modal',

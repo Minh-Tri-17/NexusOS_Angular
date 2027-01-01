@@ -10,15 +10,15 @@ export enum LeaveCapStatus {
 
 export const LEAVE_CAP_STATUS_CONFIG: Record<string, EnumOptionConfig> = {
   [LeaveCapStatus.Normal]: {
-    label: 'leaveRequest.capNormal',
+    label: 'leave.capNormal',
     cssClass: 'is-normal',
   },
   [LeaveCapStatus.Warning]: {
-    label: 'leaveRequest.capWarning',
+    label: 'leave.capWarning',
     cssClass: 'is-warning',
   },
   [LeaveCapStatus.Exceeded]: {
-    label: 'leaveRequest.capExceeded',
+    label: 'leave.capExceeded',
     cssClass: 'is-exceeded',
   },
   default: {

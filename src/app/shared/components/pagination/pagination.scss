@@ -218,18 +218,6 @@
   }
 }
 
-.app-page-ellipsis {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 32px;
-  font-size: 0.85rem;
-  color: var(--text-light);
-  letter-spacing: 0.05em;
-  user-select: none;
-}
-
 @media (max-width: 767.98px) {
   .app-table-footer {
     flex-direction: column;

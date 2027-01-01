@@ -1,11 +1,11 @@
 import { ApprovalStatus } from '../../../core/constants/app.enum';
 import { LeaveTypeModel } from '../../categories/leave-type/data-access/leave-type.model';
 import { EmployeeModel } from '../../employee/data-access/employee.model';
-import { LeaveCapStatus } from './leave-request.enum';
+import { LeaveCapStatus } from './leave.enum';
 
-export interface LeaveRequestModel {
+export interface LeaveModel {
   id: string;
-  leaveRequestCode?: string | null;
+  leaveCode?: string | null;
   employeeId?: string | null;
   employeeName?: string | null;
   employee?: EmployeeModel | null;
@@ -31,9 +31,9 @@ export interface LeaveRequestModel {
   updatedBy?: string | null;
 }
 
-export const LeaveRequestFields: Record<keyof LeaveRequestModel, string> = {
+export const LeaveFields: Record<keyof LeaveModel, string> = {
   id: 'Id',
-  leaveRequestCode: 'LeaveRequestCode',
+  leaveCode: 'LeaveCode',
   employeeId: 'EmployeeId',
   employeeName: 'EmployeeName',
   employee: 'Employee',

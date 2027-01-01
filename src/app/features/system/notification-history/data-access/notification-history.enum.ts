@@ -5,7 +5,7 @@ export type { EnumOption, EnumOptionConfig };
 export enum NotificationEntityType {
   Employee = 'Employee',
   Candidate = 'Candidate',
-  LeaveRequest = 'LeaveRequest',
+  Leave = 'Leave',
   Contract = 'Contract',
   User = 'User',
   Role = 'Role',
@@ -24,8 +24,8 @@ export const NOTIFICATION_ENTITY_TYPE_CONFIG: Record<string, EnumOptionConfig> =
     icon: 'fa-user-plus',
     cssClass: 'bg-indigo-subtle text-indigo',
   },
-  [NotificationEntityType.LeaveRequest]: {
-    label: 'common.leaveRequest',
+  [NotificationEntityType.Leave]: {
+    label: 'common.leave',
     icon: 'fa-calendar-check',
     cssClass: 'bg-warning-subtle text-warning',
   },

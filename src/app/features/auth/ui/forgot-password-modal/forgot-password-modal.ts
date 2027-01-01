@@ -1,11 +1,4 @@
-import {
-  Component,
-  computed,
-  HostListener,
-  inject,
-  signal,
-  ViewEncapsulation,
-} from '@angular/core';
+import { Component, computed, inject, signal, ViewEncapsulation } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
@@ -14,7 +7,6 @@ import { map, Subject, switchMap, takeWhile, timer } from 'rxjs';
 import { BaseService } from '../../../../core/services/base.service';
 import { MailModel } from '../../../../core/models/mail.model';
 import { AutoTrimDirective } from '../../../../shared/directives/auto-trim.directive';
-import { showToast } from '../../../../shared/components/toast/toast.util';
 import { AuthFacade } from '../../data-access/auth.facade';
 import { AuthModel } from '../../data-access/auth.model';
 import { OTPModel } from '../../data-access/otp.model';

@@ -1,9 +1,9 @@
 <app-summary>
   <ng-container title-header>
-    {{ 'leaveRequest.title' | translate }}
+    {{ 'leave.title' | translate }}
   </ng-container>
   <ng-container description>
-    {{ 'leaveRequest.description' | translate }}
+    {{ 'leave.description' | translate }}
   </ng-container>
 </app-summary>
 
@@ -16,7 +16,7 @@
     <ng-container active-filters>
       @if (filterEmployeeId()) {
         <span class="filter-chip">
-          <i class="fa-solid fa-user chip-icon"></i> {{ 'leaveRequest.employeeName' | translate }}:
+          <i class="fa-solid fa-user chip-icon"></i> {{ 'leave.employeeName' | translate }}:
           <strong>{{ employeeMap().get(filterEmployeeId()) ?? filterEmployeeId() }}</strong>
           <i class="fa-solid fa-xmark chip-remove-btn" (click)="filterEmployeeId.set('')"></i>
         </span>
@@ -24,7 +24,7 @@
       @if (filterLeaveTypeId()) {
         <span class="filter-chip">
           <i class="fa-solid fa-calendar-check chip-icon"></i>
-          {{ 'leaveRequest.leaveTypeName' | translate }}:
+          {{ 'leave.leaveTypeName' | translate }}:
           <strong>{{ leaveTypeMap().get(filterLeaveTypeId()) ?? filterLeaveTypeId() }}</strong>
           <i class="fa-solid fa-xmark chip-remove-btn" (click)="filterLeaveTypeId.set('')"></i>
         </span>
@@ -32,7 +32,7 @@
       @if (filterApprovalStatus()) {
         <span class="filter-chip">
           <i class="fa-solid fa-stamp chip-icon"></i>
-          {{ 'leaveRequest.approvalStatus' | translate }}:
+          {{ 'leave.approvalStatus' | translate }}:
           <strong>{{
             approvalStatusConfig[filterApprovalStatus()]?.label
               ? (approvalStatusConfig[filterApprovalStatus()].label | translate)
@@ -44,7 +44,7 @@
       @if (!isScheduleView() && filterMonthYear()) {
         <span class="filter-chip">
           <i class="fa-regular fa-calendar chip-icon"></i>
-          {{ 'leaveRequest.monthYear' | translate }}:
+          {{ 'leave.monthYear' | translate }}:
           <strong>{{ filterMonthYear() }}</strong>
           <i class="fa-solid fa-xmark chip-remove-btn" (click)="filterMonthYear.set('')"></i>
         </span>
@@ -142,7 +142,7 @@
     <ng-container filter-matrix>
       <div class="col-md-3">
         <label class="form-label small fw-semibold text-muted">{{
-          'leaveRequest.employeeName' | translate
+          'leave.employeeName' | translate
         }}</label>
         <select
           class="form-select form-select-sm rounded-3 filter-select w-100"
@@ -160,7 +160,7 @@
 
       <div class="col-md-3">
         <label class="form-label small fw-semibold text-muted">{{
-          'leaveRequest.leaveTypeName' | translate
+          'leave.leaveTypeName' | translate
         }}</label>
         <select
           class="form-select form-select-sm rounded-3 filter-select w-100"
@@ -178,7 +178,7 @@
 
       <div class="col-md-3">
         <label class="form-label small fw-semibold text-muted">{{
-          'leaveRequest.approvalStatus' | translate
+          'leave.approvalStatus' | translate
         }}</label>
         <select
           class="form-select form-select-sm rounded-3 filter-select w-100"
@@ -198,14 +198,14 @@
 
       <div class="col-md-3">
         <label class="form-label small fw-semibold text-muted">{{
-          'leaveRequest.monthYear' | translate
+          'leave.monthYear' | translate
         }}</label>
         <input
           type="month"
           class="form-control form-control-sm rounded-3 filter-input w-100 cursor-pointer"
           [value]="filterMonthYear()"
           (change)="handleMonthYearChange($any($event.target).value)"
-          [attr.aria-label]="'leaveRequest.monthYear' | translate"
+          [attr.aria-label]="'leave.monthYear' | translate"
         />
       </div>
     </ng-container>
@@ -220,7 +220,7 @@
           <button
             type="button"
             class="btn btn-sm btn-pastel-slate rounded-3 px-2 py-1"
-            [title]="'leaveRequest.prevMonth' | translate"
+            [title]="'leave.prevMonth' | translate"
             (click)="handleChangeMonth(-1)"
           >
             <i class="fa-solid fa-chevron-left"></i>
@@ -232,7 +232,7 @@
           <button
             type="button"
             class="btn btn-sm btn-pastel-slate rounded-3 px-2 py-1"
-            [title]="'leaveRequest.nextMonth' | translate"
+            [title]="'leave.nextMonth' | translate"
             (click)="handleChangeMonth(1)"
           >
             <i class="fa-solid fa-chevron-right"></i>
@@ -242,7 +242,7 @@
             class="btn btn-sm btn-pastel-slate rounded-3 px-3 py-1 ms-1"
             (click)="handleGoToToday()"
           >
-            {{ 'leaveRequest.today' | translate }}
+            {{ 'leave.today' | translate }}
           </button>
         </div>
 
@@ -252,7 +252,7 @@
             class="form-control form-control-sm rounded-3 filter-input schedule-month-input cursor-pointer"
             [value]="filterMonthYear()"
             (change)="handleMonthYearChange($any($event.target).value)"
-            [attr.aria-label]="'leaveRequest.monthYear' | translate"
+            [attr.aria-label]="'leave.monthYear' | translate"
           />
         </div>
       </div>
@@ -268,14 +268,14 @@
           <div class="schedule-state-box">
             <i class="fa-regular fa-calendar-xmark fa-2x text-muted opacity-50 mb-2"></i>
             <div class="text-muted small fw-medium">
-              {{ 'leaveRequest.noScheduleInMonth' | translate }}
+              {{ 'leave.noScheduleInMonth' | translate }}
             </div>
           </div>
         } @else {
           <table class="leave-planner-table">
             <thead>
               <tr>
-                <th class="col-employee">{{ 'leaveRequest.employeeName' | translate }}</th>
+                <th class="col-employee">{{ 'leave.employeeName' | translate }}</th>
                 @for (day of calendarDays(); track day.day) {
                   <th [class.is-weekend]="day.isWeekend" [class.is-today]="day.isToday">
                     <span class="date-day-num">{{ day.day }}</span>
@@ -283,7 +283,7 @@
                   </th>
                 }
                 <th class="col-leave-total">
-                  {{ 'leaveRequest.totalCapHeader' | translate : { cap: 7 } }}
+                  {{ 'leave.totalCapHeader' | translate : { cap: 7 } }}
                 </th>
               </tr>
             </thead>
@@ -330,8 +330,8 @@
                           [class.expand-left]="cell.expandLeft"
                           [attr.data-short-code]="cell.shortCode ?? null"
                           [title]="
-                            (cell.request.leaveRequestCode
-                              ? '#' + cell.request.leaveRequestCode + ' - '
+                            (cell.request.leaveCode
+                              ? '#' + cell.request.leaveCode + ' - '
                               : '') +
                             cell.leaveTypeName +
                             ' (' +
@@ -353,7 +353,7 @@
                         [class.leave-empty-cell]="canQuickCreate()"
                         [attr.title]="
                           canQuickCreate()
-                            ? ('leaveRequest.addLeaveForDate'
+                            ? ('leave.addLeaveForDate'
                               | translate : { employee: row.employeeName, date: cell.dateStr })
                             : null
                         "
@@ -366,7 +366,7 @@
                     @if (row.monthlyTotalDays != null) {
                       <div class="leave-cap-header">
                         <span class="leave-cap-value">
-                          {{ row.monthlyTotalDays }}/7{{ 'leaveRequest.dayUnitShort' | translate }}
+                          {{ row.monthlyTotalDays }}/7{{ 'leave.dayUnitShort' | translate }}
                         </span>
                         @if (row.monthlyCapStatus && capStatusConfig[row.monthlyCapStatus]?.label) {
                           <span
@@ -403,7 +403,7 @@
           <div class="leave-schedule-legend mb-2">
             <div class="d-flex flex-wrap align-items-center gap-3">
               <span class="fw-semibold text-dark"
-                >{{ 'leaveRequest.leaveTypeName' | translate }}:</span
+                >{{ 'leave.leaveTypeName' | translate }}:</span
               >
               @for (opt of leaveTypeOptions; track opt.value) {
                 <span>
@@ -420,19 +420,19 @@
                   [class]="leaveTypePillClass[leaveTypeEnum.Paid]"
                   style="border-style: dashed; border-width: 1.5px"
                 ></span>
-                {{ 'leaveRequest.pending' | translate }}
+                {{ 'leave.pending' | translate }}
               </span>
               <span class="ms-1">
                 <span
                   class="leave-legend-swatch is-rejected me-1"
                   [class]="leaveTypePillClass[leaveTypeEnum.Paid]"
                 ></span>
-                {{ 'leaveRequest.rejected' | translate }}
+                {{ 'leave.rejected' | translate }}
               </span>
             </div>
             <div class="small text-muted">
               <i class="fa-regular fa-hand-pointer me-1"></i>
-              {{ 'leaveRequest.scheduleHint' | translate }}
+              {{ 'leave.scheduleHint' | translate }}
             </div>
           </div>
         }
@@ -452,8 +452,8 @@
               />
             </th>
             <th class="text-center" style="width: 50px">#</th>
-            @for (column of leaveRequestColumns; track column) {
-              <th>{{ 'leaveRequest.' + column | translate }}</th>
+            @for (column of leaveColumns; track column) {
+              <th>{{ 'leave.' + column | translate }}</th>
             }
             <th style="min-width: 220px">{{ 'common.note' | translate }}</th>
             <th>{{ 'common.createdAt' | translate }}</th>
@@ -464,12 +464,12 @@
         </ng-container>
 
         <ng-container table-body>
-          @for (item of leaveRequests(); track item.id; let idx = $index) {
+          @for (item of leaves(); track item.id; let idx = $index) {
               <tr [class.deleted-row]="filterIsDelete()">
                 <td class="col-pin">
                   <input
                     type="checkbox"
-                    [aria-label]="item.leaveRequestCode || item.id"
+                    [aria-label]="item.leaveCode || item.id"
                     [checked]="isSelected(item.id)"
                     (click)="handleToggleSelect(item.id)"
                   />
@@ -477,8 +477,8 @@
                 <td class="td-cell text-center">{{ fromRecord() + idx }}</td>
 
                 <td class="text-nowrap">
-                  @if (item.leaveRequestCode) {
-                    <span class="badge-soft badge-blue">#{{ item.leaveRequestCode }}</span>
+                  @if (item.leaveCode) {
+                    <span class="badge-soft badge-blue">#{{ item.leaveCode }}</span>
                   } @else {
                     <span class="text-muted opacity-50">—</span>
                   }
@@ -552,7 +552,7 @@
                 <td class="text-nowrap">
                   @if (item.totalDays != null) {
                     <span class="badge-soft badge-indigo">
-                      {{ item.totalDays }} {{ 'leaveRequest.days' | translate }}
+                      {{ item.totalDays }} {{ 'leave.days' | translate }}
                     </span>
                   } @else {
                     <span class="text-muted opacity-50">—</span>
@@ -571,7 +571,7 @@
                       (click)="handleViewAttachment(item.fileAttach)"
                     >
                       <i class="fa-solid fa-paperclip me-1"></i>
-                      {{ 'leaveRequest.viewAttachment' | translate }}
+                      {{ 'leave.viewAttachment' | translate }}
                     </button>
                   } @else {
                     <span class="text-muted opacity-50">—</span>

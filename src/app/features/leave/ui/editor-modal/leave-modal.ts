@@ -18,12 +18,12 @@ import { LeaveTypeFacade } from '../../../categories/leave-type/data-access/leav
 import { LeaveTypeModel } from '../../../categories/leave-type/data-access/leave-type.model';
 import { EmployeeFacade } from '../../../employee/data-access/employee.facade';
 import { EmployeeModel } from '../../../employee/data-access/employee.model';
-import { LeaveCapStatus } from '../../data-access/leave-request.enum';
-import { LeaveRequestFacade } from '../../data-access/leave-request.facade';
-import { LeaveRequestModel } from '../../data-access/leave-request.model';
+import { LeaveCapStatus } from '../../data-access/leave.enum';
+import { LeaveFacade } from '../../data-access/leave.facade';
+import { LeaveModel } from '../../data-access/leave.model';
 
 @Component({
-  selector: 'app-leave-request-modal',
+  selector: 'app-leave-modal',
   imports: [
     Modal,
     ReactiveFormsModule,
@@ -34,13 +34,13 @@ import { LeaveRequestModel } from '../../data-access/leave-request.model';
     NumberOnlyDirective,
     FileNamePipe,
   ],
-  templateUrl: './leave-request-modal.html',
-  styleUrl: './leave-request-modal.scss',
+  templateUrl: './leave-modal.html',
+  styleUrl: './leave-modal.scss',
 })
-export class LeaveRequestModal {
+export class LeaveModal {
   private readonly baseService = inject(BaseService);
   private readonly fileApi = inject(FileApiService);
-  private readonly facade = inject(LeaveRequestFacade);
+  private readonly facade = inject(LeaveFacade);
   private readonly employeeFacade = inject(EmployeeFacade);
   private readonly leaveTypeFacade = inject(LeaveTypeFacade);
 
@@ -68,9 +68,9 @@ export class LeaveRequestModal {
   private readonly originalEditDays = signal(0);
   private readonly originalEditEmployeeId = signal<string | null>(null);
 
-  readonly leaveRequestForm = new FormGroup({
+  readonly leaveForm = new FormGroup({
     id: new FormControl<string | null>(null),
-    leaveRequestCode: new FormControl<string | null>(null, {
+    leaveCode: new FormControl<string | null>(null, {
       validators: [Validators.maxLength(50)],
     }),
     employeeId: new FormControl<string>('', {
@@ -105,15 +105,15 @@ export class LeaveRequestModal {
   });
 
   //* toSignal() chuyển đổi luồng thay đổi giá trị của form (Observable) sang Signal
-  private readonly currentId = toSignal(this.leaveRequestForm.controls.id.valueChanges, {
-    initialValue: this.leaveRequestForm.controls.id.value,
+  private readonly currentId = toSignal(this.leaveForm.controls.id.valueChanges, {
+    initialValue: this.leaveForm.controls.id.value,
   });
-  readonly currentTotalDays = toSignal(this.leaveRequestForm.controls.totalDays.valueChanges, {
-    initialValue: this.leaveRequestForm.controls.totalDays.value,
+  readonly currentTotalDays = toSignal(this.leaveForm.controls.totalDays.valueChanges, {
+    initialValue: this.leaveForm.controls.totalDays.value,
   });
   private readonly currentEmployeeId = toSignal(
-    this.leaveRequestForm.controls.employeeId.valueChanges,
-    { initialValue: this.leaveRequestForm.controls.employeeId.value },
+    this.leaveForm.controls.employeeId.valueChanges,
+    { initialValue: this.leaveForm.controls.employeeId.value },
   );
 
   readonly currentEmployeeUsedDays = computed(() => {
@@ -150,13 +150,13 @@ export class LeaveRequestModal {
   //#region //@ HELPERS
 
   onDateRangeChange() {
-    const start = this.leaveRequestForm.controls.startDate.value;
-    let end = this.leaveRequestForm.controls.endDate.value;
+    const start = this.leaveForm.controls.startDate.value;
+    let end = this.leaveForm.controls.endDate.value;
     if (!start) return;
 
     if (end && end < start) {
       end = start;
-      this.leaveRequestForm.controls.endDate.setValue(end);
+      this.leaveForm.controls.endDate.setValue(end);
     }
 
     if (!end) return;
@@ -168,7 +168,7 @@ export class LeaveRequestModal {
     const diffMs = endDate.getTime() - startDate.getTime();
     if (diffMs >= 0) {
       const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24)) + 1;
-      this.leaveRequestForm.controls.totalDays.setValue(diffDays);
+      this.leaveForm.controls.totalDays.setValue(diffDays);
     }
   }
 
@@ -224,18 +224,18 @@ export class LeaveRequestModal {
 
   handleRemoveFile() {
     this.selectedFile.set(null);
-    this.baseService.clearFileField(this.leaveRequestForm.controls.fileAttach, this.fileInput());
+    this.baseService.clearFileField(this.leaveForm.controls.fileAttach, this.fileInput());
   }
 
-  initCreateForm(prefill?: Partial<LeaveRequestModel>, usageMap?: Map<string, number>) {
+  initCreateForm(prefill?: Partial<LeaveModel>, usageMap?: Map<string, number>) {
     this.selectedFile.set(null);
     this.baseService.resetFileInput(this.fileInput());
     this.monthlyUsageMap.set(usageMap ?? new Map());
     this.originalEditDays.set(0);
     this.originalEditEmployeeId.set(null);
-    this.leaveRequestForm.reset({
+    this.leaveForm.reset({
       id: null,
-      leaveRequestCode: null,
+      leaveCode: null,
       employeeId: prefill?.employeeId || '',
       leaveTypeId: '',
       startDate: this.baseService.formatDateForInput(prefill?.startDate),
@@ -250,7 +250,7 @@ export class LeaveRequestModal {
     this.loadComboboxData();
   }
 
-  initUpdateForm(item: LeaveRequestModel, usageMap?: Map<string, number>) {
+  initUpdateForm(item: LeaveModel, usageMap?: Map<string, number>) {
     this.selectedFile.set(null);
     this.baseService.resetFileInput(this.fileInput());
     const nextMap = new Map(usageMap ?? []);
@@ -262,9 +262,9 @@ export class LeaveRequestModal {
       item.approvalStatus === ApprovalStatus.Rejected ? 0 : Number(item.totalDays) || 0,
     );
     this.originalEditEmployeeId.set(item.employeeId || null);
-    this.leaveRequestForm.patchValue({
+    this.leaveForm.patchValue({
       id: item.id || null,
-      leaveRequestCode: item.leaveRequestCode || null,
+      leaveCode: item.leaveCode || null,
       employeeId: item.employeeId || '',
       leaveTypeId: item.leaveTypeId || '',
       startDate: this.baseService.formatDateForInput(item.startDate),
@@ -281,17 +281,17 @@ export class LeaveRequestModal {
   async handleSave() {
     if (this.isSaving()) return;
 
-    if (this.leaveRequestForm.invalid) {
+    if (this.leaveForm.invalid) {
       //* markAllAsTouched() đánh dấu tất cả các field đã được tương tác để hiển thị lỗi validation.
-      this.leaveRequestForm.markAllAsTouched();
+      this.leaveForm.markAllAsTouched();
       return;
     }
 
     this.isSaving.set(true);
     //* getRawValue() lấy toàn bộ giá trị của form, kể cả ô bị disabled
-    const formValue = this.leaveRequestForm.getRawValue();
-    const payload: LeaveRequestModel = {
-      ...(formValue as unknown as LeaveRequestModel),
+    const formValue = this.leaveForm.getRawValue();
+    const payload: LeaveModel = {
+      ...(formValue as unknown as LeaveModel),
       totalDays:
         formValue.totalDays !== null && formValue.totalDays !== ''
           ? Number(formValue.totalDays)
@@ -307,7 +307,7 @@ export class LeaveRequestModal {
     try {
       const attachFile = this.selectedFile();
       if (attachFile) {
-        const uploadRes = await this.fileApi.upload(attachFile, FILE_SUB_FOLDERS.leaveRequests);
+        const uploadRes = await this.fileApi.upload(attachFile, FILE_SUB_FOLDERS.leaves);
         if (!uploadRes.isSuccess || !uploadRes.result?.url) return;
         uploadedFileUrl = uploadRes.result.url;
         payload.fileAttach = uploadedFileUrl;

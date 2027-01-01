@@ -1,21 +1,21 @@
 import { inject, Injectable } from '@angular/core';
 import { PagingRequest } from '../../../core/models/paging.model';
-import { LeaveRequestApiService } from './leave-request-api.service';
-import { LeaveRequestModel } from './leave-request.model';
+import { LeaveApiService } from './leave-api.service';
+import { LeaveModel } from './leave.model';
 
 @Injectable({
   providedIn: 'root',
 })
-export class LeaveRequestFacade {
-  private readonly api = inject(LeaveRequestApiService);
+export class LeaveFacade {
+  private readonly api = inject(LeaveApiService);
 
   //#region //@ METHODS
 
-  create(dto: LeaveRequestModel) {
+  create(dto: LeaveModel) {
     return this.api.create(dto);
   }
 
-  update(dto: LeaveRequestModel) {
+  update(dto: LeaveModel) {
     return this.api.update(dto);
   }
 

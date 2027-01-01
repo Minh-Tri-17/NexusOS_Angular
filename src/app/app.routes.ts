@@ -106,12 +106,11 @@ export const routes: Routes = [
         loadComponent: () => import('./features/contract/ui/contract').then((m) => m.Contract),
       },
       {
-        path: 'leave-request',
-        title: 'Leave Requests | NexusOS',
+        path: 'leave',
+        title: 'Leaves | NexusOS',
         canActivate: [permissionGuard],
-        data: { permission: PERMISSIONS.leaveRequest.view },
-        loadComponent: () =>
-          import('./features/leave-request/ui/leave-request').then((m) => m.LeaveRequest),
+        data: { permission: PERMISSIONS.leave.view },
+        loadComponent: () => import('./features/leave/ui/leave').then((m) => m.Leave),
       },
       {
         path: 'role',

@@ -133,7 +133,6 @@
   --bg-header-table: #f4f0ed;
   --bg-hover: #efeae6;
   --bg-dropdown: #ffffff;
-  --bg-dropdown-hover: #ece6e1;
 
   --text-main: #1f1715;
   --text-muted: #635652;
@@ -346,14 +345,9 @@
   --btn-pastel-danger-shadow: rgba(185, 28, 28, 0.08);
   --btn-pastel-danger-shadow-hover: rgba(185, 28, 28, 0.18);
 
-  --topbar-bg: transparent;
-  --topbar-border: transparent;
   --topbar-scrolled-bg: rgba(255, 255, 255, 0.92);
   --topbar-scrolled-border: var(--border-color);
   --topbar-scrolled-shadow: 0 4px 16px rgba(35, 21, 20, 0.05);
-  --topbar-mobile-bg: rgba(255, 255, 255, 0.92);
-  --topbar-mobile-border: var(--border-color);
-  --topbar-mobile-shadow: 0 4px 16px rgba(35, 21, 20, 0.05);
   --topbar-btn-bg: var(--bg-surface);
   --topbar-btn-border: var(--border-color);
   --topbar-btn-shadow: 0 2px 8px rgba(35, 21, 20, 0.06);
@@ -379,7 +373,6 @@
   --dropdown-item-color: var(--text-main);
   --dropdown-item-hover-bg: var(--bg-hover);
   --dropdown-item-hover-color: var(--text-main);
-  --dropdown-divider-color: var(--border-light);
   --dropdown-icon-box-bg: rgba(35, 21, 20, 0.06);
   --dropdown-icon-box-color: var(--text-muted);
   --dropdown-icon-box-hover-bg: var(--nav-tint);
@@ -406,41 +399,18 @@
   --submenu-node-active-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 32%, transparent);
   --submenu-node-active-color: #ffffff;
 
-  --form-input-bg: var(--bg-surface);
-  --form-input-color: var(--text-main);
-  --form-input-border: var(--border-color);
-  --form-input-placeholder: var(--text-light);
-  --form-select-option-bg: var(--bg-surface);
-  --table-color: var(--text-main);
   --table-hover-bg: var(--bg-hover);
-  --table-th-bg: var(--bg-header-table);
-  --table-th-color: var(--text-muted);
-  --table-th-border: var(--border-color);
-  --table-td-bg: var(--bg-surface);
-  --table-td-color: var(--text-main);
-  --table-td-border: var(--border-color);
-  --table-hover-td-bg: var(--bg-hover);
   --table-scrollbar-track: var(--bg-hover);
   --table-scrollbar-thumb: var(--scrollbar-thumb);
   --table-scrollbar-thumb-hover: var(--scrollbar-thumb-hover);
   --erp-card-bg: var(--bg-surface);
   --erp-card-border: var(--border-color);
   --erp-card-shadow: none;
-  --btn-light-bg: var(--bg-surface);
-  --btn-light-border: var(--border-color);
-  --btn-light-color: var(--text-main);
-  --btn-light-hover-bg: var(--bg-hover);
-  --btn-light-hover-color: var(--text-main);
   --donut-legend-item-bg: var(--bg-surface);
   --donut-legend-item-border: var(--border-color);
   --donut-legend-val-color: var(--text-main);
-  --timeline-activity-border: var(--border-light);
   --apexcharts-donut-stroke: transparent;
 
-  --color-text-dark-override: var(--text-main);
-  --color-text-muted-override: var(--text-muted);
-  --page-header-subtitle-color: var(--text-muted);
-  --page-header-subtitle-strong: var(--text-main);
   --bg-primary-subtle-override: var(--nav-tint);
   --color-primary-subtle-override: var(--accent);
   --bg-body-tertiary-bg: var(--bg-hover);

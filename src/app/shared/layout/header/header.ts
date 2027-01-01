@@ -85,14 +85,6 @@ export class Header implements OnInit {
   readonly modalReadCount = computed(
     () => this.notifications().filter((item) => !!item.isRead).length,
   );
-  readonly userInitials = computed(() => {
-    const user = this.currentUser();
-    if (!user) return 'U';
-    const name = user.fullName || user.username || 'User';
-    const words = name.trim().split(/\s+/);
-    if (words.length === 1) return words[0].substring(0, 2).toUpperCase();
-    return (words[0][0] + words[words.length - 1][0]).toUpperCase();
-  });
   readonly displayName = computed(() => {
     const user = this.currentUser();
     return user?.fullName || user?.username || 'User';

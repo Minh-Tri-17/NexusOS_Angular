@@ -809,19 +809,6 @@ app-header {
   }
 }
 
-.notif-empty-state {
-  padding: 2.5rem 1rem;
-  text-align: center;
-  color: var(--text-muted);
-
-  i {
-    font-size: 2rem;
-    opacity: 0.4;
-    margin-bottom: 0.75rem;
-    display: block;
-  }
-}
-
 @media (max-width: 991.98px) {
   .topbar-search-box {
     width: 220px;

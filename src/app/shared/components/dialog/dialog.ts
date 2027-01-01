@@ -146,14 +146,14 @@ export class Dialog {
   readonly confirmBtnClass = computed<string>(() => {
     switch (this.type()) {
       case 'warning':
-        return 'btn-warning text-dark';
+        return 'btn-pastel-orange';
       case 'info':
-        return 'btn-primary';
+        return 'btn-pastel-primary';
       case 'success':
-        return 'btn-success';
+        return 'btn-pastel-green';
       case 'danger':
       default:
-        return 'btn-danger';
+        return 'btn-pastel-red';
     }
   });
 

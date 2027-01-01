@@ -17,7 +17,7 @@ export const PERMISSIONS = {
   jobTitle: createCrudPermissions('CatJobTitle'),
   department: createCrudPermissions('CatDepartment'),
   contract: createCrudPermissions('Contract'),
-  leaveRequest: createCrudPermissions('LeaveRequest'),
+  leave: createCrudPermissions('Leave'),
   employee: createCrudPermissions('Employee'),
   candidate: createCrudPermissions('Candidate'),
   user: createCrudPermissions('User'),

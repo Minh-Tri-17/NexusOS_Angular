@@ -55,15 +55,15 @@
         <span>{{ 'sidebar.recruitment' | translate }}</span>
       </a>
     }
-    @if (authService.hasPermission(permissions.leaveRequest.view)) {
+    @if (authService.hasPermission(permissions.leave.view)) {
       <a
         class="nav-link"
-        title="Leave Request"
-        [routerLink]="['/leave-request']"
+        title="Leave"
+        [routerLink]="['/leave']"
         routerLinkActive="active"
       >
         <i class="fa-solid fa-calendar-minus"></i>
-        <span>{{ 'sidebar.leaveRequest' | translate }}</span>
+        <span>{{ 'sidebar.leave' | translate }}</span>
       </a>
     }
     @if (

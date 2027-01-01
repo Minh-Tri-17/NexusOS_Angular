@@ -10,7 +10,7 @@ export interface FileUploadResult {
 export const FILE_SUB_FOLDERS = {
   employees: 'employees',
   candidates: 'candidates',
-  leaveRequests: 'leave-requests',
+  leaves: 'leaves',
   common: 'common',
 } as const;
 

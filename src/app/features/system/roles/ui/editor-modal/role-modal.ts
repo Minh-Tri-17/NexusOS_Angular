@@ -14,7 +14,6 @@ import { Modal } from '../../../../../shared/components/modal/modal';
 import { Table } from '../../../../../shared/components/table/table';
 import { AutoTrimDirective } from '../../../../../shared/directives/auto-trim.directive';
 import { UppercaseDirective } from '../../../../../shared/directives/uppercase.directive';
-import { PermissionModel } from '../../data-access/permission.model';
 import { RoleFacade } from '../../data-access/role.facade';
 import { RoleModel } from '../../data-access/role.model';
 
@@ -35,7 +34,7 @@ const SCOPE_DISPLAY_INFO: Record<string, { name: string; icon: string }> = {
   CatDepartment: { name: 'common.department', icon: 'fa-solid fa-sitemap' },
   Contract: { name: 'common.contract', icon: 'fa-solid fa-file-contract' },
   Employee: { name: 'common.employee', icon: 'fa-solid fa-users-gear' },
-  LeaveRequest: { name: 'common.leaveRequest', icon: 'fa-solid fa-calendar-minus' },
+  Leave: { name: 'common.leave', icon: 'fa-solid fa-calendar-minus' },
   User: { name: 'common.user', icon: 'fa-solid fa-user-shield' },
   Role: { name: 'common.role', icon: 'fa-solid fa-shield-halved' },
 };
